@@ -294,6 +294,7 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 
 - [x] **Offer PWA updates between games.** Check for an updated service worker when Role Dealer opens or returns to the foreground online. Once the new version is ready, show an **Update available** notice with an **Update now** button on Setup and Ready to play. Applying the update reloads into the new version and preserves saved setup preferences. Defer activation during an active deal, and keep the cached version playable offline.
 - [x] **Show player names on the private reveal screen.** Use names on their own when they identify a single player. Keep seat numbers for unnamed players and shared names.
+- [ ] **Make installation easier to discover.** Add an optional **Install app** action on Setup when the browser exposes `beforeinstallprompt`. Open the native prompt only after the user taps the action. On iPhone Safari, show concise **Share → Add to Home Screen** instructions. Hide install guidance when the app is running standalone, and keep it out of the role handoff. Verify the prompt in Android Chrome and the instructions on an iPhone. [MDN install prompt guidance](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeinstallprompt) · [Apple iPhone instructions](https://support.apple.com/guide/iphone/turn-a-website-into-an-app-iph42ab2f3a7/ios)
 
 ### Proposed release roadmap
 

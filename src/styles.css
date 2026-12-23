@@ -142,7 +142,7 @@ summary small { margin-inline-start: .4rem; }
 .knowledge { margin: 0; padding-inline-start: 1.25rem; }
 .knowledge li + li { margin-top: .3rem; }
 
-.hold-reveal {
+.hold-button {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -150,6 +150,13 @@ summary small { margin-inline-start: .4rem; }
   user-select: none;
   -webkit-touch-callout: none;
 }
+
+.secondary .hold-progress { background: var(--line); }
+
+.role-review { list-style: none; margin: 0; }
+.role-review li { display: grid; padding-block: .45rem; overflow-wrap: anywhere; }
+.role-review li + li { border-top: 1px solid var(--line); }
+.role-review span { color: var(--muted); }
 
 .hold-progress {
   position: absolute;

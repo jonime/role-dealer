@@ -68,7 +68,12 @@ test('a waiting update preserves active deals and can be applied offline between
       await page.getByRole('button', { name: 'Hide & pass' }).tap()
     }
     await expect(page.getByRole('heading', { name: 'Ready to play' })).toBeVisible()
-    await page.getByRole('button', { name: 'Update now' }).tap()
+    await expect(page.getByText('Updating clears the current deal.')).toBeVisible()
+    await page.getByRole('button', { name: 'Hold to update' }).tap()
+    await expect(page).toHaveTitle('Role Dealer')
+    await page.getByRole('button', { name: 'Hold to update' }).press('Enter')
+    await expect(page).toHaveTitle('Role Dealer')
+    await page.getByRole('button', { name: 'Confirm update' }).press('Enter')
     await expect(page).toHaveTitle('Role Dealer Updated')
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()))

@@ -1,9 +1,10 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { productionBasePath } from './base-path.ts'
 
 export default defineConfig(({ command, isPreview }) => ({
-  base: command === 'serve' && !isPreview ? '/' : '/role-dealer/',
+  base: command === 'serve' && !isPreview ? '/' : productionBasePath,
   test: { include: ['src/**/*.test.ts'] },
   plugins: [
     react(),

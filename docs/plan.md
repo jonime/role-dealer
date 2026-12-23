@@ -114,7 +114,7 @@ Treat these requirement IDs as stable references for implementation, tests and P
 | RD-11 | Dealing again creates a fresh assignment from the current valid settings and resets all progress. Changing setup discards any active deal. |
 | RD-12 | After first successful online load and installation of the offline assets, the full setup flow works without an internet connection. |
 | RD-13 | The PWA has a name, original icons, manifest, scoped start URL and standalone display mode; it is installable on supported browsers. |
-| RD-14 | Production builds and offline assets work under the GitHub Pages repository subpath (e.g. /role-dealer/). |
+| RD-14 | Production builds and offline assets work at the GitHub Pages repository subpath or the custom-domain root. |
 | RD-15 | The app sends no player names, roles or other game state to servers or third parties. |
 
 ### Game rules and correctness
@@ -193,7 +193,7 @@ Local-only role dealing protects against accidental exposure in normal use; it i
 ### PWA and deployment
 
 - Publish the static build output with GitHub Actions to GitHub Pages.
-- Configure the Vite base path and manifest/service worker scope for the repository path; use relative asset URLs where appropriate.
+- Use the path reported by GitHub Pages to configure the Vite base path, manifest and service worker scope.
 - Avoid server-dependent routes or URL state carrying roles.
 - Precache the application shell and required assets, not session state.
 - Check for service worker updates on open, when returning to the foreground, and after reconnecting. Offer **Update now** on Setup and Ready to play. Reload only the tab where the user confirms the update, preserving saved setup and leaving active deals in other tabs running. An already downloaded update can be applied offline.

@@ -295,36 +295,37 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 - [x] **Offer PWA updates between games.** Check for an updated service worker when Role Dealer opens or returns to the foreground online. Once the new version is ready, show an **Update available** notice with an **Update now** button on Setup and Ready to play. Applying the update reloads into the new version and preserves saved setup preferences. Defer activation during an active deal, and keep the cached version playable offline.
 - [x] **Show player names on the private reveal screen.** Use names on their own when they identify a single player. Keep seat numbers for unnamed players and shared names.
 
-### Next release candidates
+### Proposed release roadmap
 
-- [ ] Add a **GitHub** link beside the version at the bottom of Setup. Open the [Role Dealer repository](https://github.com/jonime/role-dealer) only on tap. Keep the link out of the handoff and private reveal screens.
-- [ ] Offer optional Avalon role suggestions for the selected player count. Start with the presets below and playtest them with groups of different experience levels.
+| Target | Scope | What to verify |
+| --- | --- | --- |
+| v0.2.0 | Editable Avalon role suggestions and a GitHub link on Setup | Playtest the presets with groups of different experience levels. Check the link and offline setup on a phone. |
+| v0.3.0 | Original *The Resistance* and a game picker | Check which spies recognize one another and keep each game's settings separate. |
+| v0.4.0 | *Secret Hitler* | Test who recognizes Hitler and the other Fascists at each supported player count. |
+| v0.5.0 | *Werewolf* | Agree on an edition and role list. Identify which information belongs in setup and which actions the moderator handles at night. |
+| Later | Evaluate *Spyfall* and *Mafia* | Explore an original offline location list for Spyfall and a moderator-led setup for Mafia. |
 
-### Avalon suggestions
+Before adding each game to the picker, confirm the edition and rules, document what each player can see, and test fixed assignments.
+
+### v0.2.0 setup changes
+
+Start with Avalon role suggestions. Add a **GitHub** link beside the version at the bottom of Setup. Open the [Role Dealer repository](https://github.com/jonime/role-dealer) only on tap. Keep the link out of the handoff and private reveal screens.
 
 Keep the current first-game default. A compact **Suggested roles** control above the optional roles could show each available combination and a one-line explanation. Selecting one sets the optional roles and updates the existing composition summary. Players can still edit the checkboxes. Keep names and player count intact. On count changes, revalidate the selection and explain any conflict before dealing.
 
 | Experience | Players | Optional roles | What changes |
 | --- | --- | --- | --- |
-| First game | 5–10 | None | Learn how Merlin and the Assassin interact. |
-| Familiar | 5–10 | Percival and Morgana | Percival has two candidates for Merlin. |
-| Experienced | 7–10 | Percival, Morgana and Mordred | Merlin also has a blind spot because Mordred is hidden. |
+| Beginner | 5–10 | None | Learn how Merlin and the Assassin interact. |
+| Intermediate | 5–10 | Percival and Morgana | Percival sees two candidates for Merlin. |
+| Advanced | 7–10 | Percival, Morgana and Mordred | Mordred is hidden from Merlin. |
+| Expert | 10 | Percival, Morgana, Mordred and Oberon | Oberon and the other Evil players cannot identify one another during setup. |
 
-With five or six players the Assassin and Morgana fill both Evil seats. At ten, groups can also try adding Oberon to the experienced setup to make coordination harder for Evil. Only show combinations that pass the existing validator. Check each supported count, manual edits and offline use before shipping.
+Merlin and the Assassin are always included. With five or six players the Assassin and Morgana fill both Evil seats. Advanced requires three Evil seats and Expert requires four. Only show combinations that pass the existing validator. Check all 17 supported preset and player count combinations, manual edits and offline use before shipping.
 
 These are starting points for playtesting. The [original rules](avalon.md) determine legality. A [community teaching guide](https://github.com/konentung/Discord-Avalon/blob/3188bbb110ed554175b9a62cc8666839dabf7a01/AVALON_RULEBOOK.md) starts with Merlin and the Assassin and introduces Percival and Morgana next. [Boardgame Hub](https://github.com/Ge0rgeChu/boardgame-hub/blob/a6a5ccf99bea39efdff0548d42eb25f8bc1e5540/lib/avalon/game.ts) adds Mordred at seven. [OpenBoardGame](https://github.com/CalvinNeo/OpenBoardGame/blob/cd33e225fc652ede59760948c84149444c034f46/game/avalon.py) also includes Oberon at ten.
 
-### Additional games to evaluate
-
-1. **The Resistance (original)** is the simplest next game. Reuse the private handoff and test which spies recognize one another. Introduce the game picker with the second game.
-2. **Secret Hitler** needs player-count-specific tests for who knows the other Fascists and Hitler.
-3. **Werewolf** needs an agreed edition, role list and boundary between initial knowledge and moderator-led night actions.
-4. **Spyfall** could use the same handoff to share a secret location. It would need an original offline location list. **Mafia** is another candidate if the group prefers a moderator-led game.
-
-For each game, confirm the edition and rules, document what each player can see, and test fixed assignments before adding it to the picker.
-
 ### Release policy proposal
 
-Use semantic versions and Conventional Commit PR titles. A fix can take v0.1.1 to v0.1.2. A feature such as suggested roles can take it to v0.2.0. Keep version bumps in release PRs for now so the version on Setup matches the deployed build. Documentation-only changes can skip a version bump.
+Use semantic versions and Conventional Commit PR titles. A `fix:` can take v0.1.1 to v0.1.2. A `feat:` such as suggested roles can take it to v0.2.0. Keep version bumps in release PRs for now so the version on Setup matches the deployed build. Documentation-only changes can skip a version bump.
 
 The [vehicle catalog release process](https://github.com/jonime/fi-vehicle-catalog/blob/main/RELEASING.md) also handles npm publishing and changes to source data. If manual bumps become easy to miss, automate a reviewable release PR that updates the package version and lockfile, then tags the merged version and generates GitHub release notes. Coordinate the Pages deployment with the version bump so a new feature ships with its new version.

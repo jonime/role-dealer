@@ -83,7 +83,9 @@ export default function App() {
     <main>
       <header className="brand">
         <img alt="" width="42" height="42" src={`${import.meta.env.BASE_URL}icons/dealer-192.png`} />
-        <span>Role Dealer</span>
+        {session.phase === 'setup'
+          ? <h1 tabIndex={-1} ref={heading}>Role Dealer</h1>
+          : <span>Role Dealer</span>}
       </header>
 
       {betweenGames && (update.available || update.applying || update.error) && (
@@ -99,10 +101,6 @@ export default function App() {
 
       {session.phase === 'setup' && (
         <form className="stack" onSubmit={(event) => { event.preventDefault(); begin() }}>
-          <div className="intro">
-            <h1 tabIndex={-1} ref={heading}>{game.name} setup</h1>
-            <p>Deal secret roles on one phone.</p>
-          </div>
           {games.length > 1 && (
             <label className="field">
               Game

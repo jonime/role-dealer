@@ -53,7 +53,7 @@ h2 { font-size: 1rem; }
 h3 { font-size: .95rem; }
 p, small { color: var(--muted); }
 small { font-size: .83rem; }
-.intro p { margin-top: .35rem; }
+.brand h1 { font: inherit; }
 .stack { display: grid; gap: .9rem; }
 .panel {
   background: var(--surface);

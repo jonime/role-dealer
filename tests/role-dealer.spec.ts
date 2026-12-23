@@ -51,7 +51,10 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
   const requests: string[] = []
   page.on('request', (request) => requests.push(request.url()))
   await page.goto('./')
-  await expect(page.getByRole('heading', { name: 'Avalon setup' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Role Dealer' })).toBeFocused()
+  await expect(page.getByText('Deal secret roles on one phone.', { exact: true })).toHaveCount(0)
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('combobox', { name: 'Game', exact: true })).toBeFocused()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 
   await page.getByRole('checkbox', { name: 'Percival' }).check()
@@ -99,7 +102,7 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
   await expect(page.getByText('Player 1 of 5')).toBeVisible()
   await confirmReveal(page)
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Avalon setup' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Role Dealer' })).toBeVisible()
   await expect(page.locator('[data-private]')).toHaveCount(0)
   await expect(page.getByRole('checkbox', { name: 'Percival' })).toBeChecked()
   await page.locator('summary').filter({ hasText: 'Player names' }).click()
@@ -217,7 +220,7 @@ test('switches games, remembers each setup, and deals The Resistance offline', a
 
   await context.setOffline(true)
   await game.selectOption('resistance')
-  await expect(page.getByRole('heading', { name: 'The Resistance setup' })).toBeVisible()
+  await expect(game).toHaveValue('resistance')
   await expect(page.getByText('Optional roles', { exact: true })).toHaveCount(0)
   await expect(firstName).toHaveValue('')
   await count.selectOption('6')

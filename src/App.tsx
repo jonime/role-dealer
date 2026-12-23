@@ -105,7 +105,7 @@ export default function App() {
             <label className="field">
               Game
               <select value={game.id} onChange={(event) => {
-                changeSetup(loadSetup(undefined, event.target.value))
+                changeSetup({ ...loadSetup(undefined, event.target.value, setup.playerCount), names: setup.names })
               }}>
                 {games.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
               </select>
@@ -116,7 +116,7 @@ export default function App() {
               Player count
               <select value={setup.playerCount} onChange={(event) => {
                 const playerCount = Number(event.target.value)
-                changeSetup({ ...setup, playerCount, names: setup.names.slice(0, playerCount) })
+                changeSetup({ ...setup, playerCount })
               }}>
                 {Array.from({ length: game.maxPlayers - game.minPlayers + 1 }, (_, index) => {
                   const count = game.minPlayers + index
@@ -132,7 +132,7 @@ export default function App() {
                     Player {index + 1}
                     <input type="text" maxLength={maxNameLength} autoComplete="off" value={setup.names[index] ?? ''}
                       onChange={(event) => {
-                        const names = Array.from({ length: setup.playerCount }, (_, i) =>
+                        const names = Array.from({ length: Math.max(setup.playerCount, setup.names.length) }, (_, i) =>
                           i === index ? event.target.value : setup.names[i] ?? '',
                         )
                         changeSetup({ ...setup, names })

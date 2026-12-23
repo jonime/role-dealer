@@ -20,5 +20,15 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
+      - name: Run browser tests in Playwright Docker image
+        run: |
+          playwright_version=$(node -p 'require("./node_modules/@playwright/test/package.json").version')
+          node_bin=$(dirname "$(node -p 'process.execPath')")
+          docker run --rm --init --ipc=host \
+            --user "$(id -u):$(id -g)" \
+            --env CI --env HOME=/tmp \
+            --mount "type=bind,src=$PWD,dst=/app" \
+            --mount "type=bind,src=$(dirname "$node_bin"),dst=/opt/node,readonly" \
+            --workdir /app \
+            "mcr.microsoft.com/playwright:v${playwright_version}-noble" \
+            bash -c 'export PATH="/opt/node/bin:$PATH"; npm run test:browser'

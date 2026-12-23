@@ -271,7 +271,7 @@ export default function App() {
             {session.seats.map((player) => (
               <li key={player.number}>
                 <strong>{revealPlayerLabel(player)}</strong>
-                <span>{player.role.name} · {player.role.alignment}</span>
+                <span>{game.teamOnlyRoles ? player.role.alignment : `${player.role.name} · ${player.role.alignment}`}</span>
               </li>
             ))}
           </ul>

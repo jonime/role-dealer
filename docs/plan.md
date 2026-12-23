@@ -219,6 +219,7 @@ Local-only role dealing protects against accidental exposure in normal use; it i
 - Complete an entire setup on a small Android/Chrome viewport and an iPhone/Safari viewport (real devices where available).
 - Verify optional names and anonymous seats, minimum and maximum player counts, and changing role options.
 - Verify that the handoff page, previous screen, interruption and reload do not accidentally reveal private information.
+- After a deal, verify that **All roles** shows team names for The Resistance and role names alongside teams for Avalon.
 - Verify keyboard navigation and readable contrast; no horizontal overflow on the smallest supported view.
 - Install/open the app as a PWA where supported, then complete a new deal while offline after the initial cache is ready.
 - Check the deployed GitHub Pages URL, including direct refresh, asset loading, manifest scope and service worker behavior.
@@ -301,7 +302,7 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
   Vite builds the landing page at `/` and the React app at `/play/`. Ordinary links support direct visits and refreshes on GitHub Pages. Setup, handoff, and reveal remain React state. The manifest keeps its identity and launches at `/play/`. A standalone launch at the former start URL opens Setup.
 
 - [ ] **Verify the landing page after deployment.** Check live indexing and test the transition from an existing home-screen install. Consider an About page when there is enough project or privacy information for a separate page. Add a sitemap when multiple public pages warrant indexing.
-- [x] **Offer an optional end-of-game role reveal.** Reuse the private reveal’s hold gesture and keyboard confirmation. Protect actions that discard the current deal with the same confirmation, including a restart, changing setup, or accepting an update from Ready to play.
+- [x] **Offer an optional end-of-game role reveal.** Reuse the private reveal’s hold gesture and keyboard confirmation. Show only teams for The Resistance and show roles alongside teams for Avalon. Protect actions that discard the current deal with the same confirmation, including a restart, changing setup, or accepting an update from Ready to play.
 
 ### Proposed release roadmap
 

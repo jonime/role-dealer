@@ -20,12 +20,23 @@ describe('RD-06–RD-09 and RD-11 session', () => {
     expect(revealSeat(transition(hidden, 'reveal'))).toBe(seats[0])
   })
 
-  it('advances to a hidden handoff and drops assignments at completion', () => {
+  it('keeps the deal hidden at completion and only opens it for review', () => {
     const first = transition(startSession(seats), 'reveal')
     const second = transition(first, 'advance')
     expect(currentSeat(second)).toBe(seats[1])
     expect(revealSeat(second)).toBeUndefined()
-    expect(transition(transition(second, 'reveal'), 'advance')).toEqual({ phase: 'complete' })
+    const complete = transition(transition(second, 'reveal'), 'advance')
+    expect(complete).toEqual({ phase: 'complete', seats })
+    expect(currentSeat(complete)).toBeUndefined()
+    expect(revealSeat(complete)).toBeUndefined()
+    expect(transition(complete, 'reveal')).toBe(complete)
+    const review = transition(complete, 'review')
+    expect(review).toEqual({ phase: 'review', seats })
+    expect(transition(review, 'interrupt')).toEqual(complete)
+    expect(transition(review, 'hide review')).toEqual(complete)
+    expect(transition(complete, 'reset')).toEqual(initialSession)
+    const newSeats = [...seats].reverse()
+    expect(transition(complete, { seats: newSeats })).toEqual(startSession(newSeats))
   })
 
   it('starts fresh and clears a session when changing setup', () => {

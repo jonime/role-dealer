@@ -51,7 +51,7 @@ Select game → Configure → Deal → Pass to player
                           ↓
                     Ready to play
                           ↓
-              Deal again / Change setup
+           Review roles / New game / Change setup
 ```
 
 ### Screens
@@ -77,12 +77,12 @@ Select game → Configure → Deal → Pass to player
 - Use concise, original wording; do not reproduce commercial cards, artwork, logos, narration or rulebook text.
 - A single activation of Hide & pass removes the private content before moving to the next player. Place it lower than the reveal control in the normal flow.
 - On interruption (app hidden or phone locked), hide private content and require an explicit reveal again.
-- Do not provide a previous-player or show-all-roles control.
+- Keep earlier players’ roles hidden throughout the handoff.
 
 **Ready to play**
 - Confirm that every player has seen their information.
-- Offer Deal again (new random assignment) and Change setup.
-- Clear previous secret assignments and reveal state. Preserve reusable non-secret settings only.
+- After the tabletop game ends, players can hold to reveal all roles and tap **Hide roles** to cover the list. Backgrounding the app hides the list and requires a fresh confirmation.
+- Hold to start a new deal or change setup. Either action clears the old deal. Refreshing or closing the app clears it too.
 
 ### Visual and accessibility requirements
 
@@ -186,7 +186,7 @@ Separate state into two categories:
 | Dealt roles, private knowledge, current reveal and progress | In-memory session only |
 | Static app assets | Service worker cache |
 
-Represent progress explicitly: setup → handoff → revealing → handoff/complete. Browser back navigation must not redisplay a previous player's private information. Clear session state on completion, restart or confirmed cancellation.
+Represent progress from setup through private handoffs to Ready to play. Keep the dealt roles in memory for optional end-of-game review. Hide the review on interruption and clear the deal on refresh, restart, or change of setup. Browser back navigation must preserve the privacy of earlier reveals.
 
 Local-only role dealing protects against accidental exposure in normal use; it is **not** anti-cheat security against someone with access to browser developer tools, device memory or screenshots. Do not claim otherwise. There is also no messaging or synchronization between devices.
 
@@ -196,7 +196,7 @@ Local-only role dealing protects against accidental exposure in normal use; it i
 - Use the path reported by GitHub Pages to configure the Vite base path, manifest and service worker scope.
 - Avoid server-dependent routes or URL state carrying roles.
 - Precache the application shell and required assets, not session state.
-- Check for service worker updates on open, when returning to the foreground, and after reconnecting. Offer **Update now** on Setup and Ready to play. Reload only the tab where the user confirms the update, preserving saved setup and leaving active deals in other tabs running. An already downloaded update can be applied offline.
+- Check for service worker updates on open, when returning to the foreground, and after reconnecting. Offer **Update now** on Setup. On Ready to play, explain that the update clears the current deal and require **Hold to update**. Applying an update preserves saved setup and leaves deals in other tabs running. An already downloaded update can be applied offline.
 - Document development, testing, building, deployment and home-screen installation in README.
 - Use browser-supported install instructions; do not assume every platform provides a custom install prompt.
 
@@ -219,6 +219,7 @@ Local-only role dealing protects against accidental exposure in normal use; it i
 - Complete an entire setup on a small Android/Chrome viewport and an iPhone/Safari viewport (real devices where available).
 - Verify optional names and anonymous seats, minimum and maximum player counts, and changing role options.
 - Verify that the handoff page, previous screen, interruption and reload do not accidentally reveal private information.
+- After a deal, verify that **All roles** shows team names for The Resistance and role names alongside teams for Avalon.
 - Verify keyboard navigation and readable contrast; no horizontal overflow on the smallest supported view.
 - Install/open the app as a PWA where supported, then complete a new deal while offline after the initial cache is ready.
 - Check the deployed GitHub Pages URL, including direct refresh, asset loading, manifest scope and service worker behavior.
@@ -292,15 +293,16 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 
 ## 11. Proposed follow-ups
 
-- [x] **Offer PWA updates between games.** Check for an updated service worker when Role Dealer opens or returns to the foreground online. Once the new version is ready, show an **Update available** notice with an **Update now** button on Setup and Ready to play. Applying the update reloads into the new version and preserves saved setup preferences. Defer activation during an active deal, and keep the cached version playable offline.
+- [x] **Offer PWA updates between games.** Check for an updated service worker when Role Dealer opens or returns to the foreground online. Show **Update now** on Setup and **Hold to update** when a deal is ready for play or review. Applying the update preserves saved setup preferences. Defer activation during private handoff and role review, and keep the cached version playable offline.
 - [x] **Show player names on the private reveal screen.** Use names on their own when they identify a single player. Keep seat numbers for unnamed players and shared names.
-- [ ] **Make installation easier to discover.** Add an optional **Install app** action on Setup when the browser exposes `beforeinstallprompt`. Open the native prompt only after the user taps the action. On iPhone Safari, show concise **Share → Add to Home Screen** instructions. Hide install guidance when the app is running standalone, and keep it out of the role handoff. Verify the prompt in Android Chrome and the instructions on an iPhone. [MDN install prompt guidance](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeinstallprompt) · [Apple iPhone instructions](https://support.apple.com/guide/iphone/turn-a-website-into-an-app-iph42ab2f3a7/ios)
+- [x] **Make installation easier to discover.** Setup offers **Install app** when the browser exposes `beforeinstallprompt` and opens the native prompt on tap. On iPhone Safari, Setup shows **Share → Add to Home Screen** instructions. Installation guidance is hidden in standalone mode and outside Setup. The user verified the installation guidance on real mobile devices. [MDN install prompt guidance](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeinstallprompt) · [Apple iPhone instructions](https://support.apple.com/guide/iphone/turn-a-website-into-an-app-iph42ab2f3a7/ios)
 
 - [x] **Publish a crawlable landing page.** Explain the supported games and offline, private role dealing in HTML. Include page and sharing metadata and a direct link to Setup.
 
   Vite builds the landing page at `/` and the React app at `/play/`. Ordinary links support direct visits and refreshes on GitHub Pages. Setup, handoff, and reveal remain React state. The manifest keeps its identity and launches at `/play/`. A standalone launch at the former start URL opens Setup.
 
 - [ ] **Verify the landing page after deployment.** Check live indexing and test the transition from an existing home-screen install. Consider an About page when there is enough project or privacy information for a separate page. Add a sitemap when multiple public pages warrant indexing.
+- [x] **Offer an optional end-of-game role reveal.** Reuse the private reveal’s hold gesture and keyboard confirmation. Show only teams for The Resistance and show roles alongside teams for Avalon. Protect actions that discard the current deal with the same confirmation, including a restart, changing setup, or accepting an update from Ready to play.
 
 ### Proposed release roadmap
 
@@ -314,7 +316,7 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 
 Before adding each game to the picker, confirm the edition and rules, document what each player can see, and test fixed assignments.
 
-When adding a game to the picker, update the social preview description in `index.html` and the copy in `public/social-preview.jpg` to reflect the supported games. Check the preview by sharing the live site after deployment.
+When adding a game to the picker, update the landing page’s supported-games list. Review the social preview description in `index.html` and the artwork in `public/social-preview.jpg` if the addition changes how the app should be described. Check the preview by sharing the live site after changing it.
 
 ### v0.2.0 setup changes
 

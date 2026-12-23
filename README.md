@@ -9,7 +9,7 @@
 3. Pass the phone to the player on screen. Hold and release the reveal button to see your role. With a keyboard or assistive technology, activate the button twice.
 4. Tap **Hide & pass** before handing over the phone. Repeat until **Ready to play** appears, then continue with the physical game.
 
-For another round, choose **Deal again** to shuffle with the same settings or **Change setup** to edit them.
+After the tabletop game ends, use **Hold to reveal all roles** to show everyone’s roles. When you’re ready to discard the deal, use **Hold for new game** to shuffle with the same settings or **Hold to change setup** to edit them.
 
 ## What stays on the phone?
 
@@ -19,11 +19,11 @@ Role Dealer remembers the last game, player count, names and role preferences on
 
 ## Play offline
 
-Open [Setup](https://roledealer.app/play/) online first so the browser can cache the app. To add a home screen shortcut, use **Share → Add to Home Screen** in Safari on iPhone or the install option in Chrome’s menu on Android.
+Open [Setup](https://roledealer.app/play/) online first so the browser can cache the app. Tap **Install app** if it appears on Setup. You can also use **Share → Add to Home Screen** in Safari on iPhone or the install option in Chrome’s menu on Android.
 
 Launch from the icon once while online, since installed apps may use separate storage. Before game night, try reopening the app in airplane mode.
 
-When **Update now** appears on Setup or Ready to play, tap it to reload the app and keep your saved settings.
+When an update is available, tap **Update now** on Setup. On Ready to play, use **Hold to update** only after the game ends. Updating keeps your saved settings but discards the current deal.
 
 ## Contributing
 

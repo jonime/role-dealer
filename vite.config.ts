@@ -22,7 +22,7 @@ export default defineConfig(({ command, isPreview }) => ({
         id: './',
         name: 'Role Dealer',
         short_name: 'Role Dealer',
-        description: 'Privately deal roles for Avalon and The Resistance on one phone.',
+        description: 'Privately deal roles for social deduction games on one phone.',
         start_url: './play/',
         scope: './',
         display: 'standalone',

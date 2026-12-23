@@ -107,8 +107,7 @@ export default function App() {
             <label className="field">
               Game
               <select value={game.id} onChange={(event) => {
-                const next = games.find(({ id }) => id === event.target.value)
-                if (next) changeSetup(next.defaultSetup)
+                changeSetup(loadSetup(undefined, event.target.value))
               }}>
                 {games.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
               </select>
@@ -146,7 +145,7 @@ export default function App() {
             </details>
           </section>
 
-          <fieldset className="panel options">
+          {game.options.length > 0 && <fieldset className="panel options">
             <legend>Optional roles</legend>
             {presets && presets.length > 0 && (
               <div className="role-presets">
@@ -184,12 +183,12 @@ export default function App() {
                 }} />
               </label>
             ))}
-          </fieldset>
+          </fieldset>}
 
           {'error' in configuration ? <p className="error" role="status">{configuration.error}</p> : (
             <section className="panel composition" aria-labelledby="composition-title">
               <h2 id="composition-title">Role composition</h2>
-              {['Good', 'Evil'].map((alignment) => {
+              {[...new Set(configuration.roles.map(({ alignment }) => alignment))].map((alignment) => {
                 const counts = composition(configuration.roles.filter((role) => role.alignment === alignment))
                 return (
                   <div className="team" key={alignment}>

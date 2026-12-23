@@ -202,6 +202,50 @@ test('role checkboxes stay in place as preset help text changes', async ({ page 
   expect(await checkboxOffset()).toBe(initialOffset)
 })
 
+test('switches games, remembers each setup, and deals The Resistance offline', async ({ page, context }) => {
+  await page.goto('./')
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+  await page.reload()
+  const game = page.getByRole('combobox', { name: 'Game', exact: true })
+  const count = page.getByLabel('Player count')
+  const names = page.locator('summary').filter({ hasText: 'Player names' })
+  const firstName = page.getByLabel('Player 1', { exact: true })
+  await count.selectOption('7')
+  await page.getByLabel('Suggested roles').selectOption('advanced')
+  await names.click()
+  await firstName.fill('Robin')
+
+  await context.setOffline(true)
+  await game.selectOption('resistance')
+  await expect(page.getByRole('heading', { name: 'The Resistance setup' })).toBeVisible()
+  await expect(page.getByText('Optional roles', { exact: true })).toHaveCount(0)
+  await expect(firstName).toHaveValue('')
+  await count.selectOption('6')
+  await firstName.fill('Alex')
+  await game.selectOption('avalon')
+  await expect(count).toHaveValue('7')
+  await expect(firstName).toHaveValue('Robin')
+  await expect(page.getByLabel('Suggested roles')).toHaveValue('advanced')
+  await game.selectOption('resistance')
+  await page.reload()
+  await expect(game).toHaveValue('resistance')
+  await expect(count).toHaveValue('6')
+  await names.click()
+  await expect(firstName).toHaveValue('Alex')
+
+  await page.getByRole('button', { name: 'Deal roles' }).tap()
+  await expect(game).toHaveCount(0)
+  const roles: string[] = []
+  for (let seat = 1; seat <= 6; seat++) {
+    await expect(page.getByText(`Player ${seat} of 6`, { exact: true })).toBeVisible()
+    await confirmReveal(page)
+    roles.push(await page.locator('[data-private]').getByRole('heading').innerText())
+    await page.getByRole('button', { name: 'Hide & pass' }).tap()
+  }
+  expect(roles.sort()).toEqual([...Array(4).fill('Resistance member'), ...Array(2).fill('Spy')])
+  await expect(page.getByRole('heading', { name: 'Ready to play' })).toBeVisible()
+})
+
 test('RD-12–RD-15: production manifest and a new 10-player deal work offline', async ({ page, context, baseURL }) => {
   const requested: string[] = []
   context.on('request', (request) => requested.push(request.url()))

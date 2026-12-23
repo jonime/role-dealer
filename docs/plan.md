@@ -288,3 +288,8 @@ When the project grows, split game rules into files such as `specs/games/avalon.
 | Lightweight spec-driven development | Give agents stable requirements and acceptance checks without process overhead. |
 
 The user confirmed original *The Resistance: Avalon* for 5–10 players with its four optional characters. The MVP uses the proposed React stack and an original, high-contrast visual identity.
+
+## 11. Proposed follow-ups
+
+- [ ] **Offer PWA updates between games.** Check for an updated service worker when Role Dealer opens or returns to the foreground online. Once the new version is ready, show an **Update available** notice with an **Update now** button on Setup and Ready to play. Applying the update reloads into the new version and preserves saved setup preferences. Defer activation during an active deal, and keep the cached version playable offline.
+- [ ] **Show the current player's name on the private reveal screen.** When a custom name is set, show it alongside the existing seat progress above the role card, for example **Player 1 of 5 · Alex**. Keep **Player 1 of 5** on its own for unnamed seats.

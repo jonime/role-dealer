@@ -68,13 +68,13 @@ Select game → Configure → Deal → Pass to player
 
 **Pass to player**
 - Show the current player's name or number and progress (e.g. Player 3 of 7).
-- Do not display private information until the player explicitly chooses Reveal.
+- Pointer input reveals only after a 600 ms hold followed by release on the control. A short tap, leaving the control, pointer cancellation or an interruption cancels the hold. Keyboard and assistive activation use an explicit second confirmation without a time limit.
 - Use one prominent primary button.
 
 **Private reveal**
 - Show the current player's role, relevant team alignment and only the information the rules permit this player to know.
 - Use concise, original wording; do not reproduce commercial cards, artwork, logos, narration or rulebook text.
-- A clear Hide & pass action removes the private content before moving to the next player.
+- A single activation of Hide & pass removes the private content before moving to the next player. Place it lower than the reveal control in the normal flow.
 - On interruption (app hidden or phone locked), hide private content and require an explicit reveal again.
 - Do not provide a previous-player or show-all-roles control.
 
@@ -105,7 +105,7 @@ Treat these requirement IDs as stable references for implementation, tests and P
 | RD-03 | A valid deal gives every player exactly one role and matches all configured role counts. |
 | RD-04 | Use an unbiased shuffle driven by Web Crypto. Inject a random source for deterministic tests; avoid random sorting and modulo bias. |
 | RD-05 | Private knowledge is calculated from the complete assignment following the selected game rules. No player receives unauthorized information. |
-| RD-06 | The normal flow exposes private information only after an explicit reveal for the current player. |
+| RD-06 | The normal flow exposes private information only after a completed hold or accessible confirmation for the current player. |
 | RD-07 | Hiding a role immediately removes private text from the rendered UI. The next player starts on a neutral handoff screen. |
 | RD-08 | Backgrounding the app while revealing a role returns it to a hidden state without advancing the player. |
 | RD-09 | Refreshing or closing the app never restores an active deal or a previously revealed role. |
@@ -241,7 +241,7 @@ Each milestone should leave the project in a working, testable state. Prefer sma
 | Requirements | Verified |
 | --- | --- |
 | RD-01–RD-05 | Unit tests cover composition at each supported count, incompatible options, unbiased draws with deterministic inputs and visibility for all eight roles. |
-| RD-06–RD-11 | Unit tests cover session transitions and storage fallbacks. Chromium completes the five-player flow, confirms focus and keyboard reveal, simulates a hidden page, checks removal of private content and verifies replay and reload. |
+| RD-06–RD-11 | Unit tests cover session transitions and storage fallbacks. Chromium completes the five-player flow, confirms focus and keyboard confirmation, checks short taps and cancelled touch holds, simulates a hidden page, checks removal of private content and verifies replay and reload. |
 | RD-12–RD-15 | Chromium loads the production repository path, confirms worker control and manifest icons, reloads offline, and completes a ten-player deal. Browser tests check that requests stay under the app path even when names are in use. Chromium reported no installability errors in a regular profile. |
 | Mobile layout | Chromium checks at 320 px, Pixel 7, iPhone 13 and desktop viewport sizes found no horizontal overflow. Setup and handoff were visually reviewed at 320 px. |
 

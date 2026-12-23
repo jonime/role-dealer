@@ -9,7 +9,7 @@ Privately deal roles for the original *The Resistance: Avalon* on one phone. Rol
 1. Open Role Dealer online once so the browser can cache the app.
 2. On Android Chrome, use the browser menu to install the app or add it to your home screen. On iPhone Safari, use **Share → Add to Home Screen**. Menu labels vary by browser.
 3. Reopen the app once online from its icon if your browser uses separate storage for installed apps. When the offline cache is ready, you can reopen Role Dealer and deal with airplane mode on.
-4. Choose the player count and optional characters. Add names if helpful, then deal and pass the phone to the player named on the screen.
+4. Choose the player count and optional characters. Add names if helpful, then deal and pass the phone to the player named on the screen. Hold and release to reveal your role, or activate the control twice using a keyboard or assistive technology. Tap **Hide & pass** to cover your role immediately.
 
 Names and valid setup preferences are stored locally. Refreshing starts at setup and discards the active deal. Private reveals are hidden when the page is backgrounded. This flow helps prevent accidental exposure during normal play. Anyone with access to device memory, developer tools or screenshots can inspect secrets. Close all Role Dealer tabs or windows between games to let a waiting offline update take effect.
 

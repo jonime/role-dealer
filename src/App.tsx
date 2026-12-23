@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import RevealButton from './RevealButton'
 import { deal } from './engine/deal'
 import { currentSeat, initialSession, revealSeat, transition } from './engine/session'
 import { games } from './games/registry'
@@ -155,8 +156,8 @@ export default function App() {
         <section className="stage stack">
           <p className="progress">Player {seat.number} of {setup.playerCount}</p>
           <h1 tabIndex={-1} ref={heading}>Pass to {seat.name}</h1>
-          <p>When you have the phone to yourself, reveal your role.</p>
-          <button className="primary" onClick={() => { if (!document.hidden) send('reveal') }}>Reveal</button>
+          <p>When you have the phone to yourself, hold and release to see your role.</p>
+          <RevealButton onReveal={() => send('reveal')} />
         </section>
       )}
 
@@ -175,7 +176,7 @@ export default function App() {
               </ul>
             )}
           </div>
-          <button className="primary" onClick={() => send('advance')}>Hide &amp; pass</button>
+          <button className="primary hide-pass" onClick={() => send('advance')}>Hide &amp; pass</button>
         </section>
       )}
 

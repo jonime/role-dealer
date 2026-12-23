@@ -1,4 +1,49 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+
+async function confirmReveal(page: Page) {
+  await page.getByRole('button', { name: 'Hold to reveal' }).press('Enter')
+  await page.getByRole('button', { name: 'Confirm reveal' }).press('Enter')
+}
+
+test('RD-06 and RD-07: accidental touch rolls off safely and a deliberate hold reveals', async ({ page, context }) => {
+  await page.goto('./')
+  await page.getByRole('button', { name: 'Deal roles' }).tap()
+  const reveal = page.getByRole('button', { name: 'Hold to reveal' })
+  const privateCard = page.locator('[data-private]')
+  await reveal.tap()
+  await reveal.tap()
+  await expect(privateCard).toHaveCount(0)
+
+  const box = (await reveal.boundingBox())!
+  const point = { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + box.height / 2) }
+  const touch = await context.newCDPSession(page)
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] })
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...point, x: 2 }] })
+  await page.waitForTimeout(700)
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect(privateCard).toHaveCount(0)
+
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] })
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { value: true, configurable: true })
+    document.dispatchEvent(new Event('visibilitychange'))
+    Reflect.deleteProperty(document, 'hidden')
+  })
+  await page.waitForTimeout(700)
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect(privateCard).toHaveCount(0)
+
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] })
+  await page.waitForTimeout(700)
+  await expect(privateCard).toHaveCount(0)
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect(privateCard).toBeVisible()
+  const hide = page.getByRole('button', { name: 'Hide & pass' })
+  expect((await hide.boundingBox())!.y).toBeGreaterThan(box.y + box.height)
+  await hide.tap()
+  await expect(privateCard).toHaveCount(0)
+  await expect(page.getByText('Player 2 of 5')).toBeVisible()
+})
 
 test('RD-01–RD-11: validate, reveal privately, recover from interruption and replay', async ({ page, baseURL }) => {
   const requests: string[] = []
@@ -19,7 +64,12 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
   await expect(page.locator('[data-private]')).toHaveCount(0)
 
   await page.keyboard.press('Tab')
-  await expect(page.getByRole('button', { name: 'Reveal' })).toBeFocused()
+  await expect(page.getByRole('button', { name: 'Hold to reveal' })).toBeFocused()
+  await page.keyboard.down('Enter')
+  await page.keyboard.down('Enter')
+  await page.keyboard.up('Enter')
+  await expect(page.locator('[data-private]')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Confirm reveal' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('[data-private]')).toBeVisible()
   await page.evaluate(() => {
@@ -32,7 +82,7 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
 
   for (let seat = 1; seat <= 5; seat++) {
     await expect(page.getByText(`Player ${seat} of 5`)).toBeVisible()
-    await page.getByRole('button', { name: 'Reveal' }).click()
+    await confirmReveal(page)
     await expect(page.locator('[data-private]')).toBeVisible()
     await page.getByRole('button', { name: 'Hide & pass' }).click()
     await expect(page.locator('[data-private]')).toHaveCount(0)
@@ -41,7 +91,7 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
   await expect(page.getByRole('heading', { name: 'Ready to play' })).toBeVisible()
   await page.getByRole('button', { name: 'Deal again' }).click()
   await expect(page.getByText('Player 1 of 5')).toBeVisible()
-  await page.getByRole('button', { name: 'Reveal' }).click()
+  await confirmReveal(page)
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Avalon setup' })).toBeVisible()
   await expect(page.locator('[data-private]')).toHaveCount(0)
@@ -72,7 +122,7 @@ test('RD-12–RD-15: production manifest and a new 10-player deal work offline',
   await page.getByRole('button', { name: 'Deal roles' }).click()
   for (let seat = 1; seat <= 10; seat++) {
     await expect(page.getByText(`Player ${seat} of 10`)).toBeVisible()
-    await page.getByRole('button', { name: 'Reveal' }).click()
+    await confirmReveal(page)
     await page.getByRole('button', { name: 'Hide & pass' }).click()
   }
   await expect(page.getByRole('heading', { name: 'Ready to play' })).toBeVisible()

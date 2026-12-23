@@ -163,3 +163,8 @@ summary small { margin-inline-start: .4rem; }
 .hide-pass { margin-block-start: 3rem; }
 
 .update-notice { margin-block-end: 1rem; }
+
+.app-version {
+  font-size: .8rem;
+  text-align: center;
+}

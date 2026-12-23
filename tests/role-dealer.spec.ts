@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import packageInfo from '../package.json' with { type: 'json' }
 
 async function confirmReveal(page: Page) {
   await page.getByRole('button', { name: 'Hold to reveal' }).press('Enter')
@@ -153,6 +154,7 @@ test('RD-12–RD-15: production manifest and a new 10-player deal work offline',
 
   await context.setOffline(true)
   await page.reload()
+  await expect(page.getByText(`v${packageInfo.version}`, { exact: true })).toBeVisible()
   await page.getByLabel('Player count').selectOption('10')
   await page.getByRole('button', { name: 'Deal roles' }).click()
   for (let seat = 1; seat <= 10; seat++) {

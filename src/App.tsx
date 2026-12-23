@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
+import { version } from '../package.json'
 import { flushSync } from 'react-dom'
 import RevealButton from './RevealButton'
 import { deal } from './engine/deal'
@@ -170,6 +171,7 @@ export default function App() {
             </section>
           )}
           <button type="submit" className="primary" disabled={'error' in configuration || update.applying}>Deal roles</button>
+          <p className="app-version">v{version}</p>
         </form>
       )}
 

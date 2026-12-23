@@ -62,8 +62,8 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
 
   await page.getByRole('button', { name: 'Deal roles' }).click()
   await expect(page.getByRole('heading', { name: 'Pass to Robin' })).toBeFocused()
-  const namedProgress = page.getByText('Player 1 of 5 · Robin', { exact: true })
-  await expect(namedProgress).toHaveCount(0)
+  const revealedName = page.getByText('Robin', { exact: true })
+  await expect(revealedName).toHaveCount(0)
   await expect(page.locator('[data-private]')).toHaveCount(0)
 
   await page.keyboard.press('Tab')
@@ -75,7 +75,7 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
   await expect(page.getByRole('button', { name: 'Confirm reveal' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('[data-private]')).toBeVisible()
-  await expect(namedProgress).toBeVisible()
+  await expect(revealedName).toBeVisible()
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { value: true, configurable: true })
     document.dispatchEvent(new Event('visibilitychange'))
@@ -83,7 +83,7 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
   })
   await expect(page.getByRole('heading', { name: 'Pass to Robin' })).toBeVisible()
   await expect(page.locator('[data-private]')).toHaveCount(0)
-  await expect(namedProgress).toHaveCount(0)
+  await expect(revealedName).toHaveCount(0)
 
   for (let seat = 1; seat <= 5; seat++) {
     await expect(page.getByText(`Player ${seat} of 5`)).toBeVisible()
@@ -104,6 +104,36 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
   await page.locator('summary').filter({ hasText: 'Player names' }).click()
   await expect(page.getByRole('textbox', { name: 'Player 1', exact: true })).toHaveValue('Robin')
   expect(requests.every((url) => url.startsWith(baseURL!) && !url.includes('Robin'))).toBe(true)
+})
+
+test('the private reveal uses names and numbers only where needed', async ({ page }) => {
+  // 419 selects the last index in each shuffle step for seven players.
+  await page.addInitScript(() => {
+    const random = crypto.getRandomValues.bind(crypto)
+    crypto.getRandomValues = (values) => {
+      if (values instanceof Uint32Array && values.length === 1) {
+        values[0] = 419
+        return values
+      }
+      return random(values)
+    }
+  })
+  await page.goto('./')
+  await page.getByLabel('Player count').selectOption('7')
+  await page.locator('summary').filter({ hasText: 'Player names' }).click()
+  for (const [seat, name] of [[1, 'Ohto'], [2, 'Pate'], [5, 'Pete'], [6, 'Pate']] as const) {
+    await page.getByRole('textbox', { name: `Player ${seat}`, exact: true }).fill(name)
+  }
+  await page.getByRole('button', { name: 'Deal roles' }).tap()
+  await confirmReveal(page)
+  const roleCard = page.locator('[data-private]')
+  await expect(roleCard.getByRole('heading', { name: 'Merlin' })).toBeVisible()
+  await expect(page.getByText('Ohto', { exact: true })).toBeVisible()
+  await expect(page.getByText('Player 1 of 7', { exact: false })).toHaveCount(0)
+  await expect(roleCard.getByRole('listitem')).toHaveText(['Pete', 'Player 6 · Pate', 'Player 7'])
+  await page.getByRole('button', { name: 'Hide & pass' }).tap()
+  await confirmReveal(page)
+  await expect(page.getByText('Player 2 of 7 · Pate', { exact: true })).toBeVisible()
 })
 
 test('RD-12–RD-15: production manifest and a new 10-player deal work offline', async ({ page, context, baseURL }) => {

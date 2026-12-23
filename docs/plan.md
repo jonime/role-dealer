@@ -72,7 +72,7 @@ Select game → Configure → Deal → Pass to player
 - Use one prominent primary button.
 
 **Private reveal**
-- Show the current player's role, relevant team alignment and only the information the rules permit this player to know. Append the current player's custom name to the seat progress above the role card when a name is set.
+- Show the current player's role, relevant team alignment and only the information the rules permit this player to know. Show the current player's name above the role card and use names for known players in the card. Use seat numbers for unnamed players and to distinguish shared names.
 - Use concise, original wording; do not reproduce commercial cards, artwork, logos, narration or rulebook text.
 - A single activation of Hide & pass removes the private content before moving to the next player. Place it lower than the reveal control in the normal flow.
 - On interruption (app hidden or phone locked), hide private content and require an explicit reveal again.
@@ -292,4 +292,4 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 ## 11. Proposed follow-ups
 
 - [ ] **Offer PWA updates between games.** Check for an updated service worker when Role Dealer opens or returns to the foreground online. Once the new version is ready, show an **Update available** notice with an **Update now** button on Setup and Ready to play. Applying the update reloads into the new version and preserves saved setup preferences. Defer activation during an active deal, and keep the cached version playable offline.
-- [ ] **Show the current player's name on the private reveal screen.** When a custom name is set, show it alongside the existing seat progress above the role card, for example **Player 1 of 5 · Alex**. Keep **Player 1 of 5** on its own for unnamed seats.
+- [x] **Show player names on the private reveal screen.** Use names on their own when they identify a single player. Keep seat numbers for unnamed players and shared names.

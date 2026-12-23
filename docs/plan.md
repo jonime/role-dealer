@@ -246,7 +246,7 @@ Each milestone should leave the project in a working, testable state. Prefer sma
 | RD-12–RD-15 | Chromium loads the production repository path, confirms worker control and manifest icons, reloads offline, and completes a ten-player deal. Browser tests check that requests stay under the app path even when names are in use. Chromium reported no installability errors in a regular profile. |
 | Mobile layout | Chromium checks at 320 px, Pixel 7, iPhone 13 and desktop viewport sizes found no horizontal overflow. Setup and handoff were visually reviewed at 320 px. |
 
-GitHub Actions deployed the production build to [GitHub Pages](https://jonime.github.io/role-dealer/). The user verified **Update now** on the installed app, reopened it from the home screen and completed a deal in airplane mode, and confirmed that a quick tap on **Hold to reveal** kept the role hidden. Locking and unlocking the phone during a reveal required an explicit reveal again. The user also verified offline play and private reveals on an iPhone. Update detection on the installed iPhone app remains to be checked with v0.1.1.
+GitHub Actions deployed the production build to [GitHub Pages](https://jonime.github.io/role-dealer/). The user verified **Update now** on the installed app, reopened it from the home screen and completed a deal in airplane mode, and confirmed that a quick tap on **Hold to reveal** kept the role hidden. Locking and unlocking the phone during a reveal required an explicit reveal again. The user also verified offline play and private reveals on an iPhone and confirmed that the v0.1.1 update worked in Safari.
 
 ## 8. Spec-driven development workflow
 
@@ -294,3 +294,38 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 
 - [x] **Offer PWA updates between games.** Check for an updated service worker when Role Dealer opens or returns to the foreground online. Once the new version is ready, show an **Update available** notice with an **Update now** button on Setup and Ready to play. Applying the update reloads into the new version and preserves saved setup preferences. Defer activation during an active deal, and keep the cached version playable offline.
 - [x] **Show player names on the private reveal screen.** Use names on their own when they identify a single player. Keep seat numbers for unnamed players and shared names.
+
+### Proposed release roadmap
+
+| Target | Scope | What to verify |
+| --- | --- | --- |
+| v0.2.0 | Editable Avalon role suggestions and a GitHub link on Setup | Playtest the presets with groups of different experience levels. Check the link and offline setup on a phone. |
+| v0.3.0 | Original *The Resistance* and a game picker | Check which spies recognize one another and keep each game's settings separate. |
+| v0.4.0 | *Secret Hitler* | Test who recognizes Hitler and the other Fascists at each supported player count. |
+| v0.5.0 | *Werewolf* | Agree on an edition and role list. Identify which information belongs in setup and which actions the moderator handles at night. |
+| Later | Evaluate *Spyfall* and *Mafia* | Explore an original offline location list for Spyfall and a moderator-led setup for Mafia. |
+
+Before adding each game to the picker, confirm the edition and rules, document what each player can see, and test fixed assignments.
+
+### v0.2.0 setup changes
+
+Start with Avalon role suggestions. Add a **GitHub** link beside the version at the bottom of Setup. Open the [Role Dealer repository](https://github.com/jonime/role-dealer) only on tap. Keep the link out of the handoff and private reveal screens.
+
+Keep the current first-game default. A compact **Suggested roles** control above the optional roles could show each available combination and a one-line explanation. Selecting one sets the optional roles and updates the existing composition summary. Players can still edit the checkboxes. Keep names and player count intact. On count changes, revalidate the selection and explain any conflict before dealing.
+
+| Experience | Players | Optional roles | What changes |
+| --- | --- | --- | --- |
+| Beginner | 5–10 | None | Learn how Merlin and the Assassin interact. |
+| Intermediate | 5–10 | Percival and Morgana | Percival sees two candidates for Merlin. |
+| Advanced | 7–10 | Percival, Morgana and Mordred | Mordred is hidden from Merlin. |
+| Expert | 10 | Percival, Morgana, Mordred and Oberon | Oberon and the other Evil players cannot identify one another during setup. |
+
+Merlin and the Assassin are always included. With five or six players the Assassin and Morgana fill both Evil seats. Advanced requires three Evil seats and Expert requires four. Only show combinations that pass the existing validator. Check all 17 supported preset and player count combinations, manual edits and offline use before shipping.
+
+These are starting points for playtesting. The [original rules](avalon.md) determine legality. A [community teaching guide](https://github.com/konentung/Discord-Avalon/blob/3188bbb110ed554175b9a62cc8666839dabf7a01/AVALON_RULEBOOK.md) starts with Merlin and the Assassin and introduces Percival and Morgana next. [Boardgame Hub](https://github.com/Ge0rgeChu/boardgame-hub/blob/a6a5ccf99bea39efdff0548d42eb25f8bc1e5540/lib/avalon/game.ts) adds Mordred at seven. [OpenBoardGame](https://github.com/CalvinNeo/OpenBoardGame/blob/cd33e225fc652ede59760948c84149444c034f46/game/avalon.py) also includes Oberon at ten.
+
+### Release policy proposal
+
+Use semantic versions and Conventional Commit PR titles. A `fix:` can take v0.1.1 to v0.1.2. A `feat:` such as suggested roles can take it to v0.2.0. Keep version bumps in release PRs for now so the version on Setup matches the deployed build. Documentation-only changes can skip a version bump.
+
+The [vehicle catalog release process](https://github.com/jonime/fi-vehicle-catalog/blob/main/RELEASING.md) also handles npm publishing and changes to source data. If manual bumps become easy to miss, automate a reviewable release PR that updates the package version and lockfile, then tags the merged version and generates GitHub release notes. Coordinate the Pages deployment with the version bump so a new feature ships with its new version.

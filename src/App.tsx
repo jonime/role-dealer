@@ -5,6 +5,7 @@ import { deal } from './engine/deal'
 import { currentSeat, initialSession, revealSeat, transition } from './engine/session'
 import { games } from './games/registry'
 import type { Role, Setup } from './games/types'
+import { useAppUpdate } from './pwa/useAppUpdate'
 import { loadSetup, maxNameLength, saveSetup } from './storage/preferences'
 
 function composition(roles: readonly Role[]) {
@@ -20,6 +21,8 @@ export default function App() {
   const [setup, setSetup] = useState(loadSetup)
   const [session, send] = useReducer(transition, initialSession)
   const [dealError, setDealError] = useState('')
+  const update = useAppUpdate()
+  const betweenGames = session.phase === 'setup' || session.phase === 'complete'
   const heading = useRef<HTMLHeadingElement>(null)
   const game = games.find(({ id }) => id === setup.gameId) ?? games[0]
   const configuration = game.configure(setup)
@@ -53,7 +56,7 @@ export default function App() {
   }
 
   function begin() {
-    if ('error' in configuration) return
+    if ('error' in configuration || update.applying) return
     try {
       send({ seats: deal(game, setup) })
       setDealError('')
@@ -68,6 +71,17 @@ export default function App() {
         <img alt="" width="42" height="42" src={`${import.meta.env.BASE_URL}icons/dealer-192.png`} />
         <span>Role Dealer</span>
       </header>
+
+      {betweenGames && (update.available || update.applying || update.error) && (
+        <aside className="panel stack update-notice" aria-label="App update">
+          <div role="status">
+            <h2>{update.applying ? 'Updating…' : update.available ? 'Update available' : 'App update'}</h2>
+            {update.error && <p>Couldn’t apply the update. Try again when you’re online.</p>}
+          </div>
+          <button type="button" className="secondary" disabled={update.applying || !update.available}
+            onClick={() => void update.apply()}>Update now</button>
+        </aside>
+      )}
 
       {session.phase === 'setup' && (
         <form className="stack" onSubmit={(event) => { event.preventDefault(); begin() }}>
@@ -148,7 +162,7 @@ export default function App() {
               })}
             </section>
           )}
-          <button type="submit" className="primary" disabled={'error' in configuration}>Deal roles</button>
+          <button type="submit" className="primary" disabled={'error' in configuration || update.applying}>Deal roles</button>
         </form>
       )}
 
@@ -184,8 +198,8 @@ export default function App() {
         <section className="stage stack">
           <h1 tabIndex={-1} ref={heading}>Ready to play</h1>
           <p>Everyone has seen their role.</p>
-          <button className="primary" onClick={begin}>Deal again</button>
-          <button className="secondary" onClick={() => { setDealError(''); send('reset') }}>Change setup</button>
+          <button className="primary" disabled={update.applying} onClick={begin}>Deal again</button>
+          <button className="secondary" disabled={update.applying} onClick={() => { setDealError(''); send('reset') }}>Change setup</button>
         </section>
       )}
 

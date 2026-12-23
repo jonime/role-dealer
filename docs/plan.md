@@ -195,7 +195,7 @@ Local-only role dealing protects against accidental exposure in normal use; it i
 - Configure the Vite base path and manifest/service worker scope for the repository path; use relative asset URLs where appropriate.
 - Avoid server-dependent routes or URL state carrying roles.
 - Precache the application shell and required assets, not session state.
-- Ensure updates do not unexpectedly interrupt a reveal session; apply available updates between games or on a safe reload.
+- Check for service worker updates on open, when returning to the foreground, and after reconnecting. Offer **Update now** on Setup and Ready to play. Reload only the tab where the user confirms the update, preserving saved setup and leaving active deals in other tabs running. An already downloaded update can be applied offline.
 - Document development, testing, building, deployment and home-screen installation in README.
 - Use browser-supported install instructions; do not assume every platform provides a custom install prompt.
 

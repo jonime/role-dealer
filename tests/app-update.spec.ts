@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 
 test('a waiting update preserves active deals and can be applied offline between games', async ({ context, page, baseURL }) => {
   let published = false
-  const appPath = new URL(baseURL!).pathname
+  const appPath = new URL('play/', baseURL).pathname
   // Serve two releases at one origin, using the real generated Workbox worker.
   const server = createServer(async (request, response) => {
     try {
@@ -14,7 +14,7 @@ test('a waiting update preserves active deals and can be applied offline between
       response.writeHead(upstream.status, headers)
       if (published && url.pathname.endsWith('/sw.js')) {
         const worker = await upstream.text()
-        response.end(worker.replace(/(url:"index.html",revision:")[^"]+/, '$1updated-app-shell'))
+        response.end(worker.replace(/(url:"play\/index\.html",revision:")[^"]+/, '$1updated-app-shell'))
       } else if (published && (url.pathname === appPath || url.pathname === `${appPath}index.html`)) {
         response.end((await upstream.text()).replace('<title>Role Dealer</title>', '<title>Role Dealer Updated</title>'))
       } else {

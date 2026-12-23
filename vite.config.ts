@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config'
+import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { productionBasePath } from './base-path.ts'
@@ -6,6 +7,11 @@ import { productionBasePath } from './base-path.ts'
 export default defineConfig(({ command, isPreview }) => ({
   base: command === 'serve' && !isPreview ? '/' : productionBasePath,
   test: { include: ['src/**/*.test.ts'] },
+  build: {
+    rolldownOptions: {
+      input: [resolve(import.meta.dirname, 'index.html'), resolve(import.meta.dirname, 'play/index.html')],
+    },
+  },
   plugins: [
     react(),
     VitePWA({
@@ -17,7 +23,7 @@ export default defineConfig(({ command, isPreview }) => ({
         name: 'Role Dealer',
         short_name: 'Role Dealer',
         description: 'Privately deal roles for Avalon and The Resistance on one phone.',
-        start_url: './',
+        start_url: './play/',
         scope: './',
         display: 'standalone',
         theme_color: '#16131d',
@@ -29,7 +35,7 @@ export default defineConfig(({ command, isPreview }) => ({
         ],
       },
       workbox: {
-        navigateFallback: 'index.html',
+        navigateFallback: null,
         skipWaiting: false,
         clientsClaim: false,
       },

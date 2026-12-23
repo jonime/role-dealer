@@ -6,7 +6,7 @@ Privately deal roles for *The Resistance: Avalon* or the original *The Resistanc
 
 ## Play and install
 
-1. Open Role Dealer online once so the browser can cache the app.
+1. Open [Role Dealer](https://roledealer.app/) online and choose **Start playing** to open Setup and let the browser cache the app.
 2. On Android Chrome, use the browser menu to install the app or add it to your home screen. On iPhone Safari, use **Share → Add to Home Screen**. Menu labels vary by browser.
 3. Reopen the app once online from its icon if your browser uses separate storage for installed apps. When the offline cache is ready, you can reopen Role Dealer and deal with airplane mode on.
 4. Choose a game and player count, then set any optional roles. Add names if helpful, then deal and pass the phone to the player named on the screen. Hold and release to reveal your role, or activate the control twice using a keyboard or assistive technology. Tap **Hide & pass** to cover your role immediately.
@@ -28,7 +28,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The development server uses `/`. The production build and preview default to `/role-dealer/`. To test the custom-domain root locally, set `ROLE_DEALER_BASE_PATH=/` when running the build, preview, or browser tests. The browser suite starts its own production preview on port 4173. Set `ROLE_DEALER_CHROMIUM` to use an existing compatible Chromium binary.
+The development server serves the landing page at `/` and Setup at `/play/`. The production build and preview default to the `/role-dealer/` base path. To test the custom-domain root locally, set `ROLE_DEALER_BASE_PATH=/` when running the build, preview, or browser tests. The browser suite starts its own production preview on port 4173. Set `ROLE_DEALER_CHROMIUM` to use an existing compatible Chromium binary.
 
 ## Deploy
 
@@ -36,4 +36,4 @@ Set the repository’s **Settings → Pages → Build and deployment → Source*
 
 For `roledealer.app`, verify the domain in the GitHub account’s **Settings → Pages**, then set the DNS records and add the domain under the repository’s **Settings → Pages → Custom domain**. Run **Deploy to GitHub Pages** again after saving the domain. Enable **Enforce HTTPS** once GitHub has issued the certificate. [GitHub Pages custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 
-Release checks include loading and refreshing the live app, installing it from the domain, and completing a new deal offline after the first online load. The custom domain has its own saved setup preferences and offline cache. Existing home-screen users can install Role Dealer again from the new domain.
+Release checks include refreshing the landing page and Setup, opening an existing home-screen install after applying the update, and launching into Setup offline after the first online load. The custom domain has its own saved setup preferences and offline cache. Existing home-screen users from the previous GitHub Pages origin can install Role Dealer again from the new domain.

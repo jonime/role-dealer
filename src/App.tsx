@@ -25,6 +25,7 @@ export default function App() {
   const configuration = game.configure(setup)
   const seat = currentSeat(session)
   const revealed = revealSeat(session)
+  const revealedName = revealed && setup.names[revealed.number - 1]?.trim()
   const info = revealed && 'seats' in session ? game.knowledge(session.seats, revealed) : undefined
 
   useLayoutEffect(() => {
@@ -163,7 +164,9 @@ export default function App() {
 
       {revealed && info && (
         <section className="stage stack">
-          <p className="progress">Player {revealed.number} of {setup.playerCount}</p>
+          <p className="progress">
+            Player {revealed.number} of {setup.playerCount}{revealedName && ` · ${revealedName}`}
+          </p>
           <div className="panel private-card stack" data-private>
             <p className="alignment">{revealed.role.alignment}</p>
             <h1 tabIndex={-1} ref={heading}>{revealed.role.name}</h1>

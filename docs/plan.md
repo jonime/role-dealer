@@ -296,6 +296,12 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 - [x] **Show player names on the private reveal screen.** Use names on their own when they identify a single player. Keep seat numbers for unnamed players and shared names.
 - [ ] **Make installation easier to discover.** Add an optional **Install app** action on Setup when the browser exposes `beforeinstallprompt`. Open the native prompt only after the user taps the action. On iPhone Safari, show concise **Share → Add to Home Screen** instructions. Hide install guidance when the app is running standalone, and keep it out of the role handoff. Verify the prompt in Android Chrome and the instructions on an iPhone. [MDN install prompt guidance](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeinstallprompt) · [Apple iPhone instructions](https://support.apple.com/guide/iphone/turn-a-website-into-an-app-iph42ab2f3a7/ios)
 
+- [ ] **Improve search visibility with a landing page.** Explain what Role Dealer does, which games it supports, and how private role dealing and offline play work. Include a direct link to Setup. Serve the main copy as crawlable HTML and give each public page a descriptive title, description, canonical URL, and matching share metadata. Add a sitemap when there are multiple public pages worth indexing. Consider an About page for project details, privacy, and the GitHub link if there is enough content to warrant a separate page. Verify the published pages are crawlable and inspect indexing after deployment.
+
+  Use Vite's multi-page build to serve HTML at `/` for the landing page, `/play/` for the React app, and optionally `/about/`. Link the pages with ordinary anchors so direct visits and refreshes work on GitHub Pages. Keep setup, handoff, and reveal in React state. Revisit a routing library if app screens need shareable URLs or browser Back and Forward navigation.
+
+  When moving the app to `/play/`, preserve the installed app's manifest identity and update its start URL. Check that the service worker serves the play page on offline launch and keeps the landing page at `/`. Verify direct refreshes and test the transition from an existing home-screen install.
+
 ### Proposed release roadmap
 
 | Target | Scope | What to verify |

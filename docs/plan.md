@@ -298,6 +298,10 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 
 - [ ] **Improve search visibility with a landing page.** Explain what Role Dealer does, which games it supports, and how private role dealing and offline play work. Include a direct link to Setup. Serve the main copy as crawlable HTML and give each public page a descriptive title, description, canonical URL, and matching share metadata. Add a sitemap when there are multiple public pages worth indexing. Consider an About page for project details, privacy, and the GitHub link if there is enough content to warrant a separate page. Verify the published pages are crawlable and inspect indexing after deployment.
 
+  Use Vite's multi-page build to serve HTML at `/` for the landing page, `/play/` for the React app, and optionally `/about/`. Link the pages with ordinary anchors so direct visits and refreshes work on GitHub Pages. Keep setup, handoff, and reveal in React state. Revisit a routing library if app screens need shareable URLs or browser Back and Forward navigation.
+
+  When moving the app to `/play/`, preserve the installed app's manifest identity and update its start URL. Check that the service worker serves the play page on offline launch and keeps the landing page at `/`. Verify direct refreshes and test the transition from an existing home-screen install.
+
 ### Proposed release roadmap
 
 | Target | Scope | What to verify |

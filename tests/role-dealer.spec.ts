@@ -137,6 +137,50 @@ test('the private reveal uses names and numbers only where needed', async ({ pag
   await expect(page.getByText('Player 2 of 7 · Pate', { exact: true })).toBeVisible()
 })
 
+test('suggested roles respect player count and remain editable', async ({ page }) => {
+  await page.goto('./')
+  const count = page.getByLabel('Player count')
+  const suggestions = page.getByLabel('Suggested roles')
+  const deal = page.getByRole('button', { name: 'Deal roles' })
+  const expectedRoles: Record<string, string[]> = {
+    Beginner: [],
+    Intermediate: ['Percival', 'Morgana'],
+    Advanced: ['Percival', 'Morgana', 'Mordred'],
+    Expert: ['Percival', 'Morgana', 'Mordred', 'Oberon'],
+  }
+  expect(await suggestions.inputValue()).toBe('beginner')
+  await page.locator('summary').filter({ hasText: 'Player names' }).click()
+  await page.getByLabel('Player 1', { exact: true }).fill('Robin')
+
+  for (let players = 5; players <= 10; players++) {
+    await count.selectOption(String(players))
+    const available = ['Custom', 'Beginner', 'Intermediate']
+    if (players >= 7) available.push('Advanced')
+    if (players === 10) available.push('Expert')
+    await expect(suggestions.locator('option')).toHaveText(available)
+    for (const label of available.slice(1)) {
+      await suggestions.selectOption({ label })
+      await expect(deal).toBeEnabled()
+      for (const role of ['Percival', 'Morgana', 'Mordred', 'Oberon']) {
+        await expect(page.getByRole('checkbox', { name: role })).toHaveJSProperty('checked', expectedRoles[label].includes(role))
+      }
+    }
+  }
+
+  await count.selectOption('5')
+  await expect(suggestions).toHaveValue('')
+  await expect(page.getByText('Only 2 Evil roles fit with 5 players.')).toBeVisible()
+  await expect(deal).toBeDisabled()
+  await suggestions.selectOption('intermediate')
+  await expect(page.getByLabel('Player 1', { exact: true })).toHaveValue('Robin')
+  await page.getByRole('checkbox', { name: 'Percival' }).uncheck()
+  await expect(suggestions).toHaveValue('')
+  await expect(deal).toBeEnabled()
+  await expect(page.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/jonime/role-dealer')
+  await deal.click()
+  await expect(page.getByRole('link', { name: 'GitHub' })).toHaveCount(0)
+})
+
 test('RD-12–RD-15: production manifest and a new 10-player deal work offline', async ({ page, context, baseURL }) => {
   const requested: string[] = []
   context.on('request', (request) => requested.push(request.url()))
@@ -156,6 +200,9 @@ test('RD-12–RD-15: production manifest and a new 10-player deal work offline',
   await page.reload()
   await expect(page.getByText(`v${packageInfo.version}`, { exact: true })).toBeVisible()
   await page.getByLabel('Player count').selectOption('10')
+  await page.getByLabel('Suggested roles').selectOption('expert')
+  await page.reload()
+  await expect(page.getByLabel('Suggested roles')).toHaveValue('expert')
   await page.getByRole('button', { name: 'Deal roles' }).click()
   for (let seat = 1; seat <= 10; seat++) {
     await expect(page.getByText(`Player ${seat} of 10`)).toBeVisible()

@@ -1,0 +1,279 @@
+# Role Dealer — MVP specification and implementation plan
+
+**Status:** Proposed v0.1 · Review this specification before implementation.
+
+## 1. Product goal
+
+Role Dealer is a small, mobile-first, offline-capable web app for privately dealing secret roles in physical social deduction games. It replaces the role distribution and initial information-sharing ceremony, not the board game itself.
+
+The first supported game is Avalon. The architecture should leave room for Secret Hitler and other hidden-role games without making the first release a generic game engine.
+
+**Core promise:** Configure the game, pass one phone around, let everyone privately see their role and permitted information, and start playing.
+
+## 2. Scope
+
+### In scope for v0.1
+
+- Select a supported game.
+- Configure player count, optional player names and supported role options.
+- Validate the role configuration before dealing.
+- Randomly assign roles and calculate private information.
+- Reveal one player's information at a time using a pass-and-play flow.
+- Finish the setup and start another game with the same configuration.
+- Remember non-secret settings on the device.
+- Support installation and offline use as a PWA.
+
+### Explicitly out of scope
+
+- Gameplay, voting, quests, scoring, statistics or timers.
+- Audio narration, chat, rooms, QR codes or multi-device synchronization.
+- Accounts, databases, servers, analytics, ads or third-party tracking.
+- A custom game editor, plug-in marketplace or complex rules language.
+- Native iOS/Android applications and app store distribution.
+- Implementing additional games before the first game is working.
+
+Add features only when they materially simplify real-world setup.
+
+## 3. User experience
+
+### Flow
+
+```text
+Select game → Configure → Deal → Pass to player
+                                    ↓
+                              Reveal privately
+                                    ↓
+                               Hide & pass
+                                    ↓
+                  All players done? ── No → Next player
+                          │
+                         Yes
+                          ↓
+                    Ready to play
+                          ↓
+              Deal again / Change setup
+```
+
+### Screens
+
+**Game selection**
+- Show supported games only; initially Avalon.
+- If there is only one supported game, take the user directly into its configuration. Retain the ability to add a game picker later.
+
+**Setup**
+- Player count and role options, with sensible valid defaults.
+- Names are optional; default to Player 1, Player 2, etc.
+- Show a clear summary of the role composition, never the dealt assignments.
+- Prevent dealing an invalid configuration; explain the specific error.
+
+**Pass to player**
+- Show the current player's name or number and progress (e.g. Player 3 of 7).
+- Do not display private information until the player explicitly chooses Reveal.
+- Use one prominent primary button.
+
+**Private reveal**
+- Show the current player's role, relevant team alignment and only the information the rules permit this player to know.
+- Use concise, original wording; do not reproduce commercial cards, artwork, logos, narration or rulebook text.
+- A clear Hide & pass action removes the private content before moving to the next player.
+- On interruption (app hidden or phone locked), hide private content and require an explicit reveal again.
+- Do not provide a previous-player or show-all-roles control.
+
+**Ready to play**
+- Confirm that every player has seen their information.
+- Offer Deal again (new random assignment) and Change setup.
+- Clear previous secret assignments and reveal state. Preserve reusable non-secret settings only.
+
+### Visual and accessibility requirements
+
+- Design for a narrow mobile viewport first, including 320 px width; support desktop as a secondary layout.
+- Keep the interface single-column, with a large primary action and minimal navigation.
+- Aim for touch targets at least 44 × 44 CSS pixels, readable text and sufficient contrast.
+- Preserve focus visibility and keyboard operability.
+- Do not communicate role alignment through color alone.
+- Account for mobile safe areas, orientation changes and on-screen keyboards.
+- Avoid decorative text, unnecessary animations and external asset dependencies.
+- Use the Role Dealer name and an original, simple icon and visual identity.
+
+## 4. Functional specification
+
+Treat these requirement IDs as stable references for implementation, tests and PRs.
+
+| ID | Requirement |
+| --- | --- |
+| RD-01 | The app supports a registry of available games and cleanly supports one game initially. |
+| RD-02 | The selected game's configuration validates player count, role composition and incompatible options. Invalid input cannot produce a deal. |
+| RD-03 | A valid deal gives every player exactly one role and matches all configured role counts. |
+| RD-04 | Use an unbiased shuffle driven by Web Crypto. Inject a random source for deterministic tests; avoid random sorting and modulo bias. |
+| RD-05 | Private knowledge is calculated from the complete assignment following the selected game rules. No player receives unauthorized information. |
+| RD-06 | The normal flow exposes private information only after an explicit reveal for the current player. |
+| RD-07 | Hiding a role immediately removes private text from the rendered UI. The next player starts on a neutral handoff screen. |
+| RD-08 | Backgrounding the app while revealing a role returns it to a hidden state without advancing the player. |
+| RD-09 | Refreshing or closing the app never restores an active deal or a previously revealed role. |
+| RD-10 | The app remembers valid non-secret setup preferences locally, tolerates unavailable/corrupt storage and falls back to defaults. |
+| RD-11 | Dealing again creates a fresh assignment from the current valid settings and resets all progress. Changing setup discards any active deal. |
+| RD-12 | After first successful online load and installation of the offline assets, the full setup flow works without an internet connection. |
+| RD-13 | The PWA has a name, original icons, manifest, scoped start URL and standalone display mode; it is installable on supported browsers. |
+| RD-14 | Production builds and offline assets work under the GitHub Pages repository subpath (e.g. /role-dealer/). |
+| RD-15 | The app sends no player names, roles or other game state to servers or third parties. |
+
+### Game rules and correctness
+
+Before implementing the Avalon adapter, establish a small game-specific rules specification from the user's intended edition and authorized references. Confirm supported player counts, available role options, valid team composition and the exact private-knowledge behavior for each supported role. Do not silently guess unclear interactions or copy proprietary visual assets or rulebook prose.
+
+Treat rule accuracy as release-critical; cover each supported role and exceptional visibility interaction with focused tests. Defer unsupported variants until their rules are verified.
+
+## 5. Technical design
+
+### Proposed stack
+
+- Vite + React + TypeScript.
+- Plain CSS; no component library unless a real need emerges.
+- vite-plugin-pwa for the manifest and service worker.
+- Vitest for pure logic and state tests. Add a small number of UI tests if beneficial.
+- npm and a committed lockfile; use a supported Node LTS release and pin it for CI.
+- GitHub Actions + GitHub Pages, no backend.
+
+Use stable, compatible dependency versions at implementation time. Choose the simplest implementation that satisfies the acceptance criteria.
+
+### Suggested structure
+
+```text
+src/
+  components/        # small shared UI elements
+  screens/           # setup, handoff, reveal, completion
+  games/
+    types.ts
+    registry.ts
+    avalon/          # game-specific setup and knowledge logic
+  engine/
+    shuffle.ts
+    deal.ts
+    session.ts       # pure session transitions as needed
+  storage/           # versioned, non-secret preferences
+  App.tsx
+  main.tsx
+  styles.css
+public/
+  icons/
+.github/workflows/
+plan.md
+README.md
+```
+
+This structure is a suggestion, not a requirement to create every file upfront.
+
+### Game extension boundary
+
+Keep one small TypeScript interface for the supported game definitions. A definition should provide:
+
+- Stable game identifier and display name.
+- Supported player-count limits and default configuration.
+- Configuration validation and resulting role composition.
+- Calculation of permitted private information from a completed assignment.
+
+The shared engine handles shuffling, seat assignment and reveal-session transitions. The game definition owns the game-specific rules. The UI renders neutral role and private-information data; it should not need game-rule conditionals scattered across screens.
+
+Do not design this interface around hypothetical games. Extract common behavior as required by the first real implementation.
+
+### State and privacy
+
+Separate state into two categories:
+
+| State | Where |
+| --- | --- |
+| Selected game, count, role preferences, optional names | Versioned localStorage |
+| Dealt roles, private knowledge, current reveal and progress | In-memory session only |
+| Static app assets | Service worker cache |
+
+Represent progress explicitly: setup → handoff → revealing → handoff/complete. Browser back navigation must not redisplay a previous player's private information. Clear session state on completion, restart or confirmed cancellation.
+
+Local-only role dealing protects against accidental exposure in normal use; it is **not** anti-cheat security against someone with access to browser developer tools, device memory or screenshots. Do not claim otherwise. There is also no messaging or synchronization between devices.
+
+### PWA and deployment
+
+- Publish the static build output with GitHub Actions to GitHub Pages.
+- Configure the Vite base path and manifest/service worker scope for the repository path; use relative asset URLs where appropriate.
+- Avoid server-dependent routes or URL state carrying roles.
+- Precache the application shell and required assets, not session state.
+- Ensure updates do not unexpectedly interrupt a reveal session; apply available updates between games or on a safe reload.
+- Document development, testing, building, deployment and home-screen installation in README.
+- Use browser-supported install instructions; do not assume every platform provides a custom install prompt.
+
+## 6. Acceptance criteria and testing
+
+### Automated tests
+
+| Test | Acceptance condition |
+| --- | --- |
+| Configuration / RD-02 | Supported boundaries and valid options pass; invalid combinations and counts fail with useful errors. |
+| Deal invariants / RD-03, RD-04 | Deterministic test seeds produce complete assignments with no duplicated/missing seats or incorrect role counts; shuffle handles boundary cases. |
+| Knowledge / RD-05 | Fixed assignment fixtures cover every supported role, including exceptional visibility rules, with both positive and negative assertions. |
+| Session / RD-06–RD-09 | Only the intended player's role is exposed after reveal; advancing, hiding, backgrounding and resetting remove it; reload never resumes a secret session. |
+| Storage / RD-10 | Valid preferences round-trip; missing, malformed, outdated or inaccessible storage falls back safely; no secret assignments are serialized. |
+| Replay / RD-11 | New deal resets progress and uses current settings without reusing the old assignment object. Coincidentally identical random outcomes are allowed. |
+| Build / RD-14 | Type checking, tests and the production build pass; generated URLs and asset paths are valid for the configured base. |
+
+### Manual release checks
+
+- Complete an entire setup on a small Android/Chrome viewport and an iPhone/Safari viewport (real devices where available).
+- Verify optional names and anonymous seats, minimum and maximum player counts, and changing role options.
+- Verify that the handoff page, previous screen, interruption and reload do not accidentally reveal private information.
+- Verify keyboard navigation and readable contrast; no horizontal overflow on the smallest supported view.
+- Install/open the app as a PWA where supported, then complete a new deal while offline after the initial cache is ready.
+- Check the deployed GitHub Pages URL, including direct refresh, asset loading, manifest scope and service worker behavior.
+- Confirm there are no external requests carrying player/session information.
+
+If a target device or browser is unavailable for testing, record that limitation rather than claiming verification.
+
+## 7. Implementation milestones
+
+- [ ] **M0 — Confirm the spec.** Inspect the repository; confirm product scope, stack and initial game rules. Record unresolved product decisions before implementing affected requirements.
+- [ ] **M1 — Foundation.** Scaffold the app, basic mobile layout, type checking, tests and CI. Provide a working local development command.
+- [ ] **M2 — Game logic.** Implement validation, random dealing, role information calculation and representative fixtures. Pass all rule tests before connecting the UI.
+- [ ] **M3 — Pass-and-play UI.** Implement the setup, handoff, reveal and completion flow. Cover interruption and reset behavior.
+- [ ] **M4 — Preferences and PWA.** Add safe local storage, manifest, original icons and offline caching. Test reload and offline behavior.
+- [ ] **M5 — Deployment and review.** Configure Pages, verify production behavior, complete the manual checks and update documentation.
+
+Each milestone should leave the project in a working, testable state. Prefer small commits that correspond to requirements.
+
+## 8. Spec-driven development workflow
+
+This file is the initial source of truth for the MVP. Keep the process lightweight: no special spec framework or generated documentation is required.
+
+For every agent session or feature:
+
+1. Read this file, README and any repository-level agent instructions; inspect existing code and tests.
+2. Identify the requirement IDs in scope and note any ambiguity, conflict or missing rule decision.
+3. Propose a short implementation plan and test approach before making changes.
+4. Implement incrementally. For rule and engine logic, write failing tests first where practical.
+5. Run relevant tests, type checking and the production build; review mobile and offline behavior when affected.
+6. Mark completed milestones and record validation results, limitations and any approved specification changes.
+7. Report files changed, requirement coverage, test results and outstanding questions.
+
+The spec describes required behavior; the implementation plan describes how to reach it. If requirements change, update the spec before implementing the change. Do not silently change behavior to make tests pass. Small implementation choices may be documented without approval; material changes to scope, privacy, game rules or dependencies should be discussed first.
+
+When the project grows, split game rules into files such as `specs/games/avalon.md` and add a lightweight `AGENTS.md` that points coding agents to the specification and test commands. Keep detailed design decisions in the repository only when they become useful.
+
+## 9. Definition of done for v0.1
+
+- All RD-01–RD-15 requirements are implemented and covered by automated or documented manual acceptance checks.
+- The initial game's supported rule configurations are verified.
+- A group can complete setup on one phone without accounts, network access after first load, or seeing previous players' roles in the normal flow.
+- Tests, type checking and the production build pass.
+- A usable GitHub Pages deployment and installable PWA are verified, or any unavailable deployment/device checks are explicitly reported.
+- README explains the app, local development and deployment.
+- No out-of-scope gameplay features are added.
+
+## 10. Decision log
+
+| Decision | Rationale |
+| --- | --- |
+| Role Dealer | Game-agnostic name that describes the single core task. |
+| One-phone pass-and-play | Avoids rooms, networking and synchronization. |
+| Mobile-first PWA | No app-store distribution; installation and offline use. |
+| Static hosting | No server-side game state or database needed. |
+| React + TypeScript | Small, predictable screen transitions and typed rule boundaries. |
+| Avalon first | Build one reliable adapter before expanding to other games. |
+| Lightweight spec-driven development | Give agents stable requirements and acceptance checks without process overhead. |
+
+Open decisions for kickoff: confirm the Avalon edition/role options, whether the proposed React stack is preferred, and any visual style preferences. Defaults in this document are proposals, not a request to block work on minor styling decisions.

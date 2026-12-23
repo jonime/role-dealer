@@ -1,6 +1,6 @@
 # Role Dealer — MVP specification and implementation plan
 
-**Status:** v0.1 specification · Original Avalon scope confirmed.
+> Historical planning document. For current features and setup, see the [README](../README.md). For build and test instructions, see the [development guide](development.md).
 
 ## 1. Product goal
 

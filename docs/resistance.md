@@ -1,6 +1,6 @@
 # The Resistance setup
 
-Role Dealer prepares a private deal for the base game using 5–10 players.
+Choose **The Resistance** and set the player count. The base game has no optional roles. Role Dealer automatically fills both teams.
 
 | Players | Resistance members | Spies |
 | --- | --- | --- |
@@ -11,6 +11,11 @@ Role Dealer prepares a private deal for the base game using 5–10 players.
 | 9 | 6 | 3 |
 | 10 | 6 | 4 |
 
-A Resistance member sees their own affiliation. A Spy also sees the names or seat numbers of every other Spy. The app ends at **Ready to play** and the group continues with the physical game.
+## Who sees whom?
+
+- **Resistance members** see only their own affiliation.
+- **Spies** also see every other Spy by seat number and optional name. In a seven-player game, each Spy sees two other Spies.
 
 [Base setup reference](https://github.com/IceboxDev/BoardGames/blob/df0214e1ab1d27e8abeb77325b3eb85573fe75cf/packages/core/src/games/the-resistance/RULES.md#setup)
+
+[How to deal](../README.md#deal-a-game) · [Avalon setup](avalon.md)

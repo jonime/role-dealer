@@ -4,7 +4,7 @@ import RevealButton from './RevealButton'
 import { deal } from './engine/deal'
 import { currentSeat, initialSession, revealSeat, transition } from './engine/session'
 import { games } from './games/registry'
-import type { Role, Setup } from './games/types'
+import type { Role, Seat, Setup } from './games/types'
 import { useAppUpdate } from './pwa/useAppUpdate'
 import { loadSetup, maxNameLength, saveSetup } from './storage/preferences'
 
@@ -28,7 +28,6 @@ export default function App() {
   const configuration = game.configure(setup)
   const seat = currentSeat(session)
   const revealed = revealSeat(session)
-  const revealedName = revealed && setup.names[revealed.number - 1]?.trim()
   const info = revealed && 'seats' in session ? game.knowledge(session.seats, revealed) : undefined
 
   useLayoutEffect(() => {
@@ -54,6 +53,13 @@ export default function App() {
     setDealError('')
     setSetup(next)
     saveSetup(next)
+  }
+
+  function revealPlayerLabel(player: Pick<Seat, 'number' | 'name'>, numberedLabel = `Player ${player.number}`) {
+    if (!setup.names[player.number - 1]?.trim()) return numberedLabel
+    const sharedName = 'seats' in session
+      && session.seats.some((seat) => seat.number !== player.number && seat.name === player.name)
+    return sharedName ? `${numberedLabel} · ${player.name}` : player.name
   }
 
   function begin() {
@@ -179,7 +185,7 @@ export default function App() {
       {revealed && info && (
         <section className="stage stack">
           <p className="progress">
-            Player {revealed.number} of {setup.playerCount}{revealedName && ` · ${revealedName}`}
+            {revealPlayerLabel(revealed, `Player ${revealed.number} of ${setup.playerCount}`)}
           </p>
           <div className="panel private-card stack" data-private>
             <p className="alignment">{revealed.role.alignment}</p>
@@ -187,8 +193,8 @@ export default function App() {
             <p>{info.message}</p>
             {info.players.length > 0 && (
               <ul className="knowledge">
-                {info.players.map(({ name, number }) => (
-                  <li key={number}>{name === `Player ${number}` ? name : `Player ${number} · ${name}`}</li>
+                {info.players.map((player) => (
+                  <li key={player.number}>{revealPlayerLabel(player)}</li>
                 ))}
               </ul>
             )}

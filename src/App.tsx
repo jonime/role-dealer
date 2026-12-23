@@ -1,0 +1,194 @@
+import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { deal } from './engine/deal'
+import { currentSeat, initialSession, revealSeat, transition } from './engine/session'
+import { games } from './games/registry'
+import type { Role, Setup } from './games/types'
+import { loadSetup, maxNameLength, saveSetup } from './storage/preferences'
+
+function composition(roles: readonly Role[]) {
+  const counts = new Map<string, { role: Role; count: number }>()
+  for (const role of roles) {
+    const existing = counts.get(role.id)
+    counts.set(role.id, { role, count: (existing?.count ?? 0) + 1 })
+  }
+  return [...counts.values()]
+}
+
+export default function App() {
+  const [setup, setSetup] = useState(loadSetup)
+  const [session, send] = useReducer(transition, initialSession)
+  const [dealError, setDealError] = useState('')
+  const heading = useRef<HTMLHeadingElement>(null)
+  const game = games.find(({ id }) => id === setup.gameId) ?? games[0]
+  const configuration = game.configure(setup)
+  const seat = currentSeat(session)
+  const revealed = revealSeat(session)
+  const info = revealed && 'seats' in session ? game.knowledge(session.seats, revealed) : undefined
+
+  useLayoutEffect(() => {
+    heading.current?.focus()
+  }, [session.phase, seat?.number])
+
+  useEffect(() => {
+    function hide() {
+      flushSync(() => send('interrupt'))
+    }
+    function onVisibilityChange() {
+      if (document.hidden) hide()
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    window.addEventListener('pagehide', hide)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      window.removeEventListener('pagehide', hide)
+    }
+  }, [])
+
+  function changeSetup(next: Setup) {
+    setDealError('')
+    setSetup(next)
+    saveSetup(next)
+  }
+
+  function begin() {
+    if ('error' in configuration) return
+    try {
+      send({ seats: deal(game, setup) })
+      setDealError('')
+    } catch {
+      setDealError('Couldn’t deal roles. Try again in a browser on HTTPS or localhost.')
+    }
+  }
+
+  return (
+    <main>
+      <header className="brand">
+        <img alt="" width="42" height="42" src={`${import.meta.env.BASE_URL}icons/dealer-192.png`} />
+        <span>Role Dealer</span>
+      </header>
+
+      {session.phase === 'setup' && (
+        <form className="stack" onSubmit={(event) => { event.preventDefault(); begin() }}>
+          <div className="intro">
+            <h1 tabIndex={-1} ref={heading}>{game.name} setup</h1>
+            <p>Deal secret roles on one phone.</p>
+          </div>
+          {games.length > 1 && (
+            <label className="field">
+              Game
+              <select value={game.id} onChange={(event) => {
+                const next = games.find(({ id }) => id === event.target.value)
+                if (next) changeSetup(next.defaultSetup)
+              }}>
+                {games.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+              </select>
+            </label>
+          )}
+          <section className="panel stack" aria-label="Players">
+            <label className="count-field">
+              Player count
+              <select value={setup.playerCount} onChange={(event) => {
+                const playerCount = Number(event.target.value)
+                changeSetup({ ...setup, playerCount, names: setup.names.slice(0, playerCount) })
+              }}>
+                {Array.from({ length: game.maxPlayers - game.minPlayers + 1 }, (_, index) => {
+                  const count = game.minPlayers + index
+                  return <option key={count} value={count}>{count}</option>
+                })}
+              </select>
+            </label>
+            <details>
+              <summary>Player names <small>Optional</small></summary>
+              <div className="name-fields">
+                {Array.from({ length: setup.playerCount }, (_, index) => (
+                  <label className="field" key={index}>
+                    Player {index + 1}
+                    <input type="text" maxLength={maxNameLength} autoComplete="off" value={setup.names[index] ?? ''}
+                      onChange={(event) => {
+                        const names = Array.from({ length: setup.playerCount }, (_, i) =>
+                          i === index ? event.target.value : setup.names[i] ?? '',
+                        )
+                        changeSetup({ ...setup, names })
+                      }} />
+                  </label>
+                ))}
+              </div>
+            </details>
+          </section>
+
+          <fieldset className="panel options">
+            <legend>Optional roles</legend>
+            {game.options.map(({ id, name, description }) => (
+              <label className="option" key={id}>
+                <span><strong id={`name-${id}`}>{name}</strong><small id={`description-${id}`}>{description}</small></span>
+                <input type="checkbox" aria-labelledby={`name-${id}`} aria-describedby={`description-${id}`}
+                  checked={setup.options.includes(id)} onChange={(event) => {
+                  const options = event.target.checked
+                    ? [...setup.options, id]
+                    : setup.options.filter((option) => option !== id)
+                  changeSetup({ ...setup, options })
+                }} />
+              </label>
+            ))}
+          </fieldset>
+
+          {'error' in configuration ? <p className="error" role="status">{configuration.error}</p> : (
+            <section className="panel composition" aria-labelledby="composition-title">
+              <h2 id="composition-title">Role composition</h2>
+              {['Good', 'Evil'].map((alignment) => {
+                const counts = composition(configuration.roles.filter((role) => role.alignment === alignment))
+                return (
+                  <div className="team" key={alignment}>
+                    <h3>{counts.reduce((sum, { count }) => sum + count, 0)} {alignment}</h3>
+                    <p>{counts.map(({ role, count }) => count > 1 ? `${count} × ${role.name}` : role.name).join(', ')}</p>
+                  </div>
+                )
+              })}
+            </section>
+          )}
+          <button type="submit" className="primary" disabled={'error' in configuration}>Deal roles</button>
+        </form>
+      )}
+
+      {session.phase === 'handoff' && seat && (
+        <section className="stage stack">
+          <p className="progress">Player {seat.number} of {setup.playerCount}</p>
+          <h1 tabIndex={-1} ref={heading}>Pass to {seat.name}</h1>
+          <p>When you have the phone to yourself, reveal your role.</p>
+          <button className="primary" onClick={() => { if (!document.hidden) send('reveal') }}>Reveal</button>
+        </section>
+      )}
+
+      {revealed && info && (
+        <section className="stage stack">
+          <p className="progress">Player {revealed.number} of {setup.playerCount}</p>
+          <div className="panel private-card stack" data-private>
+            <p className="alignment">{revealed.role.alignment}</p>
+            <h1 tabIndex={-1} ref={heading}>{revealed.role.name}</h1>
+            <p>{info.message}</p>
+            {info.players.length > 0 && (
+              <ul className="knowledge">
+                {info.players.map(({ name, number }) => (
+                  <li key={number}>{name === `Player ${number}` ? name : `Player ${number} · ${name}`}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <button className="primary" onClick={() => send('advance')}>Hide &amp; pass</button>
+        </section>
+      )}
+
+      {session.phase === 'complete' && (
+        <section className="stage stack">
+          <h1 tabIndex={-1} ref={heading}>Ready to play</h1>
+          <p>Everyone has seen their role.</p>
+          <button className="primary" onClick={begin}>Deal again</button>
+          <button className="secondary" onClick={() => { setDealError(''); send('reset') }}>Change setup</button>
+        </section>
+      )}
+
+      {dealError && <p className="error" role="alert">{dealError}</p>}
+    </main>
+  )
+}

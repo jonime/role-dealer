@@ -8,7 +8,17 @@ function insideButton(event: PointerEvent<HTMLButtonElement>) {
     && event.clientY >= box.top && event.clientY <= box.bottom
 }
 
-export default function RevealButton({ onReveal }: { onReveal: () => void }) {
+type HoldButtonProps = {
+  label: string
+  confirmationLabel: string
+  onConfirm: () => void
+  variant?: 'primary' | 'secondary'
+  disabled?: boolean
+}
+
+export default function HoldButton({
+  label, confirmationLabel, onConfirm, variant = 'primary', disabled = false,
+}: HoldButtonProps) {
   const press = useRef<{ pointerId: number; started: number } | null>(null)
   const [holding, setHolding] = useState(false)
   const [confirming, setConfirming] = useState(false)
@@ -46,8 +56,8 @@ export default function RevealButton({ onReveal }: { onReveal: () => void }) {
     const current = press.current
     if (current?.pointerId !== event.pointerId) return
     cancelHold()
-    if (!document.hidden && insideButton(event) && event.timeStamp - current.started >= holdDuration) {
-      onReveal()
+    if (!disabled && !document.hidden && insideButton(event) && event.timeStamp - current.started >= holdDuration) {
+      onConfirm()
     }
   }
 
@@ -58,7 +68,8 @@ export default function RevealButton({ onReveal }: { onReveal: () => void }) {
   return (
     <button
       type="button"
-      className="primary hold-reveal"
+      className={`${variant} hold-button`}
+      disabled={disabled}
       onPointerDown={startHold}
       onPointerMove={(event) => { if (!insideButton(event)) cancelPointer(event) }}
       onPointerUp={finishHold}
@@ -72,14 +83,14 @@ export default function RevealButton({ onReveal }: { onReveal: () => void }) {
       onClick={(event) => {
         // Keyboard and assistive activation dispatch a click without a pointer click count.
         if (event.detail !== 0 || document.hidden || press.current) return
-        if (confirming) onReveal()
+        if (confirming) onConfirm()
         else setConfirming(true)
       }}
     >
       {holding && (
         <span className="hold-progress" style={{ animationDuration: `${holdDuration}ms` }} aria-hidden="true" />
       )}
-      <span>{confirming ? 'Confirm reveal' : 'Hold to reveal'}</span>
+      <span>{confirming ? confirmationLabel : label}</span>
     </button>
   )
 }

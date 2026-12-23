@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { version } from '../package.json'
 import { flushSync } from 'react-dom'
-import RevealButton from './RevealButton'
+import HoldButton from './HoldButton'
 import { deal } from './engine/deal'
 import { currentSeat, initialSession, revealSeat, transition } from './engine/session'
 import { games } from './games/registry'
@@ -94,8 +94,16 @@ export default function App() {
             <h2>{update.applying ? 'Updating…' : update.available ? 'Update available' : 'App update'}</h2>
             {update.error && <p>Couldn’t apply the update. Try again when you’re online.</p>}
           </div>
-          <button type="button" className="secondary" disabled={update.applying || !update.available}
-            onClick={() => void update.apply()}>Update now</button>
+          {session.phase === 'complete' ? (
+            <>
+              <p>Updating clears the current deal.</p>
+              <HoldButton label="Hold to update" confirmationLabel="Confirm update" variant="secondary"
+                disabled={update.applying || !update.available} onConfirm={() => void update.apply()} />
+            </>
+          ) : (
+            <button type="button" className="secondary" disabled={update.applying || !update.available}
+              onClick={() => void update.apply()}>Update now</button>
+          )}
         </aside>
       )}
 
@@ -210,7 +218,7 @@ export default function App() {
           <p className="progress">Player {seat.number} of {setup.playerCount}</p>
           <h1 tabIndex={-1} ref={heading}>Pass to {seat.name}</h1>
           <p>When you have the phone to yourself, hold and release to see your role.</p>
-          <RevealButton onReveal={() => send('reveal')} />
+          <HoldButton label="Hold to reveal" confirmationLabel="Confirm reveal" onConfirm={() => send('reveal')} />
         </section>
       )}
 
@@ -239,8 +247,30 @@ export default function App() {
         <section className="stage stack">
           <h1 tabIndex={-1} ref={heading}>Ready to play</h1>
           <p>Everyone has seen their role.</p>
-          <button className="primary" disabled={update.applying} onClick={begin}>Deal again</button>
-          <button className="secondary" disabled={update.applying} onClick={() => { setDealError(''); send('reset') }}>Change setup</button>
+          <div className="stack">
+            <p>When your game ends, you can reveal everyone’s roles.</p>
+            <HoldButton label="Hold to reveal all roles" confirmationLabel="Confirm reveal all roles"
+              disabled={update.applying} onConfirm={() => send('review')} />
+          </div>
+          <HoldButton label="Hold for new game" confirmationLabel="Confirm new game"
+            variant="secondary" disabled={update.applying} onConfirm={begin} />
+          <HoldButton label="Hold to change setup" confirmationLabel="Confirm change setup" variant="secondary"
+            disabled={update.applying} onConfirm={() => { setDealError(''); send('reset') }} />
+        </section>
+      )}
+
+      {session.phase === 'review' && (
+        <section className="stage stack">
+          <h1 tabIndex={-1} ref={heading}>All roles</h1>
+          <ul className="panel role-review" role="list" aria-label="Dealt roles">
+            {session.seats.map((player) => (
+              <li key={player.number}>
+                <strong>{revealPlayerLabel(player)}</strong>
+                <span>{player.role.name} · {player.role.alignment}</span>
+              </li>
+            ))}
+          </ul>
+          <button className="primary" onClick={() => send('hide review')}>Hide roles</button>
         </section>
       )}
 

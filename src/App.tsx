@@ -6,6 +6,7 @@ import { deal } from './engine/deal'
 import { currentSeat, initialSession, revealSeat, transition } from './engine/session'
 import { games } from './games/registry'
 import type { Role, Seat, Setup } from './games/types'
+import InstallApp from './pwa/InstallApp'
 import { useAppUpdate } from './pwa/useAppUpdate'
 import { loadSetup, maxNameLength, saveSetup } from './storage/preferences'
 
@@ -206,11 +207,15 @@ export default function App() {
             </section>
           )}
           <button type="submit" className="primary" disabled={'error' in configuration || update.applying}>Deal roles</button>
-          <div className="setup-footer">
-            <p>v{version}</p>
-            <a href="https://github.com/jonime/role-dealer" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
         </form>
+      )}
+
+      <InstallApp show={session.phase === 'setup'} />
+      {session.phase === 'setup' && (
+        <div className="setup-footer">
+          <p>v{version}</p>
+          <a href="https://github.com/jonime/role-dealer" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
       )}
 
       {session.phase === 'handoff' && seat && (

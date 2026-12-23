@@ -7,7 +7,7 @@ Privately deal roles for *The Resistance: Avalon* or the original *The Resistanc
 ## Play and install
 
 1. Open [Role Dealer](https://roledealer.app/) online and choose **Start playing** to open Setup and let the browser cache the app.
-2. On Android Chrome, use the browser menu to install the app or add it to your home screen. On iPhone Safari, use **Share → Add to Home Screen**. Menu labels vary by browser.
+2. Tap **Install app** on Setup when your browser offers it. You can also install from the Android Chrome menu. On iPhone Safari, use **Share → Add to Home Screen** as shown on Setup.
 3. Reopen the app once online from its icon if your browser uses separate storage for installed apps. When the offline cache is ready, you can reopen Role Dealer and deal with airplane mode on.
 4. Choose a game and player count, then set any optional roles. Add names if helpful, then deal and pass the phone to the player named on the screen. Hold and release to reveal your role, or activate the control twice using a keyboard or assistive technology. Tap **Hide & pass** to cover your role immediately. After the tabletop game ends, use **Hold to reveal all roles** on Ready to play. Hold to start a new game or change setup when you are ready to discard the current deal.
 

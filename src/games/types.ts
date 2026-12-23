@@ -33,6 +33,7 @@ export type Game = {
   maxPlayers: number
   defaultSetup: Setup
   options: readonly { id: string; name: string; description: string }[]
+  presets?: readonly { id: string; name: string; options: readonly string[]; description: string }[]
   configure(setup: Setup): Configuration
   knowledge(seats: readonly Seat[], player: Seat): PrivateInfo
 }

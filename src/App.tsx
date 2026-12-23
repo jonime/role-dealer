@@ -27,6 +27,12 @@ export default function App() {
   const heading = useRef<HTMLHeadingElement>(null)
   const game = games.find(({ id }) => id === setup.gameId) ?? games[0]
   const configuration = game.configure(setup)
+  const presets = game.presets?.filter((preset) =>
+    'roles' in game.configure({ ...setup, options: [...preset.options] }),
+  )
+  const selectedPreset = presets?.find((preset) =>
+    preset.options.length === setup.options.length && preset.options.every((id) => setup.options.includes(id)),
+  )
   const seat = currentSeat(session)
   const revealed = revealSeat(session)
   const info = revealed && 'seats' in session ? game.knowledge(session.seats, revealed) : undefined
@@ -142,6 +148,22 @@ export default function App() {
 
           <fieldset className="panel options">
             <legend>Optional roles</legend>
+            {presets && presets.length > 0 && (
+              <div className="role-presets">
+                <label className="field">
+                  Suggested roles
+                  <select value={selectedPreset?.id ?? ''} aria-describedby={selectedPreset ? 'preset-description' : undefined}
+                    onChange={(event) => {
+                      const preset = presets.find(({ id }) => id === event.target.value)
+                      if (preset) changeSetup({ ...setup, options: [...preset.options] })
+                    }}>
+                    <option value="" disabled>Custom</option>
+                    {presets.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+                  </select>
+                </label>
+                {selectedPreset && <small id="preset-description">{selectedPreset.description}</small>}
+              </div>
+            )}
             {game.options.map(({ id, name, description }) => (
               <label className="option" key={id}>
                 <span><strong id={`name-${id}`}>{name}</strong><small id={`description-${id}`}>{description}</small></span>
@@ -171,7 +193,10 @@ export default function App() {
             </section>
           )}
           <button type="submit" className="primary" disabled={'error' in configuration || update.applying}>Deal roles</button>
-          <p className="app-version">v{version}</p>
+          <div className="setup-footer">
+            <p>v{version}</p>
+            <a href="https://github.com/jonime/role-dealer" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </form>
       )}
 

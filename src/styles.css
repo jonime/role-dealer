@@ -92,6 +92,12 @@ summary small { margin-inline-start: .4rem; }
 
 .options { min-inline-size: 0; margin: 0; padding-block: .15rem .4rem; }
 .options legend { padding-inline: .35rem; font-weight: 700; }
+.role-presets {
+  display: grid;
+  gap: .35rem;
+  padding-block: .4rem .7rem;
+  border-bottom: 1px solid var(--line);
+}
 .option {
   display: flex;
   min-height: 52px;
@@ -164,7 +170,16 @@ summary small { margin-inline-start: .4rem; }
 
 .update-notice { margin-block-end: 1rem; }
 
-.app-version {
+.setup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
   font-size: .8rem;
-  text-align: center;
+}
+.setup-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gold);
 }

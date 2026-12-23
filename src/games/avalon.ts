@@ -36,6 +36,12 @@ export const avalon: Game = {
   maxPlayers,
   defaultSetup: { gameId: 'avalon', playerCount: minPlayers, names: [], options: [] },
   options,
+  presets: [
+    { id: 'beginner', name: 'Beginner', options: [], description: 'Learn the basics with Merlin and the Assassin.' },
+    { id: 'intermediate', name: 'Intermediate', options: ['percival', 'morgana'], description: 'Percival sees two candidates for Merlin.' },
+    { id: 'advanced', name: 'Advanced', options: ['percival', 'morgana', 'mordred'], description: 'Mordred is hidden from Merlin.' },
+    { id: 'expert', name: 'Expert', options: ['percival', 'morgana', 'mordred', 'oberon'], description: 'Oberon and the other Evil players cannot identify one another.' },
+  ],
   configure(setup) {
     const { playerCount } = setup
     if (!Number.isInteger(playerCount) || playerCount < minPlayers || playerCount > maxPlayers) {

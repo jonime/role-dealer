@@ -132,3 +132,32 @@ summary small { margin-inline-start: .4rem; }
 .alignment { font-weight: 750; color: var(--gold); }
 .knowledge { margin: 0; padding-inline-start: 1.25rem; }
 .knowledge li + li { margin-top: .3rem; }
+
+.hold-reveal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.hold-progress {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #e6b968;
+  transform-origin: left center;
+  animation: hold-progress linear both;
+}
+
+@keyframes hold-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hold-progress { animation: none; }
+}
+
+.hide-pass { margin-block-start: 3rem; }

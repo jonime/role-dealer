@@ -182,7 +182,7 @@ Separate state into two categories:
 
 | State | Where |
 | --- | --- |
-| Selected game, count, role preferences, optional names | Versioned localStorage |
+| Selected game, shared player count and names, role preferences per game | Versioned localStorage |
 | Dealt roles, private knowledge, current reveal and progress | In-memory session only |
 | Static app assets | Service worker cache |
 

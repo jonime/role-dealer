@@ -16,7 +16,10 @@ describe('RD-09 and RD-10 setup storage', () => {
     const source = { ...setup, seats: [{ secret: true }], phase: 'reveal' }
     saveSetup(source, storage)
     const [key, value] = storage.setItem.mock.calls[0]
-    expect(JSON.parse(value)).toEqual({ version: 2, gameId: 'avalon', setups: [setup] })
+    expect(JSON.parse(value)).toEqual({
+      version: 3, gameId: 'avalon', playerCount: 6, names: ['Robin'],
+      setups: [{ gameId: 'avalon', playerCount: 6, options: ['percival'] }],
+    })
     const restored = storageWith(value)
     expect(loadSetup(restored)).toEqual(setup)
     expect(restored.getItem).toHaveBeenCalledWith(key)
@@ -29,11 +32,20 @@ describe('RD-09 and RD-10 setup storage', () => {
     saveSetup(newSetup, storage)
     const migrated = storageWith(storage.setItem.mock.calls[0][1])
     expect(loadSetup(migrated)).toEqual(newSetup)
-    expect(loadSetup(migrated, 'avalon')).toEqual(setup)
+    expect(loadSetup(migrated, 'avalon')).toEqual({ ...setup, playerCount: 8, names: ['Alex'] })
     saveSetup(setup, migrated)
     const restored = storageWith(migrated.setItem.mock.calls[0][1])
     expect(loadSetup(restored)).toEqual(setup)
-    expect(loadSetup(restored, 'resistance')).toEqual(newSetup)
+    expect(loadSetup(restored, 'resistance')).toEqual({ ...newSetup, playerCount: 6, names: ['Robin'] })
+  })
+
+  it('migrates the active v2 roster and player count while keeping each game’s roles', () => {
+    const active = { ...resistance.defaultSetup, playerCount: 8, names: ['Alex'] }
+    const storage = storageWith(JSON.stringify({ version: 2, gameId: active.gameId, setups: [setup, active] }))
+    expect(loadSetup(storage)).toEqual(active)
+    expect(loadSetup(storage, 'avalon')).toEqual({ ...setup, playerCount: 8, names: ['Alex'] })
+    expect(loadSetup(storage, 'avalon', 12).playerCount).toBe(10)
+    expect(loadSetup(storage, 'resistance', 3).playerCount).toBe(5)
   })
 
   it.each([
@@ -57,8 +69,10 @@ describe('RD-09 and RD-10 setup storage', () => {
     }
     expect(loadSetup(inaccessible)).toEqual(fallback)
     expect(() => saveSetup(setup, inaccessible)).not.toThrow()
-    const storage = storageWith(null)
+    const storage = storageWith(JSON.stringify({ version: 1, setup }))
     saveSetup({ ...setup, playerCount: 5 }, storage)
-    expect(storage.setItem).not.toHaveBeenCalled()
+    const restored = storageWith(storage.setItem.mock.calls[0][1])
+    expect(loadSetup(restored)).toEqual({ ...setup, playerCount: 5 })
+    expect(loadSetup(restored, 'avalon', 6)).toEqual(setup)
   })
 })

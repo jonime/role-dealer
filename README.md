@@ -28,10 +28,12 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The development server uses `/`. The production preview uses `/role-dealer/`. Run `npm run preview` to try the production build and its service worker locally. The browser suite starts its own production preview on port 4173. Set `ROLE_DEALER_CHROMIUM` to use an existing compatible Chromium binary.
+The development server uses `/`. The production build and preview default to `/role-dealer/`. To test the custom-domain root locally, set `ROLE_DEALER_BASE_PATH=/` when running the build, preview, or browser tests. The browser suite starts its own production preview on port 4173. Set `ROLE_DEALER_CHROMIUM` to use an existing compatible Chromium binary.
 
 ## Deploy
 
-Set the repository’s **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The Pages workflow builds and publishes `dist/` on pushes to `main` or when run manually. The production base, service worker scope and app start URL resolve under `/role-dealer/`. If you change the repository path, update the Vite base and the browser test URL together.
+Set the repository’s **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The Pages workflow builds and publishes `dist/` on pushes to `main` or when run manually. It uses the base path reported by GitHub Pages for app assets, the service worker scope, and the app start URL.
 
-Release checks on the live Pages origin include loading and refreshing `/role-dealer/`, installing from supported browsers, and completing a new deal with the network disconnected after the first online load.
+For `roledealer.app`, verify the domain in the GitHub account’s **Settings → Pages**, then set the DNS records and add the domain under the repository’s **Settings → Pages → Custom domain**. Run **Deploy to GitHub Pages** again after saving the domain. Enable **Enforce HTTPS** once GitHub has issued the certificate. [GitHub Pages custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+
+Release checks include loading and refreshing the live app, installing it from the domain, and completing a new deal offline after the first online load. The custom domain has its own saved setup preferences and offline cache. Existing home-screen users can install Role Dealer again from the new domain.

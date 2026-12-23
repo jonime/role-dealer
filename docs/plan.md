@@ -72,7 +72,7 @@ Select game → Configure → Deal → Pass to player
 - Use one prominent primary button.
 
 **Private reveal**
-- Show the current player's role, relevant team alignment and only the information the rules permit this player to know.
+- Show the current player's role, relevant team alignment and only the information the rules permit this player to know. Append the current player's custom name to the seat progress above the role card when a name is set.
 - Use concise, original wording; do not reproduce commercial cards, artwork, logos, narration or rulebook text.
 - A single activation of Hide & pass removes the private content before moving to the next player. Place it lower than the reveal control in the normal flow.
 - On interruption (app hidden or phone locked), hide private content and require an explicit reveal again.

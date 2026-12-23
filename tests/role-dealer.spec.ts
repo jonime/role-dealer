@@ -38,6 +38,7 @@ test('RD-06 and RD-07: accidental touch rolls off safely and a deliberate hold r
   await expect(privateCard).toHaveCount(0)
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await expect(privateCard).toBeVisible()
+  await expect(page.getByText('Player 1 of 5', { exact: true })).toBeVisible()
   const hide = page.getByRole('button', { name: 'Hide & pass' })
   expect((await hide.boundingBox())!.y).toBeGreaterThan(box.y + box.height)
   await hide.tap()
@@ -61,6 +62,8 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
 
   await page.getByRole('button', { name: 'Deal roles' }).click()
   await expect(page.getByRole('heading', { name: 'Pass to Robin' })).toBeFocused()
+  const namedProgress = page.getByText('Player 1 of 5 · Robin', { exact: true })
+  await expect(namedProgress).toHaveCount(0)
   await expect(page.locator('[data-private]')).toHaveCount(0)
 
   await page.keyboard.press('Tab')
@@ -72,6 +75,7 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
   await expect(page.getByRole('button', { name: 'Confirm reveal' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('[data-private]')).toBeVisible()
+  await expect(namedProgress).toBeVisible()
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { value: true, configurable: true })
     document.dispatchEvent(new Event('visibilitychange'))
@@ -79,6 +83,7 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
   })
   await expect(page.getByRole('heading', { name: 'Pass to Robin' })).toBeVisible()
   await expect(page.locator('[data-private]')).toHaveCount(0)
+  await expect(namedProgress).toHaveCount(0)
 
   for (let seat = 1; seat <= 5; seat++) {
     await expect(page.getByText(`Player ${seat} of 5`)).toBeVisible()

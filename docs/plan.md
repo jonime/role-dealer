@@ -232,7 +232,7 @@ If a target device or browser is unavailable for testing, record that limitation
 - [x] **M2 — Game logic.** Implement validation, random dealing, role information calculation and representative fixtures. Pass all rule tests before connecting the UI.
 - [x] **M3 — Pass-and-play UI.** Implement the setup, handoff, reveal and completion flow. Cover interruption and reset behavior.
 - [x] **M4 — Preferences and PWA.** Add safe local storage, manifest, original icons and offline caching. Test reload and offline behavior.
-- [ ] **M5 — Deployment and review.** Configure Pages, verify production behavior, complete the manual checks and update documentation.
+- [x] **M5 — Deployment and review.** Configure Pages, verify production behavior, complete the manual checks and update documentation.
 
 Each milestone should leave the project in a working, testable state. Prefer small commits that correspond to requirements.
 
@@ -245,7 +245,7 @@ Each milestone should leave the project in a working, testable state. Prefer sma
 | RD-12–RD-15 | Chromium loads the production repository path, confirms worker control and manifest icons, reloads offline, and completes a ten-player deal. Browser tests check that requests stay under the app path even when names are in use. Chromium reported no installability errors in a regular profile. |
 | Mobile layout | Chromium checks at 320 px, Pixel 7, iPhone 13 and desktop viewport sizes found no horizontal overflow. Setup and handoff were visually reviewed at 320 px. |
 
-M5 has a Pages workflow and a verified local production build. Live Pages behavior, physical Android/iPhone installation, iOS Safari and a physical lock-screen interruption still need release checks. The browser visibility test uses a simulated event.
+GitHub Actions deployed the production build to [GitHub Pages](https://jonime.github.io/role-dealer/). The user verified **Update now** on the installed app, reopened it from the home screen and completed a deal in airplane mode, and confirmed that a quick tap on **Hold to reveal** kept the role hidden. Locking and unlocking the phone during a reveal required an explicit reveal again. Physical iPhone installation and iOS Safari remain unverified.
 
 ## 8. Spec-driven development workflow
 
@@ -291,5 +291,5 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 
 ## 11. Proposed follow-ups
 
-- [ ] **Offer PWA updates between games.** Check for an updated service worker when Role Dealer opens or returns to the foreground online. Once the new version is ready, show an **Update available** notice with an **Update now** button on Setup and Ready to play. Applying the update reloads into the new version and preserves saved setup preferences. Defer activation during an active deal, and keep the cached version playable offline.
+- [x] **Offer PWA updates between games.** Check for an updated service worker when Role Dealer opens or returns to the foreground online. Once the new version is ready, show an **Update available** notice with an **Update now** button on Setup and Ready to play. Applying the update reloads into the new version and preserves saved setup preferences. Defer activation during an active deal, and keep the cached version playable offline.
 - [x] **Show player names on the private reveal screen.** Use names on their own when they identify a single player. Keep seat numbers for unnamed players and shared names.

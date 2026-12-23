@@ -1,2 +1,37 @@
-# role-dealer
-Minimal, offline-first PWA for dealing secret roles in social deduction games.
+# Role Dealer
+
+Privately deal roles for the original *The Resistance: Avalon* on one phone. Role Dealer supports 5–10 players, optional names and the four optional characters from the original box. Everyone reveals their own role and permitted information, hides the screen and passes the phone.
+
+[Product specification](docs/plan.md) · [Avalon rules](docs/avalon.md)
+
+## Play and install
+
+1. Open Role Dealer online once so the browser can cache the app.
+2. On Android Chrome, use the browser menu to install the app or add it to your home screen. On iPhone Safari, use **Share → Add to Home Screen**. Menu labels vary by browser.
+3. Reopen the app once online from its icon if your browser uses separate storage for installed apps. When the offline cache is ready, you can reopen Role Dealer and deal with airplane mode on.
+4. Choose the player count and optional characters. Add names if helpful, then deal and pass the phone to the player named on the screen.
+
+Names and valid setup preferences are stored locally. Refreshing starts at setup and discards the active deal. Private reveals are hidden when the page is backgrounded. This flow helps prevent accidental exposure during normal play. Anyone with access to device memory, developer tools or screenshots can inspect secrets. Close all Role Dealer tabs or windows between games to let a waiting offline update take effect.
+
+## Develop and verify
+
+Use the Node 24 LTS version in `.nvmrc`.
+
+```sh
+nvm use
+npm ci
+npm run dev
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run test:browser
+```
+
+The development server uses `/`. The production preview uses `/role-dealer/`. Run `npm run preview` to try the production build and its service worker locally. The browser suite starts its own production preview on port 4173. Set `ROLE_DEALER_CHROMIUM` to use an existing compatible Chromium binary.
+
+## Deploy
+
+Set the repository’s **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The Pages workflow builds and publishes `dist/` on pushes to `main` or when run manually. The production base, service worker scope and app start URL resolve under `/role-dealer/`. If you change the repository path, update the Vite base and the browser test URL together.
+
+Release checks on the live Pages origin include loading and refreshing `/role-dealer/`, installing from supported browsers, and completing a new deal with the network disconnected after the first online load.

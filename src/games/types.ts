@@ -1,0 +1,38 @@
+export type Setup = {
+  gameId: string
+  playerCount: number
+  names: string[]
+  options: string[]
+}
+
+export type Role = {
+  id: string
+  name: string
+  alignment: string
+}
+
+export type Seat = {
+  number: number
+  name: string
+  role: Role
+}
+
+export type PrivateInfo = {
+  message: string
+  players: readonly Pick<Seat, 'number' | 'name'>[]
+}
+
+export type Configuration =
+  | { error: string }
+  | { roles: readonly Role[] }
+
+export type Game = {
+  id: string
+  name: string
+  minPlayers: number
+  maxPlayers: number
+  defaultSetup: Setup
+  options: readonly { id: string; name: string; description: string }[]
+  configure(setup: Setup): Configuration
+  knowledge(seats: readonly Seat[], player: Seat): PrivateInfo
+}

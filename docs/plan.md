@@ -1,6 +1,6 @@
 # Role Dealer — MVP specification and implementation plan
 
-**Status:** Proposed v0.1 · Review this specification before implementation.
+**Status:** v0.1 specification · Original Avalon scope confirmed.
 
 ## 1. Product goal
 
@@ -118,7 +118,7 @@ Treat these requirement IDs as stable references for implementation, tests and P
 
 ### Game rules and correctness
 
-Before implementing the Avalon adapter, establish a small game-specific rules specification from the user's intended edition and authorized references. Confirm supported player counts, available role options, valid team composition and the exact private-knowledge behavior for each supported role. Do not silently guess unclear interactions or copy proprietary visual assets or rulebook prose.
+The [Avalon rules specification](avalon.md) records the confirmed edition, role options, composition and private knowledge. Use original interface copy and visual assets.
 
 Treat rule accuracy as release-critical; cover each supported role and exceptional visibility interaction with focused tests. Defer unsupported variants until their rules are verified.
 
@@ -156,7 +156,7 @@ src/
 public/
   icons/
 .github/workflows/
-plan.md
+docs/plan.md
 README.md
 ```
 
@@ -227,14 +227,25 @@ If a target device or browser is unavailable for testing, record that limitation
 
 ## 7. Implementation milestones
 
-- [ ] **M0 — Confirm the spec.** Inspect the repository; confirm product scope, stack and initial game rules. Record unresolved product decisions before implementing affected requirements.
-- [ ] **M1 — Foundation.** Scaffold the app, basic mobile layout, type checking, tests and CI. Provide a working local development command.
-- [ ] **M2 — Game logic.** Implement validation, random dealing, role information calculation and representative fixtures. Pass all rule tests before connecting the UI.
-- [ ] **M3 — Pass-and-play UI.** Implement the setup, handoff, reveal and completion flow. Cover interruption and reset behavior.
-- [ ] **M4 — Preferences and PWA.** Add safe local storage, manifest, original icons and offline caching. Test reload and offline behavior.
+- [x] **M0 — Confirm the spec.** Inspect the repository; confirm product scope, stack and initial game rules. Record unresolved product decisions before implementing affected requirements. See the [Avalon rules](avalon.md).
+- [x] **M1 — Foundation.** Scaffold the app, basic mobile layout, type checking, tests and CI. Provide a working local development command.
+- [x] **M2 — Game logic.** Implement validation, random dealing, role information calculation and representative fixtures. Pass all rule tests before connecting the UI.
+- [x] **M3 — Pass-and-play UI.** Implement the setup, handoff, reveal and completion flow. Cover interruption and reset behavior.
+- [x] **M4 — Preferences and PWA.** Add safe local storage, manifest, original icons and offline caching. Test reload and offline behavior.
 - [ ] **M5 — Deployment and review.** Configure Pages, verify production behavior, complete the manual checks and update documentation.
 
 Each milestone should leave the project in a working, testable state. Prefer small commits that correspond to requirements.
+
+### v0.1 validation record
+
+| Requirements | Verified |
+| --- | --- |
+| RD-01–RD-05 | Unit tests cover composition at each supported count, incompatible options, unbiased draws with deterministic inputs and visibility for all eight roles. |
+| RD-06–RD-11 | Unit tests cover session transitions and storage fallbacks. Chromium completes the five-player flow, confirms focus and keyboard reveal, simulates a hidden page, checks removal of private content and verifies replay and reload. |
+| RD-12–RD-15 | Chromium loads the production repository path, confirms worker control and manifest icons, reloads offline, and completes a ten-player deal. Browser tests check that requests stay under the app path even when names are in use. Chromium reported no installability errors in a regular profile. |
+| Mobile layout | Chromium checks at 320 px, Pixel 7, iPhone 13 and desktop viewport sizes found no horizontal overflow. Setup and handoff were visually reviewed at 320 px. |
+
+M5 has a Pages workflow and a verified local production build. Live Pages behavior, physical Android/iPhone installation, iOS Safari and a physical lock-screen interruption still need release checks. The browser visibility test uses a simulated event.
 
 ## 8. Spec-driven development workflow
 
@@ -276,4 +287,4 @@ When the project grows, split game rules into files such as `specs/games/avalon.
 | Avalon first | Build one reliable adapter before expanding to other games. |
 | Lightweight spec-driven development | Give agents stable requirements and acceptance checks without process overhead. |
 
-Open decisions for kickoff: confirm the Avalon edition/role options, whether the proposed React stack is preferred, and any visual style preferences. Defaults in this document are proposals, not a request to block work on minor styling decisions.
+The user confirmed original *The Resistance: Avalon* for 5–10 players with its four optional characters. The MVP uses the proposed React stack and an original, high-contrast visual identity.

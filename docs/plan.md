@@ -307,6 +307,8 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 
 Before adding each game to the picker, confirm the edition and rules, document what each player can see, and test fixed assignments.
 
+When adding a game to the picker, update the social preview description in `index.html` and the copy in `public/social-preview.jpg` to reflect the supported games. Check the preview by sharing the live site after deployment.
+
 ### v0.2.0 setup changes
 
 Start with Avalon role suggestions. Add a **GitHub** link beside the version at the bottom of Setup. Open the [Role Dealer repository](https://github.com/jonime/role-dealer) only on tap. Keep the link out of the handoff and private reveal screens.

@@ -18,10 +18,48 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="%BASE_URL%icons/dealer-192.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%icons/dealer-180.png" />
-    <title>Role Dealer</title>
+    <link rel="stylesheet" href="/src/landing.css" />
+    <title>Role Dealer – Secret roles for Avalon and The Resistance</title>
+    <script>
+      if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+        window.location.replace('%BASE_URL%play/')
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main class="landing">
+      <header class="brand">
+        <img src="%BASE_URL%icons/dealer-192.png" alt="" width="42" height="42" />
+        <span>Role Dealer</span>
+      </header>
+      <section class="landing-hero">
+        <div class="landing-intro">
+          <h1>Deal secret roles on one phone.</h1>
+          <p>Set up Avalon or The Resistance for 5–10 players. Pass the phone so each player can privately see their role and what they know.</p>
+          <a class="landing-cta" href="%BASE_URL%play/">Start playing</a>
+        </div>
+        <img class="landing-cards" src="%BASE_URL%icons/dealer-512.png" alt="" width="260" height="260" />
+      </section>
+      <section class="landing-games" aria-labelledby="games-heading">
+        <h2 id="games-heading">Supported games</h2>
+        <div class="landing-game-list">
+          <article class="panel">
+            <h3>Avalon</h3>
+            <p>Start with the base roles or pick a suggested set with Percival, Morgana, Mordred, or Oberon.</p>
+          </article>
+          <article class="panel">
+            <h3>The Resistance</h3>
+            <p>Deal the original game’s roles and show each Spy their fellow Spies.</p>
+          </article>
+        </div>
+      </section>
+      <section class="landing-details" aria-labelledby="offline-heading">
+        <h2 id="offline-heading">Play offline</h2>
+        <p>Open Setup once online so the app can cache what it needs. You can play offline after that. Player names stay on your device.</p>
+      </section>
+      <footer class="landing-footer">
+        <a href="https://github.com/jonime/role-dealer">Role Dealer on GitHub</a>
+      </footer>
+    </main>
   </body>
 </html>

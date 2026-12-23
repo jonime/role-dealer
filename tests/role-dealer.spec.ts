@@ -7,7 +7,7 @@ async function confirmReveal(page: Page) {
 }
 
 test('RD-06 and RD-07: accidental touch rolls off safely and a deliberate hold reveals', async ({ page, context }) => {
-  await page.goto('./')
+  await page.goto('play/')
   await page.getByRole('button', { name: 'Deal roles' }).tap()
   const reveal = page.getByRole('button', { name: 'Hold to reveal' })
   const privateCard = page.locator('[data-private]')
@@ -50,7 +50,7 @@ test('RD-06 and RD-07: accidental touch rolls off safely and a deliberate hold r
 test('RD-01–RD-11: validate, reveal privately, recover from interruption and replay', async ({ page, baseURL }) => {
   const requests: string[] = []
   page.on('request', (request) => requests.push(request.url()))
-  await page.goto('./')
+  await page.goto('play/')
   await expect(page.getByRole('heading', { name: 'Role Dealer' })).toBeFocused()
   await expect(page.getByText('Deal secret roles on one phone.', { exact: true })).toHaveCount(0)
   await page.keyboard.press('Tab')
@@ -122,7 +122,7 @@ test('the private reveal uses names and numbers only where needed', async ({ pag
       return random(values)
     }
   })
-  await page.goto('./')
+  await page.goto('play/')
   await page.getByLabel('Player count').selectOption('7')
   await page.locator('summary').filter({ hasText: 'Player names' }).click()
   for (const [seat, name] of [[1, 'Ohto'], [2, 'Pate'], [5, 'Pete'], [6, 'Pate']] as const) {
@@ -141,7 +141,7 @@ test('the private reveal uses names and numbers only where needed', async ({ pag
 })
 
 test('suggested roles respect player count and remain editable', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('play/')
   const count = page.getByLabel('Player count')
   const suggestions = page.getByLabel('Suggested roles')
   const deal = page.getByRole('button', { name: 'Deal roles' })
@@ -185,7 +185,7 @@ test('suggested roles respect player count and remain editable', async ({ page }
 })
 
 test('role checkboxes stay in place as preset help text changes', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('play/')
   await page.getByLabel('Player count').selectOption('10')
   const suggestions = page.getByLabel('Suggested roles')
   const percival = page.getByRole('checkbox', { name: 'Percival' })
@@ -206,7 +206,7 @@ test('role checkboxes stay in place as preset help text changes', async ({ page 
 })
 
 test('shares the roster and player count across games and deals The Resistance offline', async ({ page, context }) => {
-  await page.goto('./')
+  await page.goto('play/')
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
   await page.reload()
   const game = page.getByRole('combobox', { name: 'Game', exact: true })
@@ -264,14 +264,14 @@ test('shares the roster and player count across games and deals The Resistance o
 test('RD-12–RD-15: production manifest and a new 10-player deal work offline', async ({ page, context, baseURL }) => {
   const requested: string[] = []
   context.on('request', (request) => requested.push(request.url()))
-  await page.goto('./')
+  await page.goto('play/')
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
   await page.reload()
   expect(await page.evaluate(() => navigator.serviceWorker.controller?.scriptURL)).toBe(new URL('sw.js', baseURL).href)
   const manifestURL = await page.locator('link[rel="manifest"]').getAttribute('href')
   const manifestResponse = await page.request.get(new URL(manifestURL!, baseURL).href)
   const manifest = await manifestResponse.json()
-  expect(manifest).toMatchObject({ name: 'Role Dealer', start_url: './', scope: './', display: 'standalone' })
+  expect(manifest).toMatchObject({ id: './', name: 'Role Dealer', start_url: './play/', scope: './', display: 'standalone' })
   for (const icon of manifest.icons) {
     expect((await page.request.get(new URL(icon.src, baseURL).href)).ok()).toBe(true)
   }

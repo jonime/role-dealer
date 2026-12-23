@@ -307,7 +307,7 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 | Target | Scope | What to verify |
 | --- | --- | --- |
 | v0.2.0 | Editable Avalon role suggestions and a GitHub link on Setup | The user verified the update, preset controls, offline setup, and GitHub link on iPhone. Group playtesting is pending. |
-| v0.3.0 | Original *The Resistance* and a game picker | Check which spies recognize one another and keep each game's settings separate. |
+| v0.3.0 | [Original Resistance setup](resistance.md) and a game picker | Check which spies recognize one another and keep each game's settings separate, including after an update from v0.2. |
 | v0.4.0 | *Secret Hitler* | Test who recognizes Hitler and the other Fascists at each supported player count. |
 | v0.5.0 | *Werewolf* | Agree on an edition and role list. Identify which information belongs in setup and which actions the moderator handles at night. |
 | Later | Evaluate *Spyfall* and *Mafia* | Explore an original offline location list for Spyfall and a moderator-led setup for Mafia. |

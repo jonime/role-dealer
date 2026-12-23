@@ -1,17 +1,17 @@
 # Role Dealer
 
-Privately deal roles for the original *The Resistance: Avalon* on one phone. Role Dealer supports 5–10 players, optional names and the four optional characters from the original box. Everyone reveals their own role and permitted information, hides the screen and passes the phone.
+Privately deal roles for *The Resistance: Avalon* or the original *The Resistance* on one phone. Both games support 5–10 players and optional names. Avalon also offers the four optional characters from the original box. Everyone reveals their own role and permitted information, hides the screen and passes the phone.
 
-[Product specification](docs/plan.md) · [Avalon rules](docs/avalon.md)
+[Product specification](docs/plan.md) · [Avalon setup](docs/avalon.md) · [The Resistance setup](docs/resistance.md)
 
 ## Play and install
 
 1. Open Role Dealer online once so the browser can cache the app.
 2. On Android Chrome, use the browser menu to install the app or add it to your home screen. On iPhone Safari, use **Share → Add to Home Screen**. Menu labels vary by browser.
 3. Reopen the app once online from its icon if your browser uses separate storage for installed apps. When the offline cache is ready, you can reopen Role Dealer and deal with airplane mode on.
-4. Choose the player count and optional characters. Add names if helpful, then deal and pass the phone to the player named on the screen. Hold and release to reveal your role, or activate the control twice using a keyboard or assistive technology. Tap **Hide & pass** to cover your role immediately.
+4. Choose a game and player count, then set any optional roles. Add names if helpful, then deal and pass the phone to the player named on the screen. Hold and release to reveal your role, or activate the control twice using a keyboard or assistive technology. Tap **Hide & pass** to cover your role immediately.
 
-Names and valid setup preferences are stored locally. Refreshing starts at setup and discards the active deal. Private reveals are hidden when the page is backgrounded. This flow helps prevent accidental exposure during normal play. Anyone with access to device memory, developer tools or screenshots can inspect secrets. When a new version is ready, choose **Update now** on Setup or Ready to play. The app reloads and keeps your saved setup. If your device is still running the older version without an update button, close all Role Dealer tabs and installed app windows, then reopen it online once.
+Role Dealer remembers the last game you chose and stores names and valid setup preferences separately for each game on that device. Refreshing starts at setup and discards the active deal. Private reveals are hidden when the page is backgrounded. This flow helps prevent accidental exposure during normal play. Anyone with access to device memory, developer tools or screenshots can inspect secrets. When a new version is ready, choose **Update now** on Setup or Ready to play. The app reloads and keeps your saved setup. If your device is still running the older version without an update button, close all Role Dealer tabs and installed app windows, then reopen it online once.
 
 ## Develop and verify
 

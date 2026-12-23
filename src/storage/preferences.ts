@@ -2,7 +2,7 @@ import { games } from '../games/registry'
 import type { Setup } from '../games/types'
 
 const key = 'role-dealer:preferences'
-const version = 1
+const version = 2
 export const maxNameLength = 40
 type StorageAccess = Pick<Storage, 'getItem' | 'setItem'>
 
@@ -19,25 +19,49 @@ function validSetup(value: unknown): Setup | undefined {
   return 'roles' in game.configure(setup) ? setup : undefined
 }
 
-export function loadSetup(storage?: StorageAccess): Setup {
+function readPreferences(storage: StorageAccess): { gameId?: string; setups: Setup[] } {
   try {
-    const raw = (storage ?? window.localStorage).getItem(key)
+    const raw = storage.getItem(key)
     const data = raw === null ? null : JSON.parse(raw)
-    if (data?.version === version) {
+    if (data?.version === 1) {
       const setup = validSetup(data.setup)
-      if (setup) return setup
+      if (setup) return { gameId: setup.gameId, setups: [setup] }
+    }
+    if (data?.version === version && Array.isArray(data.setups)) {
+      const savedSetups: unknown[] = data.setups
+      return {
+        gameId: typeof data.gameId === 'string' ? data.gameId : undefined,
+        setups: savedSetups.map(validSetup).filter((setup) => setup !== undefined),
+      }
     }
   } catch {
-    // The setup still works with blocked or corrupt preferences.
+    // Missing or unreadable preferences can be replaced by the next valid setup.
   }
-  return games[0].defaultSetup
+  return { setups: [] }
+}
+
+export function loadSetup(storage?: StorageAccess, gameId?: string): Setup {
+  try {
+    const preferences = readPreferences(storage ?? window.localStorage)
+    const game = games.find(({ id }) => id === (gameId ?? preferences.gameId)) ?? games[0]
+    return preferences.setups.find((setup) => setup.gameId === game.id) ?? game.defaultSetup
+  } catch {
+    const game = games.find(({ id }) => id === gameId) ?? games[0]
+    return game.defaultSetup
+  }
 }
 
 export function saveSetup(input: Setup, storage?: StorageAccess): void {
   const setup = validSetup(input)
   if (!setup) return
   try {
-    (storage ?? window.localStorage).setItem(key, JSON.stringify({ version, setup }))
+    const target = storage ?? window.localStorage
+    const { setups } = readPreferences(target)
+    target.setItem(key, JSON.stringify({
+      version,
+      gameId: setup.gameId,
+      setups: [...setups.filter(({ gameId }) => gameId !== setup.gameId), setup],
+    }))
   } catch {
     // The current setup remains available in memory.
   }

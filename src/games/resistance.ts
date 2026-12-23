@@ -9,6 +9,7 @@ const maxPlayers = 10
 export const resistance: Game = {
   id: 'resistance',
   name: 'The Resistance',
+  teamOnlyRoles: true,
   minPlayers,
   maxPlayers,
   defaultSetup: { gameId: 'resistance', playerCount: minPlayers, names: [], options: [] },

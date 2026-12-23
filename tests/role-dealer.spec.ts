@@ -111,6 +111,8 @@ test('RD-01–RD-11: validate, reveal privately, recover from interruption and r
   await expect(page.getByRole('heading', { name: 'All roles' })).toBeFocused()
   await expect(allRoles.getByRole('listitem')).toHaveCount(5)
   await expect(allRoles.getByRole('listitem').first()).toContainText('Robin')
+  await expect(allRoles.getByText('Merlin · Good', { exact: true })).toBeVisible()
+  await expect(allRoles.getByText('Assassin · Evil', { exact: true })).toBeVisible()
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide')))
   await expect(allRoles).toHaveCount(0)
   await expect(page.getByRole('heading', { name: 'Ready to play' })).toBeFocused()
@@ -277,6 +279,12 @@ test('shares the roster and player count across games and deals The Resistance o
   }
   expect(roles.sort()).toEqual([...Array(4).fill('Resistance member'), ...Array(2).fill('Spy')])
   await expect(page.getByRole('heading', { name: 'Ready to play' })).toBeVisible()
+  await page.getByRole('button', { name: 'Hold to reveal all roles' }).press('Enter')
+  await page.getByRole('button', { name: 'Confirm reveal all roles' }).press('Enter')
+  const allRoles = page.getByRole('list', { name: 'Dealt roles' })
+  await expect(allRoles.getByRole('listitem')).toHaveCount(6)
+  await expect(allRoles.getByText('Resistance', { exact: true })).toHaveCount(4)
+  await expect(allRoles.getByText('Spies', { exact: true })).toHaveCount(2)
 })
 
 test('RD-12–RD-15: production manifest and a new 10-player deal work offline', async ({ page, context, baseURL }) => {

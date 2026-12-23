@@ -29,6 +29,7 @@ export type Configuration =
 export type Game = {
   id: string
   name: string
+  teamOnlyRoles?: boolean
   minPlayers: number
   maxPlayers: number
   defaultSetup: Setup

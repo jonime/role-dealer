@@ -64,6 +64,7 @@ Select game → Configure → Deal → Pass to player
 - Player count and role options, with sensible valid defaults.
 - Names are optional; default to Player 1, Player 2, etc.
 - Show a clear summary of the role composition, never the dealt assignments.
+- Show the installed build version at the bottom of Setup.
 - Prevent dealing an invalid configuration; explain the specific error.
 
 **Pass to player**
@@ -245,7 +246,7 @@ Each milestone should leave the project in a working, testable state. Prefer sma
 | RD-12–RD-15 | Chromium loads the production repository path, confirms worker control and manifest icons, reloads offline, and completes a ten-player deal. Browser tests check that requests stay under the app path even when names are in use. Chromium reported no installability errors in a regular profile. |
 | Mobile layout | Chromium checks at 320 px, Pixel 7, iPhone 13 and desktop viewport sizes found no horizontal overflow. Setup and handoff were visually reviewed at 320 px. |
 
-GitHub Actions deployed the production build to [GitHub Pages](https://jonime.github.io/role-dealer/). The user verified **Update now** on the installed app, reopened it from the home screen and completed a deal in airplane mode, and confirmed that a quick tap on **Hold to reveal** kept the role hidden. Locking and unlocking the phone during a reveal required an explicit reveal again. Physical iPhone installation and iOS Safari remain unverified.
+GitHub Actions deployed the production build to [GitHub Pages](https://jonime.github.io/role-dealer/). The user verified **Update now** on the installed app, reopened it from the home screen and completed a deal in airplane mode, and confirmed that a quick tap on **Hold to reveal** kept the role hidden. Locking and unlocking the phone during a reveal required an explicit reveal again. The user also verified offline play and private reveals on an iPhone. Update detection on the installed iPhone app remains to be checked with v0.1.1.
 
 ## 8. Spec-driven development workflow
 

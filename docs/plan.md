@@ -299,7 +299,7 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 
 | Target | Scope | What to verify |
 | --- | --- | --- |
-| v0.2.0 | Editable Avalon role suggestions and a GitHub link on Setup | Playtest the presets with groups of different experience levels. Check the link and offline setup on a phone. |
+| v0.2.0 | Editable Avalon role suggestions and a GitHub link on Setup | The user verified the update, preset controls, offline setup, and GitHub link on iPhone. Group playtesting is pending. |
 | v0.3.0 | Original *The Resistance* and a game picker | Check which spies recognize one another and keep each game's settings separate. |
 | v0.4.0 | *Secret Hitler* | Test who recognizes Hitler and the other Fascists at each supported player count. |
 | v0.5.0 | *Werewolf* | Agree on an edition and role list. Identify which information belongs in setup and which actions the moderator handles at night. |
@@ -312,6 +312,8 @@ Before adding each game to the picker, confirm the edition and rules, document w
 Start with Avalon role suggestions. Add a **GitHub** link beside the version at the bottom of Setup. Open the [Role Dealer repository](https://github.com/jonime/role-dealer) only on tap. Keep the link out of the handoff and private reveal screens.
 
 Keep the current first-game default. A compact **Suggested roles** control above the optional roles could show each available combination and a one-line explanation. Selecting one sets the optional roles and updates the existing composition summary. Players can still edit the checkboxes. Keep names and player count intact. On count changes, revalidate the selection and explain any conflict before dealing.
+
+The preset description area reserves enough space for the available descriptions, including when a custom selection has no description. The role checkboxes stay in place as players edit roles.
 
 | Experience | Players | Optional roles | What changes |
 | --- | --- | --- | --- |
@@ -327,5 +329,7 @@ These are starting points for playtesting. The [original rules](avalon.md) deter
 ### Release policy proposal
 
 Use semantic versions and Conventional Commit PR titles. A `fix:` can take v0.1.1 to v0.1.2. A `feat:` such as suggested roles can take it to v0.2.0. Keep version bumps in release PRs for now so the version on Setup matches the deployed build. Documentation-only changes can skip a version bump.
+
+Use automated checks for routine changes. Repeat physical-phone checks for affected behavior when a release changes installation, offline play, updates, or private reveals.
 
 The [vehicle catalog release process](https://github.com/jonime/fi-vehicle-catalog/blob/main/RELEASING.md) also handles npm publishing and changes to source data. If manual bumps become easy to miss, automate a reviewable release PR that updates the package version and lockfile, then tags the merged version and generates GitHub release notes. Coordinate the Pages deployment with the version bump so a new feature ships with its new version.

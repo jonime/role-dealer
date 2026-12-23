@@ -181,6 +181,27 @@ test('suggested roles respect player count and remain editable', async ({ page }
   await expect(page.getByRole('link', { name: 'GitHub' })).toHaveCount(0)
 })
 
+test('role checkboxes stay in place as preset help text changes', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel('Player count').selectOption('10')
+  const suggestions = page.getByLabel('Suggested roles')
+  const percival = page.getByRole('checkbox', { name: 'Percival' })
+  const checkboxOffset = () => percival.evaluate((checkbox) => {
+    const fieldset = checkbox.closest('fieldset')!
+    return checkbox.getBoundingClientRect().top - fieldset.getBoundingClientRect().top
+  })
+
+  await expect(suggestions).toHaveValue('beginner')
+  const initialOffset = await checkboxOffset()
+  await suggestions.selectOption('expert')
+  await expect(page.locator('#preset-description')).toBeVisible()
+  expect(await checkboxOffset()).toBe(initialOffset)
+  await percival.uncheck()
+  await expect(suggestions).toHaveValue('')
+  await expect(page.locator('#preset-description')).toHaveCount(0)
+  expect(await checkboxOffset()).toBe(initialOffset)
+})
+
 test('RD-12–RD-15: production manifest and a new 10-player deal work offline', async ({ page, context, baseURL }) => {
   const requested: string[] = []
   context.on('request', (request) => requested.push(request.url()))

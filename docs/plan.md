@@ -301,6 +301,7 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
   Vite builds the landing page at `/` and the React app at `/play/`. Ordinary links support direct visits and refreshes on GitHub Pages. Setup, handoff, and reveal remain React state. The manifest keeps its identity and launches at `/play/`. A standalone launch at the former start URL opens Setup.
 
 - [ ] **Verify the landing page after deployment.** Check live indexing and test the transition from an existing home-screen install. Consider an About page when there is enough project or privacy information for a separate page. Add a sitemap when multiple public pages warrant indexing.
+- [ ] **Offer an optional end-of-game role reveal.** After the tabletop game ends, let the group choose **Reveal all roles** from the screen shown after the deal. Use the same hold and release gesture as a private reveal, with a second activation for keyboard and assistive controls. Keep the dealt roles in memory for this review and hide the list when the app is backgrounded. Clear the deal on refresh, when changing setup, or after starting a new game. Use a hold on **New game** so a stray tap cannot discard the deal. Check cancelled holds, offline play, and whether applying an app update could discard roles the group still wants to see.
 
 ### Proposed release roadmap
 
@@ -314,7 +315,7 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 
 Before adding each game to the picker, confirm the edition and rules, document what each player can see, and test fixed assignments.
 
-When adding a game to the picker, update the social preview description in `index.html` and the copy in `public/social-preview.jpg` to reflect the supported games. Check the preview by sharing the live site after deployment.
+When adding a game to the picker, update the landing page’s supported-games list. Review the social preview description in `index.html` and the artwork in `public/social-preview.jpg` if the addition changes how the app should be described. Check the preview by sharing the live site after changing it.
 
 ### v0.2.0 setup changes
 

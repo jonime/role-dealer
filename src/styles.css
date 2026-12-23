@@ -98,6 +98,9 @@ summary small { margin-inline-start: .4rem; }
   padding-block: .4rem .7rem;
   border-bottom: 1px solid var(--line);
 }
+.preset-descriptions { display: grid; }
+.preset-descriptions small { grid-area: 1 / 1; }
+.preset-descriptions [aria-hidden="true"] { visibility: hidden; }
 .option {
   display: flex;
   min-height: 52px;

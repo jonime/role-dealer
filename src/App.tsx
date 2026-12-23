@@ -161,7 +161,15 @@ export default function App() {
                     {presets.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
                   </select>
                 </label>
-                {selectedPreset && <small id="preset-description">{selectedPreset.description}</small>}
+                <div className="preset-descriptions">
+                  {presets.map((preset) => (
+                    <small key={preset.id}
+                      id={preset === selectedPreset ? 'preset-description' : undefined}
+                      aria-hidden={preset === selectedPreset ? undefined : true}>
+                      {preset.description}
+                    </small>
+                  ))}
+                </div>
               </div>
             )}
             {game.options.map(({ id, name, description }) => (

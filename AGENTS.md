@@ -3,7 +3,14 @@
 ## Choosing the next task
 
 - Use [GitHub Issues](https://github.com/jonime/role-dealer/issues) for the backlog and the [spec index](docs/specs/README.md) for behavior and game rules. See the [development guide](docs/development.md#planning-work) for the workflow.
-- Start with the issue the user names. For “do the next thing,” pick the highest-ranked Ready issue if a Project is available. Otherwise, check the open issues and pick the oldest actionable one with clear acceptance criteria. Record pending manual checks on the issue they verify or in a linked follow-up.
+- Start with the issue the user names. Otherwise, follow Project order or, without a Project, take the oldest eligible issue. Match the user's request to the work below.
+
+## Planning and implementing
+
+- **Prepare an issue** by checking the specs, proposing an outcome and scope, and writing observable acceptance criteria on the issue. For research, record findings and a recommendation. Leave code unchanged during planning.
+- **Implement the next issue** by choosing Ready work labeled `bug`, `feature`, or `maintenance`. If none qualifies, say what needs clarification or preparation. A research issue or manual check does not authorize implementation.
+- The maintainer decides product scope, priorities, supported rules and what players may see. If a decision is missing or conflicts with a spec, explain the options and recommend one before asking the maintainer. Pause only the affected work.
+- The implementer chooses the technical approach and tests within the agreed scope. Check the result against the issue and record pending manual checks there or in a linked follow-up.
 
 ## Working in this repo
 

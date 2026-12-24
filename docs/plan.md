@@ -196,6 +196,7 @@ Local-only role dealing protects against accidental exposure in normal use; it i
 - Use the path reported by GitHub Pages to configure the Vite base path, manifest and service worker scope.
 - Avoid server-dependent routes or URL state carrying roles.
 - Precache the application shell and required assets, not session state.
+- On an online visit or reload, revalidate the static landing HTML with the server even while a playable app update is waiting. If the network is unavailable, serve the landing HTML and styles from the active worker's precache. Keep the **Start playing** link pointed at Setup under the deployment base path.
 - Check for service worker updates on open, when returning to the foreground, and after reconnecting. Offer **Update now** on Setup. On Ready to play, explain that the update clears the current deal and require **Hold to update**. Applying an update preserves saved setup and leaves deals in other tabs running. An already downloaded update can be applied offline.
 - Document development, testing, building, deployment and home-screen installation in README.
 - Use browser-supported install instructions; do not assume every platform provides a custom install prompt.

@@ -42,6 +42,38 @@ Before starting a new implementation branch, claim the issue so others can see w
 2. Assign the responsible account and explicitly set the issue status to **In progress**. Assigning a person alone can leave it in **Todo**.
 3. Refresh the issue and verify the assignee and status. If the update failed or another claim appeared, resolve the conflict before coding. A claim signals ownership but cannot prevent simultaneous edits.
 
+### Project status commands
+
+Repository admins and maintainers can move an issue on the [Role Dealer board](https://github.com/users/jonime/projects/2) by posting a new comment on that issue. Put one command on its own line at the end. For example, after checking readiness, post a comment like this.
+
+```text
+The acceptance criteria and offline checks are on the issue.
+
+/status todo
+```
+
+| Command | Project status |
+| --- | --- |
+| `/status backlog` | Backlog |
+| `/status todo` | Todo |
+| `/status in-progress` | In progress |
+| `/status in-review` | In review |
+| `/status done` | Done |
+
+The [workflow](../.github/workflows/project-status.yml) checks the comment author's current repository role. An agent posting as a maintainer uses that account's permissions. It ignores bot accounts, edits, PR comments and commands outside the final line. Use a new comment to retry. Wait for each command to finish before sending another on the same issue.
+
+Look for 👍 from GitHub Actions after an accepted update. Refresh the board to confirm the status. A 👎 means the command was denied or failed. Check the author's role, command spelling and [workflow run](https://github.com/jonime/role-dealer/actions/workflows/project-status.yml). The issue must already be on the board and unarchived. If there is no reaction, check the run and current status before retrying.
+
+Commands change the Status field only. Claiming work still requires assignment and verification. Use [status sync](#pull-requests-and-status-sync) for normal PR transitions. Setting **Done** does not close the issue.
+
+#### One-time setup
+
+1. As an account with write access to the project, create an expiring [classic GitHub personal access token](https://github.com/settings/tokens/new) with only the `project` scope. This scope covers all projects the account can manage. Review who can edit repository workflows.
+2. In [Settings → Secrets and variables → Actions](https://github.com/jonime/role-dealer/settings/secrets/actions), add a repository secret named `GH_PROJECT_TOKEN`. Replace it before expiry. The workflow uses the built-in `GITHUB_TOKEN` for role checks and reactions. No Codex environment token is needed.
+3. Once the workflow is on `main`, comment on an existing board issue with its current status, for example `/status todo` on a Todo issue. Confirm the reaction and status. If the run reports a missing secret or access error, check the secret name, expiration, scope and project access.
+
+Run `node --test .github/scripts/project-status.test.mjs` to check the command handler locally with simulated API responses.
+
 ### Pull requests and status sync
 
 With [issue status sync](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses#syncing-statuses-with-projects) enabled, the board follows the issue. For a PR targeting `main` that meets all acceptance criteria, put `Closes #123` in the description to link it to the issue.

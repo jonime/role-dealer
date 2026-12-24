@@ -27,4 +27,4 @@ When an update is available, tap **Update now** on Setup. On Ready to play, use 
 
 ## Contributing
 
-See the [development guide](docs/development.md) to run the app locally and test changes. Role Dealer is available under the [MIT license](LICENSE).
+File ideas and bugs in [GitHub Issues](https://github.com/jonime/role-dealer/issues). See the [development guide](docs/development.md) for local setup and the [spec index](docs/specs/README.md) for game rules and app requirements. Role Dealer is available under the [MIT license](LICENSE).

@@ -239,7 +239,9 @@ export default function App() {
             {info.players.length > 0 && (
               <ul className="knowledge">
                 {info.players.map((player) => (
-                  <li key={player.number}>{revealPlayerLabel(player)}</li>
+                  <li key={player.number}>
+                    {revealPlayerLabel(player)}{player.roleName && ` · ${player.roleName}`}
+                  </li>
                 ))}
               </ul>
             )}

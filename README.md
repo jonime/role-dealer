@@ -1,6 +1,6 @@
 # Role Dealer
 
-[Start playing](https://roledealer.app/play/) with 5–10 people and one phone. Role Dealer privately assigns roles for [Avalon](docs/avalon.md) and [The Resistance](docs/resistance.md). Each player sees their role and any teammates or clues they’re allowed to know.
+[Start playing](https://roledealer.app/play/) with 5–10 people and one phone. Role Dealer privately assigns roles for [Avalon](docs/avalon.md), [The Resistance](docs/resistance.md), and [Secret Hitler](docs/secret-hitler.md). Each player sees their role and any teammates or clues they’re allowed to know.
 
 ## Deal a game
 

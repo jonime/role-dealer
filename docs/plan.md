@@ -219,7 +219,7 @@ Local-only role dealing protects against accidental exposure in normal use; it i
 - Complete an entire setup on a small Android/Chrome viewport and an iPhone/Safari viewport (real devices where available).
 - Verify optional names and anonymous seats, minimum and maximum player counts, and changing role options.
 - Verify that the handoff page, previous screen, interruption and reload do not accidentally reveal private information.
-- After a deal, verify that **All roles** shows team names for The Resistance and role names alongside teams for Avalon.
+- After a deal, verify that **All roles** shows team names for The Resistance and role names alongside teams for Avalon and Secret Hitler.
 - Verify keyboard navigation and readable contrast; no horizontal overflow on the smallest supported view.
 - Install/open the app as a PWA where supported, then complete a new deal while offline after the initial cache is ready.
 - Check the deployed GitHub Pages URL, including direct refresh, asset loading, manifest scope and service worker behavior.

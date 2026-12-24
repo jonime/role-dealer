@@ -14,4 +14,4 @@ labels: bug
 
 ## Acceptance criteria
 
-<!-- Before marking Ready, describe how to verify the fix. -->
+<!-- Before moving this issue to Todo, describe how to verify the fix. -->

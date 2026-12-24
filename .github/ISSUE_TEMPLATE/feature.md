@@ -10,7 +10,7 @@ labels: feature
 
 ## Requirements
 
-<!-- Before marking Ready, describe expected behavior, constraints and edge cases. Link relevant specs. -->
+<!-- Before moving this issue to Todo, describe expected behavior, constraints and edge cases. Link relevant specs. -->
 
 ## Out of scope
 

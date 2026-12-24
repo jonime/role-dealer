@@ -3,12 +3,13 @@
 ## Choosing the next task
 
 - Use [GitHub Issues](https://github.com/jonime/role-dealer/issues) for the backlog and the [spec index](docs/specs/README.md) for behavior and game rules. See the [development guide](docs/development.md#planning-work) for the workflow.
-- Start with the issue the user names. Otherwise, follow Project order or, without a Project, take the oldest eligible issue. Match the user's request to the work below.
+- Start with the issue the user names. For planning, choose a **Backlog** issue to refine unless the user specifies one.
 
 ## Planning and implementing
 
 - **Prepare an issue** by checking the specs, proposing an outcome and scope, and writing observable acceptance criteria on the issue. For research, record findings and a recommendation. Leave code unchanged during planning.
-- **Implement the next issue** by choosing Ready work labeled `bug`, `feature`, or `maintenance`. If none qualifies, say what needs clarification or preparation. A research issue or manual check does not authorize implementation.
+- **Implement the next issue** by choosing the first eligible **Todo** issue labeled `bug`, `feature`, or `maintenance` in [Next up](https://github.com/users/jonime/projects/2/views/6). If the Project is inaccessible, use the oldest eligible **Todo** issue. If none qualifies, say what needs clarification or preparation. A research issue or manual check does not authorize implementation.
+- **Claim the issue before starting development.** Check its current status, assignees and open PRs. Skip work already claimed or underway. Assign the responsible account, set **In progress** and re-read the issue to verify ownership and status before branching. If the claim fails or conflicts, report it before proceeding.
 - The maintainer decides product scope, priorities, supported rules and what players may see. If a decision is missing or conflicts with a spec, explain the options and recommend one before asking the maintainer. Pause only the affected work.
 - The implementer chooses the technical approach and tests within the agreed scope. Check the result against the issue and record pending manual checks there or in a linked follow-up.
 
@@ -18,4 +19,4 @@
 - Keep the setup flow usable on one phone and offline. Preserve private reveals, saved preferences, and the installed app’s update behavior when touching those areas.
 - Run the checks relevant to the change. For app changes, use `npm run typecheck`, `npm test`, and `npm run build`. Run `npm run test:browser` when changing the interface, routing, or offline behavior. Follow the README for Chromium and preview setup.
 - Run `git diff --check` for documentation changes. Update the relevant spec and release checks when behavior changes.
-- Open or update the PR with a Conventional Commit title and the checks that ran. Link the issue when one exists. Follow the [release policy](docs/development.md#publishing) for version bumps.
+- Open or update the PR with a Conventional Commit title and the checks that ran. Use `Closes #123` for complete work or `Refs #123` for partial work. Follow the [status sync rules](docs/development.md#pull-requests-and-status-sync) for **In review** and **Done**. Follow the [release policy](docs/development.md#publishing) for version bumps.

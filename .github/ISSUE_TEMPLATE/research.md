@@ -14,4 +14,4 @@ labels: research
 
 ## Acceptance criteria
 
-<!-- Before marking Ready, specify the findings, comparison or recommendation to deliver. Track implementation separately. -->
+<!-- Before moving this issue to Todo, specify the findings, comparison or recommendation to deliver. Track implementation separately. -->

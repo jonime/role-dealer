@@ -30,17 +30,40 @@ Move an issue from **Backlog** to **Todo** when someone can complete the task an
 - Link relevant rules or specs. Document lasting behavior and game rules in a spec and link it from the [spec index](specs/README.md).
 - Resolve product decisions and dependencies needed for this task. The maintainer sets scope and priorities. The implementer chooses the technical approach and tests.
 
-For example, researching Werewolf editions can start with an open question. Implementing Werewolf needs an agreed edition, player counts, roles and reveal rules. Record the recommendation on the research issue and open a separate implementation issue once the maintainer agrees.
+### Issue workflow quick reference
+
+Name an issue to work on it directly, or use one of these prompts. For **Todo** work, follow [Next up](https://github.com/users/jonime/projects/2/views/6) in order. If the Project is unavailable, choose the oldest eligible [open issue](https://github.com/jonime/role-dealer/issues?q=is%3Aissue+is%3Aopen+sort%3Acreated-asc).
+
+| Ask the agent | Which issue | Expected result |
+| --- | --- | --- |
+| Prepare the next issue. | A **Backlog** item needing refinement | Record scope, findings, references and acceptance criteria. Move it to **Todo** when [ready](#moving-from-backlog-to-todo). |
+| Implement the next issue. | **Todo** `bug`, `feature` or `maintenance` | Make the change, run checks and open a PR. |
+| Research the next issue. | **Todo** `research` | Record findings, a recommendation and any decisions or follow-ups. |
+| Verify the next issue. | **Todo** `verification` | Run the checks and record observations. Identify any checks that still need a person or device. |
+| Work on the next issue. | First actionable **Todo** item of any type | Follow the task described by its type and acceptance criteria. |
+
+Planning happens in **Backlog**. For example, ask “Prepare #40 for implementation.” Keep unresolved questions on the issue. Once the issue reaches **Todo**, a fresh session can start with “Implement #40.” To do both in one session, ask “Prepare and implement #40.”
+
+For manual moves, use the [issue comment commands](#project-status-commands). Linked PRs follow [status sync](#pull-requests-and-status-sync).
+
+### Research from question to decision
+
+Move research to **Todo** as soon as the question, constraints and expected outcome are clear. A separate planning session is optional. [Claim the issue](#selecting-and-claiming-work) and move it to **In progress** when the investigation starts.
+
+Record the options, evidence and recommendation on the issue. Ask the maintainer to settle product decisions and record the outcome so another session can pick up the work.
+
+- **Define scope** ([#35, Werewolf](https://github.com/jonime/role-dealer/issues/35)). Compare editions and recommend player counts, roles, private reveals and moderator responsibilities. Once agreed, document the rules in a [game spec](specs/README.md) through a PR. Open a separate `feature` issue with acceptance criteria and link the spec.
+- **Decide whether to proceed** ([#36, Spyfall and Mafia](https://github.com/jonime/role-dealer/issues/36)). Evaluate each game against offline play and one-phone handoff. Record the decision for each and open follow-ups only for games selected. Deciding to pursue neither can fully answer the question.
+
+A linked spec PR goes through **In review**. If the findings fit on the issue, close it directly from **In progress** once its acceptance criteria are met. Research can reach **Done** before any implementation begins. Move each follow-up to **Todo** only when it meets its own readiness criteria.
 
 ### Selecting and claiming work
 
-Start with the issue the user names. For planning, refine a **Backlog** item. For the next implementation, take the first eligible **Todo** bug, feature or maintenance issue in [Next up](https://github.com/users/jonime/projects/2/views/6). If the Project is unavailable, check [open issues, oldest first](https://github.com/jonime/role-dealer/issues?q=is%3Aissue+is%3Aopen+sort%3Acreated-asc) for the same criteria.
+Before starting a Todo task, claim the issue so others can see who is working on it.
 
-Before starting a new implementation branch, claim the issue so others can see who is working on it.
-
-1. Check the current status, assignees and open PRs, including drafts. Skip claimed work when picking from the queue. If a named issue is already underway, coordinate with its owner before starting another implementation.
+1. Check the current status, assignees and open PRs, including drafts. Skip claimed work when picking from the queue. If a named issue is already underway, coordinate with its owner before starting overlapping work.
 2. Assign the responsible account and explicitly set the issue status to **In progress**. Assigning a person alone can leave it in **Todo**.
-3. Refresh the issue and verify the assignee and status. If the update failed or another claim appeared, resolve the conflict before coding. A claim signals ownership but cannot prevent simultaneous edits.
+3. Refresh the issue and verify the assignee and status. If the update failed or another claim appeared, resolve the conflict before proceeding. A claim signals ownership but cannot prevent simultaneous edits.
 
 ### Project status commands
 
@@ -84,7 +107,7 @@ With [issue status sync](https://docs.github.com/en/issues/tracking-your-work-wi
 
 For partial work, use `Refs #123`. This reference alone leaves the issue open and does not trigger review status. Record remaining work and outstanding checks on the issue or in a linked follow-up.
 
-Research and verification can go directly from **In progress** to **Done** without a PR. Record findings and follow-ups on the issue. Close research when the requested output is delivered and verification when its checks pass.
+For verification without a PR, record results and follow-ups on the issue. Close it once its checks pass.
 
 ## Check a change
 

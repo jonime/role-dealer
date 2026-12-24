@@ -1,6 +1,6 @@
 # Role Dealer — MVP specification and implementation plan
 
-> Historical planning document. For current features and setup, see the [README](../README.md). For build and test instructions, see the [development guide](development.md).
+> Historical MVP plan and validation record. Browse the [spec index](specs/README.md) for requirements and game rules, the [development guide](development.md) for the current workflow, and [GitHub Issues](https://github.com/jonime/role-dealer/issues) for pending work.
 
 ## 1. Product goal
 
@@ -249,7 +249,9 @@ Each milestone should leave the project in a working, testable state. Prefer sma
 
 GitHub Actions deployed the production build to [GitHub Pages](https://jonime.github.io/role-dealer/). The user verified **Update now** on the installed app, reopened it from the home screen and completed a deal in airplane mode, and confirmed that a quick tap on **Hold to reveal** kept the role hidden. Locking and unlocking the phone during a reveal required an explicit reveal again. The user also verified offline play and private reveals on an iPhone and confirmed that the v0.1.1 update worked in Safari.
 
-## 8. Spec-driven development workflow
+## 8. Original spec-driven development workflow
+
+The [development guide](development.md#planning-work) describes the current workflow.
 
 This file is the initial source of truth for the MVP. Keep the process lightweight: no special spec framework or generated documentation is required.
 
@@ -291,7 +293,7 @@ When the project grows, split game rules into files such as `specs/games/avalon.
 
 The user confirmed original *The Resistance: Avalon* for 5–10 players with its four optional characters. The MVP uses the proposed React stack and an original, high-contrast visual identity.
 
-## 11. Proposed follow-ups
+## 11. Post-MVP delivery and backlog migration
 
 - [x] **Offer PWA updates between games.** Check for an updated service worker when Role Dealer opens or returns to the foreground online. Show **Update now** on Setup and **Hold to update** when a deal is ready for play or review. Applying the update preserves saved setup preferences. Defer activation during private handoff and role review, and keep the cached version playable offline.
 - [x] **Show player names on the private reveal screen.** Use names on their own when they identify a single player. Keep seat numbers for unnamed players and shared names.
@@ -301,18 +303,15 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 
   Vite builds the landing page at `/` and the React app at `/play/`. Ordinary links support direct visits and refreshes on GitHub Pages. Setup, handoff, and reveal remain React state. The manifest keeps its identity and launches at `/play/`. A standalone launch at the former start URL opens Setup.
 
-- [ ] **Verify the landing page after deployment.** Check live indexing and test the transition from an existing home-screen install. Consider an About page when there is enough project or privacy information for a separate page. Add a sitemap when multiple public pages warrant indexing.
 - [x] **Offer an optional end-of-game role reveal.** Reuse the private reveal’s hold gesture and keyboard confirmation. Show only teams for The Resistance and show roles alongside teams for Avalon. Protect actions that discard the current deal with the same confirmation, including a restart, changing setup, or accepting an update from Ready to play.
 
-### Proposed release roadmap
+v0.2.0 shipped editable Avalon role suggestions and a GitHub link on Setup. The user verified the update, preset controls, offline setup, and GitHub link on iPhone. v0.3.0 shipped [The Resistance](resistance.md) and a game picker, with automated coverage for private knowledge and preference migration.
 
-| Target | Scope | What to verify |
-| --- | --- | --- |
-| v0.2.0 | Editable Avalon role suggestions and a GitHub link on Setup | The user verified the update, preset controls, offline setup, and GitHub link on iPhone. Group playtesting is pending. |
-| v0.3.0 | [Original Resistance setup](resistance.md) and a game picker | Check which spies recognize one another and keep each game's settings separate, including after an update from v0.2. |
-| v0.4.0 | *Secret Hitler* | Test who recognizes Hitler and the other Fascists at each supported player count. |
-| v0.5.0 | *Werewolf* | Agree on an edition and role list. Identify which information belongs in setup and which actions the moderator handles at night. |
-| Later | Evaluate *Spyfall* and *Mafia* | Explore an original offline location list for Spyfall and a moderator-led setup for Mafia. |
+The remaining follow-ups moved to GitHub Issues. These links record the migration.
+
+- [#31 Verify live search indexing](https://github.com/jonime/role-dealer/issues/31) and [#32 verify the home-screen upgrade](https://github.com/jonime/role-dealer/issues/32).
+- [#33 Playtest Avalon with a group](https://github.com/jonime/role-dealer/issues/33).
+- [#34 Add Secret Hitler setup](https://github.com/jonime/role-dealer/issues/34), [#35 define Werewolf setup](https://github.com/jonime/role-dealer/issues/35), and [#36 evaluate Spyfall and Mafia](https://github.com/jonime/role-dealer/issues/36).
 
 Before adding each game to the picker, confirm the edition and rules, document what each player can see, and test fixed assignments.
 
@@ -337,7 +336,9 @@ Merlin and the Assassin are always included. With five or six players the Assass
 
 These are starting points for playtesting. The [original rules](avalon.md) determine legality. A [community teaching guide](https://github.com/konentung/Discord-Avalon/blob/3188bbb110ed554175b9a62cc8666839dabf7a01/AVALON_RULEBOOK.md) starts with Merlin and the Assassin and introduces Percival and Morgana next. [Boardgame Hub](https://github.com/Ge0rgeChu/boardgame-hub/blob/a6a5ccf99bea39efdff0548d42eb25f8bc1e5540/lib/avalon/game.ts) adds Mordred at seven. [OpenBoardGame](https://github.com/CalvinNeo/OpenBoardGame/blob/cd33e225fc652ede59760948c84149444c034f46/game/avalon.py) also includes Oberon at ten.
 
-### Release policy proposal
+### Original release policy proposal
+
+See the [development guide](development.md#publishing) for the current release process.
 
 Use semantic versions and Conventional Commit PR titles. A `fix:` can take v0.1.1 to v0.1.2. A `feat:` such as suggested roles can take it to v0.2.0. Keep version bumps in release PRs for now so the version on Setup matches the deployed build. Documentation-only changes can skip a version bump.
 

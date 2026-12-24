@@ -304,7 +304,7 @@ for (const playerCount of [5, 7]) {
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
     await page.reload()
     await context.setOffline(true)
-    const game = page.getByLabel('Game', { exact: true })
+    const game = page.getByRole('combobox', { name: 'Game', exact: true })
     await game.selectOption('secret-hitler')
     await page.getByLabel('Player count').selectOption(String(playerCount))
     await page.locator('summary').filter({ hasText: 'Player names' }).click()

@@ -19,7 +19,7 @@ export type Seat = {
 
 export type PrivateInfo = {
   message: string
-  players: readonly Pick<Seat, 'number' | 'name'>[]
+  players: readonly (Pick<Seat, 'number' | 'name'> & { roleName?: string })[]
 }
 
 export type Configuration =

@@ -1,12 +1,16 @@
 import { expect, test } from '@playwright/test'
 
-test('the landing page explains both games and links to Setup without JavaScript', async ({ browser, baseURL }) => {
+test('the landing page explains the supported games and links to Setup without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 700 } })
   try {
     await page.goto('./')
     await expect(page.getByRole('heading', { name: 'Deal secret roles on one phone.' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Avalon', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'The Resistance', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Secret Hitler', exact: true })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Official game page for Secret Hitler' }))
+      .toHaveAttribute('href', 'https://www.secrethitler.com/')
+    expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBe(320)
     const playURL = new URL('play/', baseURL)
     await expect(page.getByRole('link', { name: 'Start playing' })).toHaveAttribute('href', playURL.pathname)
     await page.getByRole('link', { name: 'Start playing' }).click()

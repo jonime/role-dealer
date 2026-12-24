@@ -35,7 +35,7 @@ For manual testing, run `npm run preview` after building. Local production build
 
 ## Changing game rules
 
-The [game modules](../src/games/) define valid role combinations and what each player sees. Update the corresponding tests and the [Avalon](avalon.md) or [Resistance](resistance.md) guide when changing these rules.
+The [game modules](../src/games/) define valid role combinations and what each player sees. Update the corresponding tests and [game spec](specs/README.md) when changing these rules.
 
 ## Publishing
 

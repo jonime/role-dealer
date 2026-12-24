@@ -287,6 +287,70 @@ test('shares the roster and player count across games and deals The Resistance o
   await expect(allRoles.getByText('Spies', { exact: true })).toHaveCount(2)
 })
 
+for (const playerCount of [5, 7]) {
+  test(`Secret Hitler reveals only permitted roles in an offline ${playerCount}-player deal`, async ({ page, context }) => {
+    // 419 leaves the configured order intact for both five and seven players.
+    await page.addInitScript(() => {
+      const random = crypto.getRandomValues.bind(crypto)
+      crypto.getRandomValues = (values) => {
+        if (values instanceof Uint32Array && values.length === 1) {
+          values[0] = 419
+          return values
+        }
+        return random(values)
+      }
+    })
+    await page.goto('play/')
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+    await page.reload()
+    await context.setOffline(true)
+    const game = page.getByRole('combobox', { name: 'Game', exact: true })
+    await game.selectOption('secret-hitler')
+    await page.getByLabel('Player count').selectOption(String(playerCount))
+    await page.locator('summary').filter({ hasText: 'Player names' }).click()
+    await page.getByLabel(`Player ${playerCount}`, { exact: true }).fill('Robin')
+    await page.reload()
+    await expect(game).toHaveValue('secret-hitler')
+    await expect(page.getByLabel('Player count')).toHaveValue(String(playerCount))
+    await expect(page.getByText('Optional roles', { exact: true })).toHaveCount(0)
+    await page.getByRole('button', { name: 'Deal roles' }).tap()
+
+    const expected = playerCount === 5
+      ? [
+          ['Liberal'], ['Liberal'], ['Liberal'],
+          ['Fascist', 'Robin · Hitler'],
+          ['Hitler', 'Player 4 · Fascist'],
+        ]
+      : [
+          ['Liberal'], ['Liberal'], ['Liberal'], ['Liberal'],
+          ['Fascist', 'Player 6 · Fascist', 'Robin · Hitler'],
+          ['Fascist', 'Player 5 · Fascist', 'Robin · Hitler'],
+          ['Hitler'],
+        ]
+    const card = page.locator('[data-private]')
+    for (const [role, ...knownPlayers] of expected) {
+      await expect(card).toHaveCount(0)
+      await confirmReveal(page)
+      await expect(card.getByRole('heading', { name: role, exact: true })).toBeVisible()
+      await expect(card.getByText(role === 'Liberal' ? 'Liberal Party' : 'Fascist Party', { exact: true })).toBeVisible()
+      if (knownPlayers.length) {
+        await expect(card.getByRole('listitem')).toHaveText(knownPlayers)
+      } else {
+        await expect(card.getByRole('listitem')).toHaveCount(0)
+      }
+      await page.getByRole('button', { name: 'Hide & pass' }).tap()
+    }
+
+    await expect(card).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Ready to play' })).toBeVisible()
+    await page.getByRole('button', { name: 'Hold to reveal all roles' }).press('Enter')
+    await page.getByRole('button', { name: 'Confirm reveal all roles' }).press('Enter')
+    const allRoles = page.getByRole('list', { name: 'Dealt roles' })
+    await expect(allRoles.getByRole('listitem')).toHaveCount(playerCount)
+    await expect(allRoles.getByText('Hitler · Fascist Party', { exact: true })).toHaveCount(1)
+  })
+}
+
 test('RD-12–RD-15: production manifest and a new 10-player deal work offline', async ({ page, context, baseURL }) => {
   const requested: string[] = []
   context.on('request', (request) => requested.push(request.url()))

@@ -351,6 +351,84 @@ for (const playerCount of [5, 7]) {
   })
 }
 
+test('Werewolf completes an offline private handoff and resets the deal', async ({ page, context }) => {
+  await page.goto('play/')
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+  await page.reload()
+  await context.setOffline(true)
+  await page.reload()
+
+  const game = page.getByRole('combobox', { name: 'Game', exact: true })
+  const count = page.getByLabel('Player count')
+  const presets = page.getByLabel('Suggested roles')
+  const composition = page.getByRole('region', { name: 'Role composition' })
+  await count.selectOption('9')
+  await presets.selectOption('advanced')
+  await page.locator('summary').filter({ hasText: 'Player names' }).click()
+  await page.getByRole('textbox', { name: 'Player 1', exact: true }).fill('Robin')
+
+  await game.selectOption('werewolf')
+  await expect(page.getByText('You need one additional person to moderate.', { exact: false })).toBeVisible()
+  await expect(count.getByRole('option')).toHaveText(['8', '9', '10'])
+  await expect(page.getByText('Optional roles', { exact: true })).toHaveCount(0)
+  for (const players of [8, 10, 9]) {
+    await count.selectOption(String(players))
+    await expect(composition).toContainText('2 × Werewolf')
+    await expect(composition).toContainText(`Seer, ${players - 3} × Villager`)
+  }
+  await game.selectOption('avalon')
+  await expect(presets).toHaveValue('advanced')
+  await game.selectOption('werewolf')
+  await expect(count).toHaveValue('9')
+  await expect(page.getByRole('textbox', { name: 'Player 1', exact: true })).toHaveValue('Robin')
+  await page.getByRole('button', { name: 'Deal roles' }).tap()
+  await expect(page.getByRole('heading', { name: 'Pass to Robin' })).toBeVisible()
+
+  const card = page.locator('[data-private]')
+  const revealedRoles: string[] = []
+  for (let seat = 1; seat <= 9; seat++) {
+    const progress = page.getByText(`Player ${seat} of 9`, { exact: true })
+    await expect(progress).toBeVisible()
+    await expect(card).toHaveCount(0)
+    await confirmReveal(page)
+    if (seat === 1) {
+      await page.evaluate(() => {
+        Object.defineProperty(document, 'hidden', { value: true, configurable: true })
+        document.dispatchEvent(new Event('visibilitychange'))
+        Reflect.deleteProperty(document, 'hidden')
+      })
+      await expect(card).toHaveCount(0)
+      await expect(progress).toBeVisible()
+      await confirmReveal(page)
+    }
+    const role = await card.getByRole('heading').innerText()
+    revealedRoles.push(role)
+    await expect(card.getByText(role === 'Werewolf' ? 'Wolf team' : 'Village team', { exact: true })).toBeVisible()
+    await expect(card.getByRole('listitem')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Hide & pass' }).tap()
+    await expect(card).toHaveCount(0)
+  }
+  expect(revealedRoles.sort()).toEqual(['Seer', ...Array(6).fill('Villager'), 'Werewolf', 'Werewolf'])
+  await expect(page.getByRole('heading', { name: 'Ready to play' })).toBeVisible()
+  await expect(page.getByText('The moderator runs the first night', { exact: false })).toBeVisible()
+  const allRoles = page.getByRole('list', { name: 'Dealt roles' })
+  await expect(allRoles).toHaveCount(0)
+  await page.getByRole('button', { name: 'Hold to reveal all roles' }).press('Enter')
+  await page.getByRole('button', { name: 'Confirm reveal all roles' }).press('Enter')
+  await expect(allRoles.getByRole('listitem')).toHaveCount(9)
+  await expect(allRoles.getByText('Werewolf · Wolf team', { exact: true })).toHaveCount(2)
+  await page.getByRole('button', { name: 'Hide roles' }).tap()
+  await page.getByRole('button', { name: 'Hold for new game' }).press('Enter')
+  await page.getByRole('button', { name: 'Confirm new game' }).press('Enter')
+  await expect(page.getByText('Player 1 of 9', { exact: true })).toBeVisible()
+  await confirmReveal(page)
+  await page.reload()
+  await expect(card).toHaveCount(0)
+  await expect(allRoles).toHaveCount(0)
+  await expect(game).toHaveValue('werewolf')
+  await expect(count).toHaveValue('9')
+})
+
 test('RD-12–RD-15: production manifest and a new 10-player deal work offline', async ({ page, context, baseURL }) => {
   const requested: string[] = []
   context.on('request', (request) => requested.push(request.url()))

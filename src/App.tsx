@@ -133,6 +133,7 @@ export default function App() {
                 })}
               </select>
             </label>
+            {game.setupNote && <p>{game.setupNote}</p>}
             <details>
               <summary>Player names <small>Optional</small></summary>
               <div className="name-fields">
@@ -253,7 +254,7 @@ export default function App() {
       {session.phase === 'complete' && (
         <section className="stage stack">
           <h1 tabIndex={-1} ref={heading}>Ready to play</h1>
-          <p>Everyone has seen their role.</p>
+          <p>{game.handoffNote ?? 'Everyone has seen their role.'}</p>
           <div className="stack">
             <p>When your game ends, you can reveal everyone’s roles.</p>
             <HoldButton label="Hold to reveal all roles" confirmationLabel="Confirm reveal all roles"

@@ -1,35 +1,54 @@
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { expect, test } from '@playwright/test'
+import { build, preview } from 'vite'
 
-test('a waiting update preserves active deals and can be applied offline between games', async ({ context, page, baseURL }) => {
+test('a new landing page is available while an app update waits between games', async ({ context, page, baseURL }, testInfo) => {
+  const outDir = testInfo.outputPath('release')
+  await build({
+    build: { outDir },
+    plugins: [{
+      name: 'test-next-release',
+      transformIndexHtml(html, { path }) {
+        return path === '/play/index.html'
+          ? html.replace('<title>Role Dealer</title>', '<title>Role Dealer Updated</title>')
+          : html.replace('<h3>Avalon</h3>', '<h3>Avalon Updated</h3>')
+      },
+      transform(code, id) {
+        if (id.endsWith('/src/landing.css')) return `${code}\n.landing-cta { letter-spacing: 2px; }`
+      },
+    }],
+  })
+  const release = await preview({ build: { outDir }, preview: { host: '127.0.0.1', port: 0 } })
+  const releaseOrigin = `http://127.0.0.1:${(release.httpServer.address() as AddressInfo).port}`
+
   let published = false
+  const landingPath = new URL('./', baseURL).pathname
   const appPath = new URL('play/', baseURL).pathname
-  // Serve two releases at one origin, using the real generated Workbox worker.
+  // Switch between two production builds at the same origin.
   const server = createServer(async (request, response) => {
     try {
-      const url = new URL(request.url!, baseURL)
+      const url = new URL(request.url!, published ? releaseOrigin : baseURL)
       const upstream = await fetch(url)
-      const headers = { 'content-type': upstream.headers.get('content-type') ?? '', 'cache-control': 'no-store' }
-      response.writeHead(upstream.status, headers)
-      if (published && url.pathname.endsWith('/sw.js')) {
-        const worker = await upstream.text()
-        response.end(worker.replace(/(url:"play\/index\.html",revision:")[^"]+/, '$1updated-app-shell'))
-      } else if (published && (url.pathname === appPath || url.pathname === `${appPath}index.html`)) {
-        response.end((await upstream.text()).replace('<title>Role Dealer</title>', '<title>Role Dealer Updated</title>'))
-      } else {
-        response.end(Buffer.from(await upstream.arrayBuffer()))
-      }
+      const landing = url.pathname === landingPath || url.pathname === `${landingPath}index.html`
+      response.writeHead(upstream.status, {
+        'content-type': upstream.headers.get('content-type') ?? '',
+        'cache-control': landing ? 'public, max-age=3600' : 'no-store',
+      })
+      response.end(Buffer.from(await upstream.arrayBuffer()))
     } catch {
       response.destroy()
     }
   })
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
   try {
-    const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}${appPath}`
+    const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
+    const url = `${origin}${appPath}`
+    const landingURL = `${origin}${landingPath}`
     await page.goto(url)
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
     await page.reload()
+    await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
     await expect(page).toHaveTitle('Role Dealer')
     await expect(page.getByRole('button', { name: 'Update now' })).toHaveCount(0)
 
@@ -38,6 +57,10 @@ test('a waiting update preserves active deals and can be applied offline between
     await page.getByRole('button', { name: 'Deal roles' }).tap()
     await expect(page.getByRole('heading', { name: 'Pass to Robin' })).toBeVisible()
 
+    const landingTab = await context.newPage()
+    await landingTab.goto(landingURL)
+    await expect(landingTab.getByRole('heading', { name: 'Avalon', exact: true })).toBeVisible()
+
     published = true
     await page.evaluate(() => window.dispatchEvent(new Event('online')))
     await expect.poll(() => page.evaluate(async () =>
@@ -45,12 +68,26 @@ test('a waiting update preserves active deals and can be applied offline between
     )).toBe('installed')
     await expect(page.getByRole('button', { name: 'Update now' })).toHaveCount(0)
 
-    // Another tab can apply the update without interrupting this tab's deal.
+    await landingTab.reload()
+    await expect(landingTab.getByRole('heading', { name: 'Avalon Updated' })).toBeVisible()
+    await expect(landingTab.getByRole('link', { name: 'Start playing' })).toHaveCSS('letter-spacing', '2px')
+    await landingTab.close()
     const setupTab = await context.newPage()
-    await setupTab.goto(url)
+    await setupTab.goto(landingURL)
+    await expect(setupTab.getByRole('heading', { name: 'Avalon Updated' })).toBeVisible()
+    const startPlaying = setupTab.getByRole('link', { name: 'Start playing' })
+    await expect(startPlaying).toHaveCSS('letter-spacing', '2px')
+    await expect(page.getByRole('heading', { name: 'Pass to Robin' })).toBeVisible()
+
+    // Another tab can apply the update without interrupting this tab's deal.
+    await context.setOffline(true)
+    await setupTab.reload()
+    await expect(setupTab.getByRole('heading', { name: 'Avalon', exact: true })).toBeVisible()
+    await expect(startPlaying).toHaveCSS('min-height', '48px')
+    await startPlaying.click()
+    await expect(setupTab).toHaveURL(url)
     await expect(setupTab).toHaveTitle('Role Dealer')
     await expect(setupTab.getByText('Update available')).toBeVisible()
-    await context.setOffline(true)
     await setupTab.getByRole('button', { name: 'Update now' }).tap()
     await expect(setupTab).toHaveTitle('Role Dealer Updated')
     await setupTab.locator('summary').filter({ hasText: 'Player names' }).click()
@@ -77,5 +114,6 @@ test('a waiting update preserves active deals and can be applied offline between
     await expect(page).toHaveTitle('Role Dealer Updated')
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()))
+    await new Promise<void>((resolve) => release.httpServer.close(() => resolve()))
   }
 })

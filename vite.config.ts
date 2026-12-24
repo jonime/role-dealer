@@ -15,6 +15,9 @@ export default defineConfig(({ command, isPreview }) => ({
   plugins: [
     react(),
     VitePWA({
+      strategies: 'injectManifest',
+      srcDir: 'src/pwa',
+      filename: 'sw.ts',
       registerType: 'prompt',
       injectRegister: false,
       includeAssets: ['icons/*.png'],
@@ -33,11 +36,6 @@ export default defineConfig(({ command, isPreview }) => ({
           { src: 'icons/dealer-512.png', sizes: '512x512', type: 'image/png' },
           { src: 'icons/dealer-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
-      },
-      workbox: {
-        navigateFallback: null,
-        skipWaiting: false,
-        clientsClaim: false,
       },
     }),
   ],

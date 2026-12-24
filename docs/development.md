@@ -12,11 +12,33 @@ Open the URL Vite prints. The landing page is at `/` and game setup is at `/play
 
 ## Planning work
 
-Open a [GitHub issue](https://github.com/jonime/role-dealer/issues/new/choose) to add an idea, bug, or manual check to the [backlog](https://github.com/jonime/role-dealer/issues). A short description is enough to get started. Add acceptance criteria when the task is ready to pick up. Filing or updating an issue needs no pull request.
+Open a [GitHub issue](https://github.com/jonime/role-dealer/issues/new/choose) with a short description. Filing or refining an issue needs no pull request. Choose one type. Use the general backlog template for maintenance and verification and add the label manually.
 
-When a [GitHub Project](https://github.com/jonime/role-dealer/projects) is available, use its **Next up** view to pick the highest-ranked Ready issue and its board to see progress. An issue moves from **Backlog** to **Ready** once the outcome and checks are clear, then through **In progress**, **In review**, and **Done**. Until a Project is available, use the [open issues](https://github.com/jonime/role-dealer/issues?q=is%3Aissue+is%3Aopen+sort%3Acreated-asc) and start with the oldest actionable issue.
+| Type | Use it for | Ready when |
+| --- | --- | --- |
+| `bug` | Incorrect behavior | The issue describes how to observe the problem and what should happen instead. |
+| `feature` | New or improved functionality | The intended behavior, scope boundaries and relevant edge cases are settled. |
+| `maintenance` | Refactoring, dependencies, tooling or docs | The change and what must keep working are clear. |
+| `research` | Investigation or product decisions | The question, constraints and expected output are clear. |
+| `verification` | Manual checks or playtesting | The setup, steps and observations to record are clear. |
 
-Keep acceptance criteria in the issue. If a change needs a durable spec, link it from the issue and add it to the [spec index](specs/README.md). For an implementation PR, use `Closes #123` when merging completes all the issue’s acceptance criteria. Use `Refs #123` for partial work. For a verification-only issue, record the result on the issue and close it once its checks pass.
+### Definition of Ready
+
+An issue is **Ready** when someone can complete the stated task and check the result independently. Before moving it out of **Backlog**:
+
+- Describe the outcome and add observable acceptance criteria to the issue.
+- Link relevant rules or specs. Document lasting behavior and game rules in a spec and link it from the [spec index](specs/README.md).
+- Resolve product decisions and dependencies needed for this task. The maintainer sets scope and priorities. The implementer chooses the technical approach and tests.
+
+For example, researching Werewolf editions can start with an open question. Implementing Werewolf needs an agreed edition, player counts, roles and reveal rules. Record the recommendation on the research issue and open a separate implementation issue once the maintainer agrees.
+
+### Selecting and finishing work
+
+Use the [GitHub Project](https://github.com/jonime/role-dealer/projects) **Next up** view to pick the highest-ranked Ready issue that fits the request. Without a Project, apply the same readiness criteria to [open issues, oldest first](https://github.com/jonime/role-dealer/issues?q=is%3Aissue+is%3Aopen+sort%3Acreated-asc). For planning, pick a backlog item to refine. For implementation, choose a ready bug, feature or maintenance task.
+
+Move work to **In progress** when it starts and **In review** when a PR is ready. Review against the acceptance criteria. Use `Closes #123` when merging meets them all or `Refs #123` for partial work. Record outstanding checks on the issue or in a linked follow-up.
+
+Research and verification can go directly from **In progress** to **Done** without a PR. Record findings and follow-ups on the issue. Close research when the requested output is delivered and verification when its checks pass.
 
 ## Check a change
 

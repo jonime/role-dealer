@@ -28,4 +28,3 @@ jobs:
       - run: node .github/scripts/project-status.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          GH_PROJECT_TOKEN: ${{ secrets.GH_PROJECT_TOKEN }}

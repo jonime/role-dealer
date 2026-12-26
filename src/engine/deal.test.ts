@@ -20,13 +20,13 @@ const game: Game = {
 
 describe('RD-02, RD-03 and RD-11 dealing', () => {
   it('assigns the configured roles to unique numbered seats', () => {
-    const seats = deal(game, setup, () => 0)
+    const seats = deal(game, setup, () => 0).seats
     expect(seats.map(({ number, name, role }) => [number, name, role.id])).toEqual([
       [1, 'Alex', 'one'],
       [2, 'Player 2', 'two'],
       [3, 'Alex', 'one'],
     ])
-    expect(deal(game, setup, () => 0)).not.toBe(seats)
+    expect(deal(game, setup, () => 0).seats).not.toBe(seats)
   })
 
   it('refuses invalid or mismatched setup', () => {

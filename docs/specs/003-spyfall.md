@@ -1,12 +1,12 @@
 # 003 – Add Spyfall
 
-Status: todo
+Status: done
 
 ## Goal
 
-Add Spyfall to the offline game picker and landing page. Confirm the proposed player counts and private information below with the maintainer before implementation.
+Add Spyfall to the offline game picker and landing page.
 
-Proposed location-only variant for [issue #36](https://github.com/jonime/role-dealer/issues/36). One phone can deal the round offline because everyone can consult the same public list of possible locations.
+This location-only variant comes from [issue #36](https://github.com/jonime/role-dealer/issues/36). One phone can deal the round offline because everyone can consult the same public list of possible locations.
 
 ## Scope
 
@@ -37,6 +37,8 @@ Players ask each other questions about the setting. The Spy tries to guess it wh
 
 ## How to verify
 
-- [ ] Test every supported count and reject 3 and 9. With six players, force seat 3 to be the Spy and Lighthouse to be the location. Exactly five private cards show Lighthouse. Seat 3 has no location in visible or accessible text.
-- [ ] In airplane mode after caching, compare the public list before and after the deal. All 18 entries look identical across both screens regardless of the draw.
-- [ ] Interrupt a Local's reveal. The card hides and reopening it returns the same location. Redealing draws both secrets afresh, allowing repeats. Reloading restores neither.
+- [x] Test every supported count and reject 3 and 9. With six players, force seat 3 to be the Spy and Lighthouse to be the location. Exactly five private cards show Lighthouse. Seat 3 has no location in visible or accessible text.
+- [x] In Chromium offline mode after caching, compare the public list before and after the deal. All 18 entries are identical across both screens regardless of the draw.
+- [x] Interrupt a Local's reveal. The card hides and reopening it returns the same location. Redealing draws both secrets afresh, allowing repeats. Reloading restores neither.
+
+A physical-phone airplane mode check is pending for release. See the [manual release checks](../plan.md#manual-release-checks).

@@ -20,8 +20,20 @@ function composition(roles: readonly Role[]) {
   return [...counts.values()]
 }
 
+function PossibleLocations({ locations }: { locations: readonly string[] }) {
+  return (
+    <section className="panel stack" aria-labelledby="locations-title">
+      <h2 id="locations-title">Possible locations</h2>
+      <ul className="locations">
+        {locations.map((location) => <li key={location}>{location}</li>)}
+      </ul>
+    </section>
+  )
+}
+
 export default function App() {
   const [setup, setSetup] = useState(loadSetup)
+  const setupChanged = useRef(false)
   const [session, send] = useReducer(transition, initialSession)
   const [dealError, setDealError] = useState('')
   const update = useAppUpdate()
@@ -37,7 +49,7 @@ export default function App() {
   )
   const seat = currentSeat(session)
   const revealed = revealSeat(session)
-  const info = revealed && 'seats' in session ? game.knowledge(session.seats, revealed) : undefined
+  const info = revealed && 'seats' in session ? game.knowledge(session.seats, revealed, session.location) : undefined
 
   useLayoutEffect(() => {
     heading.current?.focus()
@@ -63,22 +75,27 @@ export default function App() {
   }, [])
 
   function changeSetup(next: Setup) {
+    setupChanged.current = true
     setDealError('')
     setSetup(next)
     saveSetup(next)
   }
 
-  function revealPlayerLabel(player: Pick<Seat, 'number' | 'name'>, numberedLabel = `Player ${player.number}`) {
+  function revealPlayerLabel(
+    player: Pick<Seat, 'number' | 'name'>,
+    numberedLabel = `Player ${player.number}`,
+    includeSeatNumber = false,
+  ) {
     if (!setup.names[player.number - 1]?.trim()) return numberedLabel
     const sharedName = 'seats' in session
       && session.seats.some((seat) => seat.number !== player.number && seat.name === player.name)
-    return sharedName ? `${numberedLabel} · ${player.name}` : player.name
+    return includeSeatNumber || sharedName ? `${numberedLabel} · ${player.name}` : player.name
   }
 
   function begin() {
     if ('error' in configuration || update.applying) return
     try {
-      send({ seats: deal(game, setup) })
+      send(deal(game, setup))
       setDealError('')
     } catch {
       setDealError('Couldn’t deal roles. Try again in a browser on HTTPS or localhost.')
@@ -121,7 +138,8 @@ export default function App() {
             <label className="field">
               Game
               <select value={game.id} onChange={(event) => {
-                changeSetup({ ...loadSetup(undefined, event.target.value, setup.playerCount), names: setup.names })
+                const playerCount = setupChanged.current ? setup.playerCount : undefined
+                changeSetup({ ...loadSetup(undefined, event.target.value, playerCount), names: setup.names })
               }}>
                 {games.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
               </select>
@@ -207,14 +225,15 @@ export default function App() {
                 const counts = composition(configuration.roles.filter((role) => role.alignment === alignment))
                 return (
                   <div className="team" key={alignment}>
-                    <h3>{counts.reduce((sum, { count }) => sum + count, 0)} {alignment}</h3>
-                    <p>{counts.map(({ role, count }) => count > 1 ? `${count} × ${role.name}` : role.name).join(', ')}</p>
+                    {alignment && <h3>{counts.reduce((sum, { count }) => sum + count, 0)} {alignment}</h3>}
+                    <p>{counts.map(({ role, count }) => count > 1 || !alignment ? `${count} × ${role.name}` : role.name).join(', ')}</p>
                   </div>
                 )
               })}
             </section>
           )}
           <button type="submit" className="primary" disabled={'error' in configuration || update.applying}>Deal roles</button>
+          {game.locations && <PossibleLocations locations={game.locations} />}
         </form>
       )}
 
@@ -242,7 +261,7 @@ export default function App() {
             {revealPlayerLabel(revealed, `Player ${revealed.number} of ${setup.playerCount}`)}
           </p>
           <div className="panel private-card stack" data-private>
-            <p className="alignment">{revealed.role.alignment}</p>
+            {revealed.role.alignment && <p className="alignment">{revealed.role.alignment}</p>}
             <h1 tabIndex={-1} ref={heading}>{revealed.role.name}</h1>
             <p>{info.message}</p>
             {info.players.length > 0 && (
@@ -263,6 +282,7 @@ export default function App() {
         <section className="stage stack">
           <h1 tabIndex={-1} ref={heading}>Ready to play</h1>
           <p>{game.handoffNote ?? 'Everyone has seen their role.'}</p>
+          {game.locations && <PossibleLocations locations={game.locations} />}
           <div className="stack">
             <p>When your game ends, you can reveal everyone’s roles.</p>
             <HoldButton label="Hold to reveal all roles" confirmationLabel="Confirm reveal all roles"
@@ -278,11 +298,12 @@ export default function App() {
       {session.phase === 'review' && (
         <section className="stage stack">
           <h1 tabIndex={-1} ref={heading}>All roles</h1>
+          {session.location && <p>Location: {session.location}</p>}
           <ul className="panel role-review" role="list" aria-label="Dealt roles">
             {session.seats.map((player) => (
               <li key={player.number}>
-                <strong>{revealPlayerLabel(player)}</strong>
-                <span>{game.teamOnlyRoles ? player.role.alignment : `${player.role.name} · ${player.role.alignment}`}</span>
+                <strong>{revealPlayerLabel(player, undefined, Boolean(session.location))}</strong>
+                <span>{game.teamOnlyRoles ? player.role.alignment : [player.role.name, player.role.alignment].filter(Boolean).join(' · ')}</span>
               </li>
             ))}
           </ul>

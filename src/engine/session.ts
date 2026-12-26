@@ -1,18 +1,19 @@
 import type { Seat } from '../games/types'
+import type { Deal } from './deal'
 
 type Session =
   | { phase: 'setup' }
-  | { phase: 'handoff' | 'reveal'; seats: readonly Seat[]; index: number }
-  | { phase: 'complete' | 'review'; seats: readonly Seat[] }
+  | (Deal & { phase: 'handoff' | 'reveal'; index: number })
+  | (Deal & { phase: 'complete' | 'review' })
 
 type Action =
   | 'reveal' | 'interrupt' | 'advance' | 'reset' | 'review' | 'hide review'
-  | { seats: readonly Seat[] }
+  | Deal
 
 export const initialSession: Session = { phase: 'setup' }
 
-export function startSession(seats: readonly Seat[]): Session {
-  return { phase: 'handoff', seats, index: 0 }
+export function startSession(deal: Deal): Session {
+  return { ...deal, phase: 'handoff', index: 0 }
 }
 
 export function currentSeat(session: Session): Seat | undefined {
@@ -24,7 +25,7 @@ export function revealSeat(session: Session): Seat | undefined {
 }
 
 export function transition(session: Session, action: Action): Session {
-  if (typeof action === 'object') return startSession(action.seats)
+  if (typeof action === 'object') return startSession(action)
   if (action === 'reset') return initialSession
   if (session.phase === 'complete' && action === 'review') return { ...session, phase: 'review' }
   if (session.phase === 'review' && (action === 'interrupt' || action === 'hide review')) {
@@ -34,10 +35,10 @@ export function transition(session: Session, action: Action): Session {
   if (session.phase !== 'reveal') return session
   if (action === 'interrupt') return { ...session, phase: 'handoff' }
   if (action === 'advance') {
-    const index = session.index + 1
-    return index === session.seats.length
-      ? { phase: 'complete', seats: session.seats }
-      : { ...session, phase: 'handoff', index }
+    const { phase, index, ...deal } = session
+    return index + 1 === deal.seats.length
+      ? { ...deal, phase: 'complete' }
+      : { ...deal, phase: 'handoff', index: index + 1 }
   }
   return session
 }

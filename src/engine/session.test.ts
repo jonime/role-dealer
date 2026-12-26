@@ -9,7 +9,7 @@ const seats: Seat[] = [
 
 describe('RD-06–RD-09 and RD-11 session', () => {
   it('requires an explicit reveal and hides without advancing on interruption', () => {
-    const first = startSession(seats)
+    const first = startSession({ seats })
     expect(revealSeat(first)).toBeUndefined()
     const reveal = transition(first, 'reveal')
     expect(revealSeat(reveal)).toBe(seats[0])
@@ -21,7 +21,7 @@ describe('RD-06–RD-09 and RD-11 session', () => {
   })
 
   it('keeps the deal hidden at completion and only opens it for review', () => {
-    const first = transition(startSession(seats), 'reveal')
+    const first = transition(startSession({ seats }), 'reveal')
     const second = transition(first, 'advance')
     expect(currentSeat(second)).toBe(seats[1])
     expect(revealSeat(second)).toBeUndefined()
@@ -36,13 +36,13 @@ describe('RD-06–RD-09 and RD-11 session', () => {
     expect(transition(review, 'hide review')).toEqual(complete)
     expect(transition(complete, 'reset')).toEqual(initialSession)
     const newSeats = [...seats].reverse()
-    expect(transition(complete, { seats: newSeats })).toEqual(startSession(newSeats))
+    expect(transition(complete, { seats: newSeats })).toEqual(startSession({ seats: newSeats }))
   })
 
   it('starts fresh and clears a session when changing setup', () => {
-    const reveal = transition(startSession(seats), 'reveal')
+    const reveal = transition(startSession({ seats }), 'reveal')
     expect(transition(reveal, 'reset')).toEqual(initialSession)
     expect(initialSession).toEqual({ phase: 'setup' })
-    expect(startSession(seats)).toMatchObject({ phase: 'handoff', index: 0 })
+    expect(startSession({ seats })).toMatchObject({ phase: 'handoff', index: 0 })
   })
 })

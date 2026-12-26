@@ -5,7 +5,7 @@ function randomWord(): number {
   return globalThis.crypto.getRandomValues(new Uint32Array(1))[0]
 }
 
-export function uniformIndex(size: number, draw: RandomWord): number {
+export function uniformIndex(size: number, draw: RandomWord = randomWord): number {
   const cutoff = uint32Range - (uint32Range % size)
   let word = draw()
   while (word >= cutoff) word = draw()

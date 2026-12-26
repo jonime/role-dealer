@@ -141,6 +141,14 @@ summary small { margin-inline-start: .4rem; }
 .alignment { font-weight: 750; color: var(--gold); }
 .knowledge { margin: 0; padding-inline-start: 1.25rem; }
 .knowledge li + li { margin-top: .3rem; }
+.locations {
+  columns: 2 7rem;
+  column-gap: 1.5rem;
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  color: var(--muted);
+}
+.locations li { break-inside: avoid; margin-block-end: .25rem; }
 
 .hold-button {
   position: relative;

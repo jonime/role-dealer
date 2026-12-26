@@ -9,6 +9,7 @@ test('the landing page links to Setup and Privacy without JavaScript', async ({ 
     await expect(page.getByRole('heading', { name: 'The Resistance', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Secret Hitler', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Werewolf', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Spyfall', exact: true })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Official game page for Secret Hitler' }))
       .toHaveAttribute('href', 'https://www.secrethitler.com/')
     expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBe(320)

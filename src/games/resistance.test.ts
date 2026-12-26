@@ -7,7 +7,7 @@ describe('The Resistance', () => {
     'deals the correct teams and private information for %i players',
     (playerCount, spyCount) => {
       const setup = { ...resistance.defaultSetup, playerCount, names: ['Robin'] }
-      const seats = deal(resistance, setup, () => 0)
+      const seats = deal(resistance, setup, () => 0).seats
       const spies = seats.filter(({ role }) => role.id === 'spy')
       const members = seats.filter(({ role }) => role.id === 'member')
       expect(spies).toHaveLength(spyCount)

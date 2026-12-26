@@ -195,3 +195,6 @@ summary small { margin-inline-start: .4rem; }
   min-height: 44px;
   color: var(--gold);
 }
+
+.privacy-notice { font-size: .8rem; }
+.privacy-notice summary { text-align: center; }

@@ -27,7 +27,7 @@ The first supported game is Avalon. The architecture should leave room for Secre
 
 - Gameplay, voting, quests, scoring, statistics or timers.
 - Audio narration, chat, rooms, QR codes or multi-device synchronization.
-- Accounts, databases, servers, analytics, ads or third-party tracking.
+- Accounts, databases, servers, ads or third-party tracking. The original MVP also excluded analytics. The [Umami spec](specs/007-umami-analytics.md) describes the proposed exception for aggregate play counts.
 - A custom game editor, plug-in marketplace or complex rules language.
 - Native iOS/Android applications and app store distribution.
 - Implementing additional games before the first game is working.

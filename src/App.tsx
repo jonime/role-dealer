@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { version } from '../package.json'
 import { flushSync } from 'react-dom'
+import { trackAppOpen, trackDeal } from './analytics'
 import HoldButton from './HoldButton'
 import { deal } from './engine/deal'
 import { currentSeat, initialSession, revealSeat, transition } from './engine/session'
@@ -43,6 +44,10 @@ export default function App() {
   }, [session.phase, seat?.number])
 
   useEffect(() => {
+    trackAppOpen()
+  }, [])
+
+  useEffect(() => {
     function hide() {
       flushSync(() => send('interrupt'))
     }
@@ -77,7 +82,9 @@ export default function App() {
       setDealError('')
     } catch {
       setDealError('Couldn’t deal roles. Try again in a browser on HTTPS or localhost.')
+      return
     }
+    trackDeal(game.id)
   }
 
   return (
@@ -213,10 +220,19 @@ export default function App() {
 
       <InstallApp show={session.phase === 'setup'} />
       {session.phase === 'setup' && (
-        <div className="setup-footer">
-          <p>v{version}</p>
-          <a href="https://github.com/jonime/role-dealer" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
+        <>
+          <div className="setup-footer">
+            <p>v{version}</p>
+            <a href="https://github.com/jonime/role-dealer" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <details className="privacy-notice">
+            <summary>Privacy</summary>
+            <p>When analytics is enabled on roledealer.app, Umami Cloud receives an event when you open the app
+              or deal a game, including which game you dealt. Umami processes your IP address and browser user agent to estimate location,
+              infer browser and device type, and group events into sessions. Analytics uses no cookies or device
+              storage, respects Do Not Track, and sends no player names, settings or role assignments.</p>
+          </details>
+        </>
       )}
 
       {session.phase === 'handoff' && seat && (

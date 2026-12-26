@@ -28,6 +28,7 @@ jobs:
       - run: npm run build
         env:
           ROLE_DEALER_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          VITE_ROLE_DEALER_UMAMI_WEBSITE_ID: ${{ vars.ROLE_DEALER_ANALYTICS_ENABLED == 'true' && vars.ROLE_DEALER_UMAMI_WEBSITE_ID || '' }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

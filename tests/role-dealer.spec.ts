@@ -429,6 +429,85 @@ test('Werewolf completes an offline private handoff and resets the deal', async 
   await expect(count).toHaveValue('9')
 })
 
+test('Mafia deals only to seated players and keeps assignments private offline', async ({ page, context }) => {
+  await page.addInitScript(() => {
+    // Move the second Mafia card to seat 8 and leave the other cards in order.
+    const draws = [1, 6, 5, 4, 3, 2, 1]
+    const random = crypto.getRandomValues.bind(crypto)
+    crypto.getRandomValues = (values) => {
+      if (values instanceof Uint32Array && values.length === 1 && draws.length > 0) {
+        values[0] = draws.shift()!
+        return values
+      }
+      return random(values)
+    }
+  })
+  await page.goto('play/')
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+  await page.reload()
+  await context.setOffline(true)
+  await page.reload()
+
+  const game = page.getByRole('combobox', { name: 'Game', exact: true })
+  const count = page.getByLabel('Player count')
+  const composition = page.getByRole('region', { name: 'Role composition' })
+  await game.selectOption('mafia')
+  await expect(count).toHaveValue('8')
+  await expect(count.getByRole('option')).toHaveText(['8', '9', '10'])
+  await expect(page.getByText('You need one additional person to moderate.', { exact: false })).toBeVisible()
+  for (const seats of [8, 9, 10]) {
+    await count.selectOption(String(seats))
+    await expect(composition).toContainText('2 × Mafia')
+    await expect(composition).toContainText(`Detective, Doctor, ${seats - 4} × Citizen`)
+  }
+  await count.selectOption('8')
+  await page.getByRole('button', { name: 'Deal roles' }).tap()
+
+  const card = page.locator('[data-private]')
+  const roles = ['Mafia', 'Citizen', 'Detective', 'Doctor', 'Citizen', 'Citizen', 'Citizen', 'Mafia']
+  for (const [index, role] of roles.entries()) {
+    const progress = page.getByText(`Player ${index + 1} of 8`, { exact: true })
+    await expect(progress).toBeVisible()
+    await expect(card).toHaveCount(0)
+    await confirmReveal(page)
+    if (role === 'Detective') {
+      await page.evaluate(() => {
+        Object.defineProperty(document, 'hidden', { value: true, configurable: true })
+        document.dispatchEvent(new Event('visibilitychange'))
+        Reflect.deleteProperty(document, 'hidden')
+      })
+      await expect(card).toHaveCount(0)
+      await expect(progress).toBeVisible()
+      await confirmReveal(page)
+    }
+    const team = role === 'Mafia' ? 'Mafia team' : 'Town'
+    await expect(card.locator(':scope > *')).toHaveText([team, role])
+    await expect(card.getByRole('heading', { name: role, exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'Hide & pass' }).tap()
+  }
+
+  await expect(page.getByRole('heading', { name: 'Ready to play' })).toBeVisible()
+  await expect(page.getByText('Put the phone aside.', { exact: false })).toBeVisible()
+  const allRoles = page.getByRole('list', { name: 'Dealt roles' })
+  await expect(card).toHaveCount(0)
+  await expect(allRoles).toHaveCount(0)
+  await page.getByRole('button', { name: 'Hold to reveal all roles' }).press('Enter')
+  await expect(allRoles).toHaveCount(0)
+  await page.getByRole('button', { name: 'Confirm reveal all roles' }).press('Enter')
+  const rows = allRoles.getByRole('listitem')
+  await expect(rows).toHaveCount(8)
+  await expect(rows.locator('strong')).toHaveText(roles.map((_, index) => `Player ${index + 1}`))
+  await expect(rows.locator('span')).toHaveText(roles.map((role) =>
+    `${role} · ${role === 'Mafia' ? 'Mafia team' : 'Town'}`,
+  ))
+  await page.reload()
+  await expect(game).toHaveValue('mafia')
+  await expect(count).toHaveValue('8')
+  await expect(card).toHaveCount(0)
+  await expect(allRoles).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Deal roles' })).toBeVisible()
+})
+
 test('RD-12–RD-15: production manifest and a new 10-player deal work offline', async ({ page, context, baseURL }) => {
   const requested: string[] = []
   context.on('request', (request) => requested.push(request.url()))

@@ -220,9 +220,10 @@ Local-only role dealing protects against accidental exposure in normal use; it i
 - Complete an entire setup on a small Android/Chrome viewport and an iPhone/Safari viewport (real devices where available).
 - Verify optional names and anonymous seats, minimum and maximum player counts, and changing role options.
 - Verify that the handoff page, previous screen, interruption and reload do not accidentally reveal private information.
-- After a deal, verify that **All roles** shows team names for The Resistance and role names alongside teams for Avalon, Secret Hitler and Werewolf.
+- After a deal, verify that **All roles** shows team names for The Resistance and role names alongside teams for Avalon, Secret Hitler, Werewolf and Mafia.
 - For Werewolf, verify the moderator note and role composition at 8, 9 and 10 seats. Complete an offline handoff, check that each player sees only their own role and team, and confirm the moderator can start the first night from **Ready to play** with the phone put aside.
 - For Spyfall, use airplane mode after caching the app on a phone. Compare the 18 possible locations on Setup and **Ready to play**, interrupt and reopen a Local’s reveal, and check that the Spy’s card has only the role and prompt. Open the protected review and verify the location appears once alongside the seat assignments.
+- For Mafia, cache the app on a phone and run an eight-seat deal in airplane mode. Interrupt a private reveal and check that it hides without advancing. Confirm the moderator can start the first night with the phone put aside and that the protected review shows eight assignments.
 - Verify keyboard navigation and readable contrast; no horizontal overflow on the smallest supported view.
 - Install/open the app as a PWA where supported, then complete a new deal while offline after the initial cache is ready.
 - Check the deployed GitHub Pages URL, including direct refresh, asset loading, manifest scope and service worker behavior.

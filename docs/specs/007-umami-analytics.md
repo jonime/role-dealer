@@ -1,6 +1,6 @@
 # 007 – Count app opens and deals with Umami
 
-Status: todo
+Status: in-progress
 
 ## Goal
 
@@ -29,9 +29,17 @@ For the selected date range, read event occurrences in Umami. Sum only `deal_*` 
 - Before enabling, verify [free plan limits and retention](https://umami.is/pricing) and confirm event reporting works without payment. Leave collection off if a paid plan is required.
 - Review [Umami’s data handling](https://umami.is/docs/data-privacy), including IP processing, session identification and browser metadata. Document what the provider receives in a short privacy notice accessible from Setup. Confirm whether consent is required where the app operates. Cookieless collection alone does not settle this. If consent is required or unclear, leave analytics off pending a maintainer decision.
 
+The app posts directly to the Umami Cloud collector, with a fixed `/play/` path. It reads no analytics response and runs no third-party script. Umami receives the network IP address and browser user agent. Its collector uses them for location and device classification and for deriving a session identifier. The app supplies no visitor ID and ignores the session token returned by the collector.
+
+The Pages build leaves collection off by default. After the rollout checks pass, set the GitHub Actions repository variables `ROLE_DEALER_UMAMI_WEBSITE_ID` to the public website ID and `ROLE_DEALER_ANALYTICS_ENABLED` to `true`, then run the Pages workflow. The app only sends from `https://roledealer.app`. To turn it off, remove the enable variable and rebuild. Installed apps receive the change through the usual app update.
+
 ## How to verify
 
 - [ ] In an isolated test site, load Setup once, deal Avalon twice and Werewolf once. Verify one open, two Avalon deals and one Werewolf deal in the dashboard. Reload and verify only opens increase.
-- [ ] Cover every registered game and the excluded actions above in automated tests using a fake collector. Force a deal failure and verify no event.
-- [ ] Inspect requests and storage with distinctive test names and URL parameters. Check the privacy limits above and verify zero analytics requests with tracking disabled or Do Not Track enabled.
+- [x] Cover every registered game and the excluded actions above in automated tests using a fake collector. Force a deal failure and verify no event.
+- [x] Inspect requests and storage with distinctive test names and URL parameters. Check the privacy limits above and verify zero analytics requests with tracking disabled or Do Not Track enabled.
 - [ ] At both `/` and `/role-dealer/` deployment bases, block or delay Umami and complete a deal. Repeat offline after caching, reconnect and verify no queued events. Check saved settings, private handoffs and installed app updates still work.
+
+The [analytics browser test](../../tests/analytics.spec.ts) checks rejected requests, a delayed response, offline deals and reconnection with a fake collector. The existing browser suite covers cached navigation, offline deals, saved settings and installed app updates. A full cached-offline check on an analytics-enabled installation remains part of rollout.
+
+Pending rollout checks include the isolated Umami Cloud dashboard, current free-plan limits and retention, and the maintainer’s consent decision. Keep the Pages enable variable unset while those checks are pending.

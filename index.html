@@ -25,6 +25,13 @@
         window.location.replace('%BASE_URL%play/')
       }
     </script>
+    <script type="module">
+      import { trackPageView } from '/src/analytics.ts'
+
+      if (!window.matchMedia('(display-mode: standalone)').matches && !navigator.standalone) {
+        trackPageView('/')
+      }
+    </script>
   </head>
   <body>
     <main class="landing">

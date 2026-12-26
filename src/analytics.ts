@@ -6,7 +6,9 @@ const website = import.meta.env.VITE_ROLE_DEALER_UMAMI_WEBSITE_ID
 const websiteIdPattern = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 let opened = false
 
-async function track(name: string) {
+type PagePath = '/' | '/play/' | '/privacy/'
+
+async function track(url: PagePath, name?: string) {
   if (!import.meta.env.PROD || !website || !websiteIdPattern.test(website)
     || window.location.origin !== productionOrigin || !navigator.onLine) return
 
@@ -23,7 +25,7 @@ async function track(name: string) {
       redirect: 'error',
       body: JSON.stringify({
         type: 'event',
-        payload: { website, hostname: 'roledealer.app', url: '/play/', name },
+        payload: { website, hostname: 'roledealer.app', url, name },
       }),
     })
   } catch {
@@ -31,13 +33,17 @@ async function track(name: string) {
   }
 }
 
+export function trackPageView(url: PagePath) {
+  void track(url)
+}
+
 export function trackAppOpen() {
   if (opened) return
   opened = true
-  void track('app_open')
+  void track('/play/', 'app_open')
 }
 
 export function trackDeal(gameId: string) {
   const game = games.find(({ id }) => id === gameId)
-  if (game) void track(`deal_${game.id}`)
+  if (game) void track('/play/', `deal_${game.id}`)
 }

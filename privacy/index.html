@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#16131d" />
+    <meta name="description" content="How Role Dealer stores game settings and counts app opens and deals." />
+    <link rel="canonical" href="https://roledealer.app/privacy/" />
+    <link rel="icon" href="%BASE_URL%icons/dealer-192.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>Privacy – Role Dealer</title>
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <img src="%BASE_URL%icons/dealer-192.png" alt="" width="42" height="42" />
+        <span>Role Dealer</span>
+      </header>
+      <article class="stack privacy">
+        <h1>Privacy</h1>
+        <section class="panel stack" aria-labelledby="device-heading">
+          <h2 id="device-heading">What stays on your device</h2>
+          <p>Player names and game settings are saved in your browser for next time. Role assignments stay in memory and are cleared when you reload or start a new deal. Your browser also caches the app so you can play offline.</p>
+        </section>
+        <section class="panel stack" aria-labelledby="analytics-heading">
+          <h2 id="analytics-heading">Usage analytics</h2>
+          <p>The play app on roledealer.app can send two kinds of events to Umami Cloud. One counts a fresh open of Setup. The other records which game was successfully dealt.</p>
+          <p>Umami processes your IP address and browser user agent to estimate location, infer browser and device type, and group events into sessions.</p>
+          <p>Analytics uses no cookies or browser storage. The app respects your browser’s Do Not Track setting and skips analytics while you’re offline.</p>
+          <p><a href="https://umami.is/docs/data-privacy" rel="noreferrer">How Umami handles data</a></p>
+        </section>
+      </article>
+      <footer class="setup-footer">
+        <a href="%BASE_URL%">Home</a>
+        <a href="%BASE_URL%play/">Setup</a>
+      </footer>
+    </main>
+  </body>
+</html>

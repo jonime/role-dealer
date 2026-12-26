@@ -196,5 +196,4 @@ summary small { margin-inline-start: .4rem; }
   color: var(--gold);
 }
 
-.privacy-notice { font-size: .8rem; }
-.privacy-notice summary { text-align: center; }
+.privacy a { color: var(--gold); }

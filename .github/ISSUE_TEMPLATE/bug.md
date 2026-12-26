@@ -6,12 +6,10 @@ labels: bug
 
 ## What happened?
 
-<!-- Describe the problem and what you expected instead. -->
+<!-- Describe what you saw. Leave out private player information. -->
+
+## What did you expect?
 
 ## How to reproduce
 
-<!-- Include relevant game settings, device, browser, install or offline state if known. -->
-
-## Acceptance criteria
-
-<!-- Before moving this issue to Todo, describe how to verify the fix. -->
+<!-- Include the steps, game settings, device, browser, and whether you were offline or using the installed app, if known. -->

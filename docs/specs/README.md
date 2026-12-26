@@ -1,18 +1,20 @@
 # Role Dealer specifications
 
+## Backlog
+
+See [how to add a spec](../development.md#planning-work). Small changes can go straight to a PR. Use [GitHub Issues](https://github.com/jonime/role-dealer/issues/new/choose) for public bug reports.
+
+| # | Spec | Work | Status |
+| --- | --- | --- | --- |
+| 003 | [Add Spyfall](003-spyfall.md) | Implementation | todo |
+| 004 | [Add Mafia](004-mafia.md) | Implementation | todo |
+| 005 | [Add Odd Word](005-odd-word.md) | Implementation | todo |
+| 006 | [Add Wink Murder](006-wink-murder.md) | Implementation | todo |
+
+## Game rules and app requirements
+
 - [Avalon](../avalon.md) covers supported roles, player counts, and what each role sees.
 - [The Resistance](../resistance.md) covers team composition and private knowledge.
 - [Secret Hitler](../secret-hitler.md) covers role counts and who recognizes whom at each player count.
 - [Werewolf](../werewolf.md) covers fixed role counts, private reveals and the moderator handoff.
 - [Core app requirements (RD-01–RD-15)](../plan.md#4-functional-specification) cover dealing, private reveals, saved preferences, and offline behavior. The [original plan](../plan.md) also contains the MVP design and validation record.
-
-Add a spec here when a change needs a lasting reference for behavior or game rules. Find pending work and its status in [GitHub Issues](https://github.com/jonime/role-dealer/issues).
-
-## Proposed games
-
-These games are planned additions. The player counts and house rules below are proposals for review before implementation.
-
-- [Spyfall](../spyfall.md) deals one shared location to everyone except the Spy.
-- [Mafia](../mafia.md) adds a Doctor and Detective to a moderator-led game.
-- [Odd Word](../odd-word.md) gives one player a related word without telling anyone which word is in the minority.
-- [Wink Murder](../wink-murder.md) secretly selects one Murderer from the group.

@@ -27,4 +27,6 @@ When an update is available, tap **Update now** on Setup. On Ready to play, use 
 
 ## Contributing
 
-File ideas and bugs in [GitHub Issues](https://github.com/jonime/role-dealer/issues). Use the [issue workflow quick reference](docs/development.md#issue-workflow-quick-reference) for example prompts and research tasks. See the [development guide](docs/development.md) for local setup and the [spec index](docs/specs/README.md) for game rules and app requirements. Role Dealer is available under the [MIT license](LICENSE).
+Report bugs in [GitHub Issues](https://github.com/jonime/role-dealer/issues/new/choose). See the [spec index](docs/specs/README.md) for planned work, game rules and app requirements. The [development guide](docs/development.md) covers local setup and how to propose changes.
+
+Role Dealer is available under the [MIT license](LICENSE).

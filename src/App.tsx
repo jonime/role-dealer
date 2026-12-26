@@ -263,7 +263,7 @@ export default function App() {
           <div className="panel private-card stack" data-private>
             {revealed.role.alignment && <p className="alignment">{revealed.role.alignment}</p>}
             <h1 tabIndex={-1} ref={heading}>{revealed.role.name}</h1>
-            <p>{info.message}</p>
+            {info.message && <p>{info.message}</p>}
             {info.players.length > 0 && (
               <ul className="knowledge">
                 {info.players.map((player) => (

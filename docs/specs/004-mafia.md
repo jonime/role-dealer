@@ -1,12 +1,12 @@
 # 004 – Add Mafia
 
-Status: todo
+Status: done
 
 ## Goal
 
-Add Mafia to the offline game picker and landing page. Confirm the proposed player counts and private information below with the maintainer before implementation.
+Add Mafia to the offline game picker and landing page with the approved player counts and private reveals below.
 
-Proposed moderator-led variant for [issue #36](https://github.com/jonime/role-dealer/issues/36). Use the [Werewolf handoff](../werewolf.md) with a Detective who investigates and a Doctor who can prevent an elimination.
+This moderator-led variant from [issue #36](https://github.com/jonime/role-dealer/issues/36) follows the [Werewolf handoff](../werewolf.md) and adds a Detective who investigates and a Doctor who can prevent an elimination.
 
 ## Scope
 
@@ -34,6 +34,8 @@ The moderator learns the special roles during the first night and treats everyon
 
 ## How to verify
 
-- [ ] Verify each table row and reject 7 or 11 seats. With nine people and eight seats, the last handoff is 8 of 8.
-- [ ] Force Mafia into seats 1 and 8. Neither card identifies the other. The Detective sees no investigation result and the Doctor sees no target.
-- [ ] Complete the pass offline after caching. Interrupt a reveal and confirm it hides without advancing. Ready to play exposes no assignments. Review confirms all eight seats, and reload clears the deal.
+- [x] Verify each table row and reject 7 or 11 seats. With nine people and eight seats, the last handoff is 8 of 8.
+- [x] Force Mafia into seats 1 and 8. Neither card identifies the other. The Detective sees no investigation result and the Doctor sees no target.
+- [x] Complete the pass in Chromium offline mode after caching. Interrupt a reveal and confirm it hides without advancing. Ready to play exposes no assignments. Review confirms all eight seats, and reload clears the deal.
+
+A physical-phone airplane mode check is pending for release. See the [manual release checks](../plan.md#manual-release-checks).

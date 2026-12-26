@@ -9,7 +9,11 @@ export default defineConfig(({ command, isPreview }) => ({
   test: { include: ['src/**/*.test.ts'] },
   build: {
     rolldownOptions: {
-      input: [resolve(import.meta.dirname, 'index.html'), resolve(import.meta.dirname, 'play/index.html')],
+      input: [
+        resolve(import.meta.dirname, 'index.html'),
+        resolve(import.meta.dirname, 'play/index.html'),
+        resolve(import.meta.dirname, 'privacy/index.html'),
+      ],
     },
   },
   plugins: [

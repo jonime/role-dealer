@@ -220,19 +220,11 @@ export default function App() {
 
       <InstallApp show={session.phase === 'setup'} />
       {session.phase === 'setup' && (
-        <>
-          <div className="setup-footer">
-            <p>v{version}</p>
-            <a href="https://github.com/jonime/role-dealer" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-          <details className="privacy-notice">
-            <summary>Privacy</summary>
-            <p>When analytics is enabled on roledealer.app, Umami Cloud receives an event when you open the app
-              or deal a game, including which game you dealt. Umami processes your IP address and browser user agent to estimate location,
-              infer browser and device type, and group events into sessions. Analytics uses no cookies or device
-              storage, respects Do Not Track, and sends no player names, settings or role assignments.</p>
-          </details>
-        </>
+        <footer className="setup-footer">
+          <p>v{version}</p>
+          <a href={`${import.meta.env.BASE_URL}privacy/`}>Privacy</a>
+          <a href="https://github.com/jonime/role-dealer" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </footer>
       )}
 
       {session.phase === 'handoff' && seat && (

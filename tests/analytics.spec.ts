@@ -4,7 +4,8 @@ import { build, preview } from 'vite'
 import { games } from '../src/games/registry'
 
 const production = 'https://roledealer.app'
-const website = '9d971a03-f175-4a46-9016-38f79502ef15'
+const site = 'role-dealer-test'
+const collector = `https://${site}.goatcounter.com`
 
 async function hold(page: Page, action: string, confirmation: string) {
   await page.getByRole('button', { name: action, exact: true }).press('Enter')
@@ -22,12 +23,12 @@ async function finishHandoffs(page: Page) {
 
 test.use({ serviceWorkers: 'block' })
 
-test('only sends opted-in page views, app opens and successful deals with fixed payloads', async ({ context, page, baseURL }, testInfo) => {
+test('only sends enabled page views, app opens and successful deals with fixed parameters', async ({ context, page, baseURL }, testInfo) => {
   test.setTimeout(60_000)
   const outDir = testInfo.outputPath('analytics-build')
   await build({
     build: { outDir },
-    define: { 'import.meta.env.VITE_ROLE_DEALER_UMAMI_WEBSITE_ID': JSON.stringify(website) },
+    define: { 'import.meta.env.VITE_ROLE_DEALER_GOATCOUNTER_SITE': JSON.stringify(site) },
   })
   const release = await preview({ build: { outDir }, preview: { host: '127.0.0.1', port: 0 } })
   const releaseOrigin = `http://127.0.0.1:${(release.httpServer.address() as AddressInfo).port}`
@@ -47,38 +48,33 @@ test('only sends opted-in page views, app opens and successful deals with fixed 
     const url = new URL(route.request().url())
     await route.fulfill({ response: await route.fetch({ url: upstreamOrigin + url.pathname + url.search }) })
   })
-  await context.route('https://cloud.umami.is/**', async (route) => {
-    const cors = {
-      'access-control-allow-origin': production,
-      'access-control-allow-headers': 'content-type',
-      'access-control-allow-methods': 'POST',
-    }
+  await context.route(`${collector}/**`, async (route) => {
     const request = route.request()
-    if (request.method() === 'OPTIONS') {
-      await route.fulfill({ status: 204, headers: cors })
-      return
-    }
-    expect(request.url()).toBe('https://cloud.umami.is/api/send')
-    expect(request.method()).toBe('POST')
+    const url = new URL(request.url())
+    expect(url.pathname).toBe('/count')
+    expect(request.method()).toBe('GET')
+    expect(request.postData()).toBeNull()
     const headers = await request.allHeaders()
     expect(headers.referer).toBeUndefined()
     expect(headers.cookie).toBeUndefined()
-    const body = request.postDataJSON()
-    const { url, name } = body.payload
-    expect(body).toEqual({
-      type: 'event',
-      payload: {
-        website, hostname: 'roledealer.app',
-        ...(name === undefined ? { url: expect.stringMatching(/^\/((play|privacy)\/)?$/) } : { url: '/play/', name: expect.any(String) }),
-      },
-    })
-    if (name === undefined) pageViews.push(url)
-    else events.push(name)
+    const path = url.searchParams.get('p')!
+    if (url.searchParams.has('e')) {
+      expect([...url.searchParams]).toEqual([['p', path], ['e', 'true']])
+      expect(['app_open', ...games.map(({ id }) => `deal_${id}`)]).toContain(path)
+      events.push(path)
+    } else {
+      expect([...url.searchParams]).toEqual([['p', path]])
+      expect(['/', '/play/', '/privacy/']).toContain(path)
+      pageViews.push(path)
+    }
     if (blockCollector) {
       await delayedResponse
       await route.abort()
     } else {
-      await route.fulfill({ json: { cache: 'ignored-session-token' }, headers: cors })
+      await route.fulfill({
+        status: 204,
+        headers: { 'access-control-allow-origin': '*', 'set-cookie': 'analytics=ignored-collector-cookie; Secure; SameSite=None' },
+      })
     }
   })
 
@@ -109,7 +105,7 @@ test('only sends opted-in page views, app opens and successful deals with fixed 
     const privacy = await context.newPage()
     await privacy.goto(`${production}${basePath}privacy/?secret=private-query#private-fragment`)
     await expect(privacy.getByRole('heading', { name: 'Privacy', exact: true })).toBeVisible()
-    await expect(privacy.getByText(/Umami processes your IP address/)).toBeVisible()
+    await expect(privacy.getByText(/GoatCounter receives your IP address/)).toBeVisible()
     await expect.poll(() => pageViews).toEqual(['/', '/play/', '/privacy/'])
     await privacy.close()
     expect(events).toEqual(['app_open'])
@@ -154,7 +150,7 @@ test('only sends opted-in page views, app opens and successful deals with fixed 
     await hold(page, 'Hold to change setup', 'Confirm change setup')
     expect(events).toEqual(expected)
     expect(pageViews).toEqual(['/', '/play/', '/privacy/'])
-    expect(await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))).not.toContain('ignored-session-token')
+    expect(await context.cookies(collector)).toEqual([])
 
     await page.reload()
     expected.push('app_open')

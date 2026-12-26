@@ -9,7 +9,7 @@ describe('Werewolf setup', () => {
     [10, 7],
   ])('deals one role per seat and no other identities for %i players', (playerCount, villagers) => {
     const names = Array.from({ length: playerCount }, (_, index) => `Guest ${index + 1}`)
-    const seats = deal(werewolf, { ...werewolf.defaultSetup, playerCount, names }, () => 0)
+    const seats = deal(werewolf, { ...werewolf.defaultSetup, playerCount, names }, () => 0).seats
 
     expect(seats.map(({ number }) => number)).toEqual(names.map((_, index) => index + 1))
     expect(seats.map(({ name }) => name)).toEqual(names)

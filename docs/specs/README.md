@@ -6,7 +6,7 @@ See [how to add a spec](../development.md#planning-work). Small changes can go s
 
 | # | Spec | Work | Status |
 | --- | --- | --- | --- |
-| 003 | [Add Spyfall](003-spyfall.md) | Implementation | todo |
+| 003 | [Add Spyfall](003-spyfall.md) | Implementation | done |
 | 004 | [Add Mafia](004-mafia.md) | Implementation | todo |
 | 005 | [Add Odd Word](005-odd-word.md) | Implementation | todo |
 | 006 | [Add Wink Murder](006-wink-murder.md) | Implementation | todo |

@@ -15,7 +15,7 @@ Send only these custom events from the play app. Use separate deal event names s
 | `app_open` | The play app first renders Setup on a fresh page load, including reloads and installed app launches that load a new document. |
 | `deal_<game-id>` | A successful deal starts the first private handoff. Each successful redeal counts again. |
 
-Use the [registered game ID](../../src/games/registry.ts). Current events are `deal_avalon`, `deal_resistance`, `deal_secret-hitler` and `deal_werewolf`. Never derive event names from user input.
+Use the [registered game ID](../../src/games/registry.ts). Current events are `deal_avalon`, `deal_resistance`, `deal_secret-hitler`, `deal_werewolf` and `deal_spyfall`. Never derive event names from user input.
 
 The landing page, resuming an existing app, returning to Setup, changing games, invalid submissions, failed shuffles, reveals and reviews emit nothing. Disable automatic pageviews and interaction tracking.
 

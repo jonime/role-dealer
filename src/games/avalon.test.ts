@@ -10,7 +10,7 @@ describe('Avalon composition and dealing (RD-01–RD-05)', () => {
   it.each([[5, 3, 2], [6, 4, 2], [7, 4, 3], [8, 5, 3], [9, 6, 3], [10, 6, 4]])(
     '%i players have %i Good and %i Evil',
     (count, good, evil) => {
-      const seats = deal(avalon, setup(count), () => 0)
+      const seats = deal(avalon, setup(count), () => 0).seats
       expect(seats.map(({ number }) => number)).toEqual(Array.from({ length: count }, (_, i) => i + 1))
       expect(seats.filter(({ role }) => role.alignment === 'Good')).toHaveLength(good)
       expect(seats.filter(({ role }) => role.alignment === 'Evil')).toHaveLength(evil)
@@ -42,8 +42,8 @@ describe('Avalon composition and dealing (RD-01–RD-05)', () => {
 
 describe('Avalon private knowledge (RD-05)', () => {
   // Identity shuffle for fixed seat fixtures. All four Evil seats are special here.
-  const allOptions = () => deal(avalon, setup(10, ['percival', 'mordred', 'morgana', 'oberon']), () => 2519)
-  const base = () => deal(avalon, setup(6, ['percival']), () => 59)
+  const allOptions = () => deal(avalon, setup(10, ['percival', 'mordred', 'morgana', 'oberon']), () => 2519).seats
+  const base = () => deal(avalon, setup(6, ['percival']), () => 59).seats
 
   it.each([
     ['merlin', ['assassin', 'morgana', 'oberon']],
@@ -75,7 +75,7 @@ describe('Avalon private knowledge (RD-05)', () => {
   })
 
   it('orders Percival’s ambiguous candidates by seat, regardless of their roles', () => {
-    const seats = allOptions().reverse()
+    const seats = [...allOptions()].reverse()
     const player = seats.find(({ role }) => role.id === 'percival')!
     const candidates = avalon.knowledge(seats, player)
     expect(candidates.message).toMatch(/one is merlin.*other is morgana/i)

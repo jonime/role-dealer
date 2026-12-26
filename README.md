@@ -1,6 +1,6 @@
 # Role Dealer
 
-[Start playing](https://roledealer.app/play/) with one phone. Role Dealer privately assigns roles for [Avalon](docs/avalon.md), [The Resistance](docs/resistance.md), [Secret Hitler](docs/secret-hitler.md), and [Werewolf](docs/werewolf.md). Werewolf requires 8–10 seated players and one additional moderator. Each player sees their role and any teammates or clues they’re allowed to know.
+[Start playing](https://roledealer.app/play/) with one phone. Role Dealer privately assigns roles for [Avalon](docs/avalon.md), [The Resistance](docs/resistance.md), [Secret Hitler](docs/secret-hitler.md), [Werewolf](docs/werewolf.md), and [Spyfall](docs/specs/003-spyfall.md). Werewolf requires 8–10 seated players and one additional moderator. Each player sees their role and any teammates or clues they’re allowed to know.
 
 ## Deal a game
 
@@ -13,7 +13,7 @@ After the tabletop game ends, use **Hold to reveal all roles** to show everyone�
 
 ## What stays on the phone?
 
-Role Dealer remembers the last game, player count, names and role preferences on this device. Both games share the same names and player count. Reducing the count keeps the extra names for later.
+Role Dealer remembers the last game, player count, names and role preferences on this device. Games share the roster and carry over the player count within each game’s supported range. Reducing the count keeps the extra names for later.
 
 **Refreshing ends the current deal.** Switching away from the app hides an open role. These precautions help prevent accidental reveals. Screenshots and developer tools can still expose roles.
 

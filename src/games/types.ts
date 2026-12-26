@@ -8,7 +8,7 @@ export type Setup = {
 export type Role = {
   id: string
   name: string
-  alignment: string
+  alignment?: string
 }
 
 export type Seat = {
@@ -32,11 +32,12 @@ export type Game = {
   teamOnlyRoles?: boolean
   setupNote?: string
   handoffNote?: string
+  locations?: readonly string[]
   minPlayers: number
   maxPlayers: number
   defaultSetup: Setup
   options: readonly { id: string; name: string; description: string }[]
   presets?: readonly { id: string; name: string; options: readonly string[]; description: string }[]
   configure(setup: Setup): Configuration
-  knowledge(seats: readonly Seat[], player: Seat): PrivateInfo
+  knowledge(seats: readonly Seat[], player: Seat, location?: string): PrivateInfo
 }

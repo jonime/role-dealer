@@ -6,8 +6,10 @@ See [how to add a spec](../development.md#planning-work). Small changes can go s
 
 | # | Spec | Work | Status |
 | --- | --- | --- | --- |
-| 001 | [Playtest Avalon with a group](001-avalon-playtest.md) | Manual check | todo |
-| 002 | [Evaluate Spyfall and Mafia](002-spyfall-mafia.md) | Research | todo |
+| 003 | [Add Spyfall](003-spyfall.md) | Implementation | todo |
+| 004 | [Add Mafia](004-mafia.md) | Implementation | todo |
+| 005 | [Add Odd Word](005-odd-word.md) | Implementation | todo |
+| 006 | [Add Wink Murder](006-wink-murder.md) | Implementation | todo |
 
 ## Game rules and app requirements
 

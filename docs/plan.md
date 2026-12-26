@@ -275,7 +275,7 @@ When the project grows, split game rules into files such as `specs/games/avalon.
 
 - All RD-01–RD-15 requirements are implemented and covered by automated or documented manual acceptance checks.
 - The initial game's supported rule configurations are verified.
-- A group can complete setup on one phone without accounts, network access after first load, or seeing previous players' roles in the normal flow.
+- A group can complete setup on one phone without accounts, network access after first load, or seeing previous players' roles in the normal flow. For Avalon, try a preset, edit one role selection, and check that each player can hide their reveal before passing the phone.
 - Tests, type checking and the production build pass.
 - A usable GitHub Pages deployment and installable PWA are verified, or any unavailable deployment/device checks are explicitly reported.
 - README explains the app, local development and deployment.
@@ -312,7 +312,6 @@ v0.2.0 shipped editable Avalon role suggestions and a GitHub link on Setup. The 
 These links record the earlier migration to GitHub Issues. The [spec backlog](specs/README.md#backlog) now tracks planned work.
 
 - [#31 Verify live search indexing](https://github.com/jonime/role-dealer/issues/31) and [#32 verify the home-screen upgrade](https://github.com/jonime/role-dealer/issues/32).
-- [#33 Playtest Avalon with a group](https://github.com/jonime/role-dealer/issues/33).
 - [#34 Add Secret Hitler setup](https://github.com/jonime/role-dealer/issues/34), [#35 define Werewolf setup](https://github.com/jonime/role-dealer/issues/35), and [#36 evaluate Spyfall and Mafia](https://github.com/jonime/role-dealer/issues/36).
 
 Before adding each game to the picker, confirm the edition and rules, document what each player can see, and test fixed assignments.

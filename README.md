@@ -1,6 +1,18 @@
 # Role Dealer
 
-[Start playing](https://roledealer.app/play/) with one phone. Role Dealer privately assigns roles for [Avalon](docs/avalon.md), [The Resistance](docs/resistance.md), [Secret Hitler](docs/secret-hitler.md), [Werewolf](docs/werewolf.md), and [Spyfall](docs/specs/003-spyfall.md). Werewolf requires 8–10 seated players and one additional moderator. Each player sees their role and any teammates or clues they’re allowed to know.
+Role Dealer uses one phone to deal secret roles for social deduction games. Each player sees their role and any teammates or clues they’re allowed to know.
+
+[Start playing](https://roledealer.app/play/)
+
+## Supported games
+
+- [Avalon](docs/avalon.md)
+- [The Resistance](docs/resistance.md)
+- [Secret Hitler](docs/secret-hitler.md)
+- [Werewolf](docs/werewolf.md)
+- [Spyfall](docs/specs/003-spyfall.md)
+
+Werewolf requires 8–10 seated players and one additional moderator.
 
 ## Deal a game
 

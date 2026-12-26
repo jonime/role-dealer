@@ -33,7 +33,7 @@ For the selected date range, read event occurrences in GoatCounter. Sum only `de
 
 The app sends GET requests directly to GoatCounter’s `/count` endpoint. Page views send the fixed path as `p`. Custom events send the event name as `p` and set `e=true`. The app ignores the response and runs no third-party script. The collector receives the network IP address and browser user agent and can use them to estimate location, classify devices and count unique visits.
 
-The Pages build leaves collection off by default. The workflow specifies the public site code for `role-dealer.goatcounter.com`. After the rollout checks pass, set the GitHub Actions repository variable `ROLE_DEALER_ANALYTICS_ENABLED` to `true` and run the Pages workflow. The app only sends from `https://roledealer.app`. To turn it off, remove the enable variable and rebuild. Installed apps receive the change through the usual app update.
+The Pages build leaves collection off by default. The workflow specifies the public site code for `roledealer.goatcounter.com`. After the rollout checks pass, set the GitHub Actions repository variable `ROLE_DEALER_ANALYTICS_ENABLED` to `true` and run the Pages workflow. The app only sends from `https://roledealer.app`. To turn it off, remove the enable variable and rebuild. Installed apps receive the change through the usual app update.
 
 ## How to verify
 

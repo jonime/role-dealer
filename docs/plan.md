@@ -1,6 +1,6 @@
 # Role Dealer — MVP specification and implementation plan
 
-> Historical MVP plan and validation record. Browse the [spec index](specs/README.md) for requirements and game rules, the [development guide](development.md) for the current workflow, and [GitHub Issues](https://github.com/jonime/role-dealer/issues) for pending work.
+> Historical MVP plan and validation record. Browse the [spec index](specs/README.md) for requirements and game rules, the [development guide](development.md) for the current workflow, and the [spec backlog](specs/README.md#backlog) for pending work.
 
 ## 1. Product goal
 
@@ -309,7 +309,7 @@ The user confirmed original *The Resistance: Avalon* for 5–10 players with its
 
 v0.2.0 shipped editable Avalon role suggestions and a GitHub link on Setup. The user verified the update, preset controls, offline setup, and GitHub link on iPhone. v0.3.0 shipped [The Resistance](resistance.md) and a game picker, with automated coverage for private knowledge and preference migration.
 
-The remaining follow-ups moved to GitHub Issues. These links record the migration.
+These links record the earlier migration to GitHub Issues. The [spec backlog](specs/README.md#backlog) now tracks planned work.
 
 - [#31 Verify live search indexing](https://github.com/jonime/role-dealer/issues/31) and [#32 verify the home-screen upgrade](https://github.com/jonime/role-dealer/issues/32).
 - [#33 Playtest Avalon with a group](https://github.com/jonime/role-dealer/issues/33).

@@ -1,5 +1,22 @@
 # Role Dealer specifications
 
+## Recommended next steps
+
+The current six games are ready for a [first group playtest](008-first-playtest.md). The picker changes and analytics rollout can wait until after game night.
+
+1. **Before game night**, open Setup online on the phone you will pass around. If using the installed app, launch it from its icon. Apply any available update, then [check that Setup reopens offline](../../README.md#play-offline).
+2. **At the table**, let someone else run two rounds. Use the [round notes](008-first-playtest.md#round-notes) to capture where people needed help and whether they could redeal on their own.
+3. **After the session**, address any exposed roles or lost deals first. Repeat the affected step on the same phone. If the handoffs went smoothly, use the organizer’s feedback to choose the next picker change.
+
+| What the group struggled with | Suggested follow-up |
+| --- | --- |
+| Finding a title | [Sort the list](009-sort-games.md). Check whether players looked for The Resistance under T or R. |
+| Finding a game for their group size | [Show seat ranges](010-game-player-counts.md). |
+| Counting the moderator as a seated player | Add [moderator labels](011-moderator-labels.md) once seat ranges are in place. |
+| Finding a game they wanted to play | Review [Odd Word](005-odd-word.md) or [Wink Murder](006-wink-murder.md) with the maintainer before implementing either. |
+
+**Separate rollout work.** Keep analytics disabled while the [GoatCounter checks](007-goatcounter-analytics.md#how-to-verify) are pending. Verify dashboard counts, free-plan limits and retention, test an installed app offline at both deployment paths, and record the maintainer’s consent decision before enabling collection.
+
 ## Backlog
 
 See [how to add a spec](../development.md#planning-work). Small changes can go straight to a PR. Use [GitHub Issues](https://github.com/jonime/role-dealer/issues/new/choose) for public bug reports.

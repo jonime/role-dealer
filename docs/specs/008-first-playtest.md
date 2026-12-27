@@ -14,6 +14,21 @@ Find out whether a group can deal privately and start a second round on one phon
 - [ ] At **Ready to play**, see whether everyone can consult the location list without exposing the answer. Play the round. Ask who felt unsure what to do next.
 - [ ] Ask the group to start another round. If seat numbers caused confusion, try names. Otherwise keep the same setup and see whether the group can redeal unaided.
 
+## Round notes
+
+Copy this table for the session. Note the app version shown on Setup, phone browser or installed app, and group size. Leave out names, assignments and private clues.
+
+| Observation | Round 1 | Round 2 |
+| --- | --- | --- |
+| Seat numbers or names | | |
+| Time from opening Setup to dealing, if applicable | | |
+| Time from first handoff to Ready to play | | |
+| Requests for help and the step that caused them | | |
+| Wrong handoffs, exposed cards or lost deals | | |
+| Could the group start the next round unaided? | | |
+
+Afterward, summarize what worked, the most important problem, and how to check for it next time. If the group completed both rounds smoothly, record that outcome too. Link any follow-up issue or spec in the summary and leave untested steps unchecked.
+
 ## Decide what to improve
 
 Fix any privacy failure first. If several players stumble on the same step, revise that step and repeat the test. Ask which game the group wanted to play but couldn't, and why.

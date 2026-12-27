@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test'
 
 const gameNames = ['Avalon', 'Mafia', 'Secret Hitler', 'Spyfall', 'The Resistance', 'Werewolf']
+const gameOptions = [
+  { label: 'Avalon (5–10)', id: 'avalon', min: '5', max: '10' },
+  { label: 'Mafia (8–10)', id: 'mafia', min: '8', max: '10' },
+  { label: 'Secret Hitler (5–10)', id: 'secret-hitler', min: '5', max: '10' },
+  { label: 'Spyfall (4–8)', id: 'spyfall', min: '4', max: '8' },
+  { label: 'The Resistance (5–10)', id: 'resistance', min: '5', max: '10' },
+  { label: 'Werewolf (8–10)', id: 'werewolf', min: '8', max: '10' },
+]
 
 test('the landing page links to Setup and Privacy without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 700 } })
@@ -30,31 +38,63 @@ test('the landing page links to Setup and Privacy without JavaScript', async ({ 
   }
 })
 
-test('Setup lists games alphabetically and restores a saved game offline', async ({ page, context }) => {
+test('Setup lists accessible seat ranges alphabetically and supports keyboard selection at 320 px', async ({ page }) => {
+  await page.goto('play/')
+  const game = page.getByRole('combobox', { name: 'Game', exact: true })
+  const countOptions = page.getByLabel('Player count').getByRole('option')
+
+  await expect(game.getByRole('option')).toHaveText(gameOptions.map(({ label }) => label))
+  await expect(game).toHaveValue('avalon')
+  for (const { label, id, min, max } of gameOptions) {
+    await expect(game.getByRole('option', { name: label, exact: true })).toHaveAttribute('value', id)
+    await game.selectOption(id)
+    await expect(countOptions.first()).toHaveText(min)
+    await expect(countOptions.last()).toHaveText(max)
+  }
+
+  await game.press('ArrowUp')
+  await expect(game).toHaveValue('resistance')
+  expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBe(320)
+})
+
+test('Setup clamps the count, keeps extra names and restores the picker offline', async ({ page, context }) => {
   await page.goto('play/')
   const game = page.getByRole('combobox', { name: 'Game', exact: true })
   const count = page.getByLabel('Player count')
   const names = page.locator('summary').filter({ hasText: 'Player names' })
   const firstName = page.getByLabel('Player 1', { exact: true })
   const ninthName = page.getByLabel('Player 9', { exact: true })
+  const tenthName = page.getByLabel('Player 10', { exact: true })
 
-  await expect(game.getByRole('option')).toHaveText(gameNames)
   await expect(game).toHaveValue('avalon')
-  await game.selectOption('mafia')
-  await count.selectOption('9')
+  await count.selectOption('10')
   await names.click()
   await firstName.fill('Robin')
   await ninthName.fill('Sam')
+  await tenthName.fill('Alex')
+
+  await game.selectOption('spyfall')
+  await expect(count).toHaveValue('8')
+  await expect(ninthName).toHaveCount(0)
+  await expect(tenthName).toHaveCount(0)
+  await game.selectOption('avalon')
+  await count.selectOption('10')
+  await expect(ninthName).toHaveValue('Sam')
+  await expect(tenthName).toHaveValue('Alex')
+  await game.selectOption('mafia')
+  await count.selectOption('9')
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
 
   await context.setOffline(true)
   await page.reload()
-  await expect(game.getByRole('option')).toHaveText(gameNames)
+  await expect(game.getByRole('option')).toHaveText(gameOptions.map(({ label }) => label))
   await expect(game).toHaveValue('mafia')
   await expect(count).toHaveValue('9')
   await names.click()
   await expect(firstName).toHaveValue('Robin')
   await expect(ninthName).toHaveValue('Sam')
+  await count.selectOption('10')
+  await expect(tenthName).toHaveValue('Alex')
 })
 
 test('offline navigation keeps the landing page and Setup distinct for existing installs', async ({ page, context, baseURL }) => {

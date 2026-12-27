@@ -220,6 +220,7 @@ Local-only role dealing protects against accidental exposure in normal use; it i
 - Complete an entire setup on a small Android/Chrome viewport and an iPhone/Safari viewport (real devices where available).
 - Verify optional names and anonymous seats, minimum and maximum player counts, and changing role options.
 - Check that Setup and the landing page list games in the same alphabetical order. Reopen Setup offline and check that the previously selected game, seat count and roster are restored.
+- On a small Android phone and iPhone, check that the full game title and seat range fit in the closed Game selector and that the native picker shows each range when opened.
 - Verify that the handoff page, previous screen, interruption and reload do not accidentally reveal private information.
 - After a deal, verify that **All roles** shows team names for The Resistance and role names alongside teams for Avalon, Secret Hitler, Werewolf and Mafia.
 - For Werewolf, verify the moderator note and role composition at 8, 9 and 10 seats. Complete an offline handoff, check that each player sees only their own role and team, and confirm the moderator can start the first night from **Ready to play** with the phone put aside.

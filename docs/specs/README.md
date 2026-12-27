@@ -11,6 +11,10 @@ See [how to add a spec](../development.md#planning-work). Small changes can go s
 | 005 | [Add Odd Word](005-odd-word.md) | Implementation | todo |
 | 006 | [Add Wink Murder](006-wink-murder.md) | Implementation | todo |
 | 007 | [Count app opens and deals with GoatCounter](007-goatcounter-analytics.md) | Implementation | in-progress |
+| 008 | [First group playtest](008-first-playtest.md) | Playtest | todo |
+| 009 | [Sort games alphabetically](009-sort-games.md) | Implementation | todo |
+| 010 | [Show player counts in the game picker](010-game-player-counts.md) | Implementation | todo |
+| 011 | [Identify games that need a moderator](011-moderator-labels.md) | Implementation | todo |
 
 ## Game rules and app requirements
 

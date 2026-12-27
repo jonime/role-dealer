@@ -1,6 +1,6 @@
 # 011 – Identify games that need a moderator
 
-Status: todo
+Status: done
 
 ## Goal
 
@@ -14,6 +14,8 @@ Represent the additional moderator requirement explicitly in the game definition
 
 ## How to verify
 
-- [ ] Before selecting a game, check that exactly those two options mention a moderator in visible and accessible text. Verify the selected label and setup note remain readable on a 320 px wide screen.
-- [ ] Select each game offline. Check that the count choices remain 8, 9 and 10. Deal at both endpoints and verify exactly eight or ten handoffs and review entries.
-- [ ] Switch to Spyfall and confirm both the moderator suffix and the setup note disappear.
+- [x] Before selecting a game, check that exactly those two options mention a moderator in visible and accessible text. Verify the selected label and setup note remain readable on a 320 px wide screen.
+- [x] Select each game offline. Check that the count choices remain 8, 9 and 10. Deal at both endpoints and verify exactly eight or ten handoffs and review entries.
+- [x] Switch to Spyfall and confirm both the moderator suffix and the setup note disappear.
+
+Verified in Chromium, including the selected labels and setup note at 320 px. The native picker check on physical Android phones and iPhones is pending for release. See the [manual release checks](../plan.md#manual-release-checks).

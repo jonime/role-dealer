@@ -10,6 +10,7 @@ const maxPlayers = 10
 export const mafia: Game = {
   id: 'mafia',
   name: 'Mafia',
+  requiresModerator: true,
   setupNote: 'You need one additional person to moderate. Only seated players receive a role.',
   handoffNote: 'Put the phone aside. Everyone except the moderator closes their eyes. '
     + 'The moderator wakes one group at a time. The Mafia recognize each other and choose a Town player to target. '

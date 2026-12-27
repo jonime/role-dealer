@@ -30,6 +30,7 @@ export type Game = {
   id: string
   name: string
   teamOnlyRoles?: boolean
+  requiresModerator?: boolean
   setupNote?: string
   handoffNote?: string
   locations?: readonly string[]

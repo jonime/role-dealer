@@ -1,6 +1,6 @@
 # 009 – Sort games alphabetically
 
-Status: todo
+Status: done
 
 ## Goal
 
@@ -8,7 +8,7 @@ Help players find the same game in the same place on Setup, the [landing page](.
 
 ## Scope
 
-Sort by the full English title, ignoring case. The proposed order puts **The Resistance** under T because that matches the displayed title. The maintainer can choose R if players look there during the [playtest](008-first-playtest.md).
+Sort by the full English title, ignoring case. The order puts **The Resistance** under T because that matches the displayed title. Ask where players looked for it during the [playtest](008-first-playtest.md).
 
 1. Avalon
 2. Mafia
@@ -21,6 +21,6 @@ Sort a copy of the game list for display using the title alone. Keep IDs, saved 
 
 ## How to verify
 
-- [ ] Compare the Setup options and landing page headings against the order above in browser tests. Check the README matches. Include each supported game once.
-- [ ] With empty preferences, Setup opens on Avalon. With Mafia saved, reopen offline and confirm Mafia, the player count and names are restored.
-- [ ] Check that adding a title before Avalon in a test list changes the display order while the first-run default stays Avalon.
+- [x] Compare the Setup options and landing page headings against the order above in browser tests. Check the README matches. Include each supported game once.
+- [x] With empty preferences, Setup opens on Avalon. With Mafia saved, reopen offline and confirm Mafia, the player count and names are restored.
+- [x] Use a test title that sorts before Avalon and verify it appears first while the first-run default stays Avalon.

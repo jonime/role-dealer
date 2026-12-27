@@ -10,7 +10,7 @@ The current six games are ready for a [first group playtest](008-first-playtest.
 
 | What the group struggled with | Suggested follow-up |
 | --- | --- |
-| Finding a title | [Sort the list](009-sort-games.md). Check whether players looked for The Resistance under T or R. |
+| Finding a title | Check whether players looked for The Resistance under T or R in the [alphabetical list](009-sort-games.md). |
 | Finding a game for their group size | [Show seat ranges](010-game-player-counts.md). |
 | Counting the moderator as a seated player | Add [moderator labels](011-moderator-labels.md) once seat ranges are in place. |
 | Finding a game they wanted to play | Review [Odd Word](005-odd-word.md) or [Wink Murder](006-wink-murder.md) with the maintainer before implementing either. |
@@ -29,7 +29,7 @@ See [how to add a spec](../development.md#planning-work). Small changes can go s
 | 006 | [Add Wink Murder](006-wink-murder.md) | Implementation | todo |
 | 007 | [Count app opens and deals with GoatCounter](007-goatcounter-analytics.md) | Implementation | in-progress |
 | 008 | [First group playtest](008-first-playtest.md) | Playtest | todo |
-| 009 | [Sort games alphabetically](009-sort-games.md) | Implementation | todo |
+| 009 | [Sort games alphabetically](009-sort-games.md) | Implementation | done |
 | 010 | [Show player counts in the game picker](010-game-player-counts.md) | Implementation | todo |
 | 011 | [Identify games that need a moderator](011-moderator-labels.md) | Implementation | todo |
 

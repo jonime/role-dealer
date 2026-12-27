@@ -1,4 +1,4 @@
-import { games } from '../games/registry'
+import { defaultGame, games } from '../games/registry'
 import type { Setup } from '../games/types'
 
 const key = 'role-dealer:preferences'
@@ -79,7 +79,7 @@ export function loadSetup(storage?: StorageAccess, gameId?: string, playerCount?
   } catch {
     // Access to localStorage itself can be blocked.
   }
-  const game = games.find(({ id }) => id === (gameId ?? preferences.gameId)) ?? games[0]
+  const game = games.find(({ id }) => id === (gameId ?? preferences.gameId)) ?? defaultGame
   const setup = preferences.setups.find((setup) => setup.gameId === game.id) ?? game.defaultSetup
   const count = playerCount ?? preferences.playerCount ?? setup.playerCount
   return {

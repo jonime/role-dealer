@@ -5,7 +5,7 @@ import { trackAppOpen, trackDeal } from './analytics'
 import HoldButton from './HoldButton'
 import { deal } from './engine/deal'
 import { currentSeat, initialSession, revealSeat, transition } from './engine/session'
-import { games } from './games/registry'
+import { defaultGame, games, gamesByName } from './games/registry'
 import type { Role, Seat, Setup } from './games/types'
 import InstallApp from './pwa/InstallApp'
 import { useAppUpdate } from './pwa/useAppUpdate'
@@ -39,7 +39,7 @@ export default function App() {
   const update = useAppUpdate()
   const betweenGames = session.phase === 'setup' || session.phase === 'complete'
   const heading = useRef<HTMLHeadingElement>(null)
-  const game = games.find(({ id }) => id === setup.gameId) ?? games[0]
+  const game = games.find(({ id }) => id === setup.gameId) ?? defaultGame
   const configuration = game.configure(setup)
   const presets = game.presets?.filter((preset) =>
     'roles' in game.configure({ ...setup, options: [...preset.options] }),
@@ -141,7 +141,7 @@ export default function App() {
                 const playerCount = setupChanged.current ? setup.playerCount : undefined
                 changeSetup({ ...loadSetup(undefined, event.target.value, playerCount), names: setup.names })
               }}>
-                {games.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+                {gamesByName.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
               </select>
             </label>
           )}

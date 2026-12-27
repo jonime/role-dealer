@@ -1,16 +1,14 @@
 import { expect, test } from '@playwright/test'
 
+const gameNames = ['Avalon', 'Mafia', 'Secret Hitler', 'Spyfall', 'The Resistance', 'Werewolf']
+
 test('the landing page links to Setup and Privacy without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 700 } })
   try {
     await page.goto('./')
     await expect(page.getByRole('heading', { name: 'Deal secret roles on one phone.' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Avalon', exact: true })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'The Resistance', exact: true })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Secret Hitler', exact: true })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Werewolf', exact: true })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Spyfall', exact: true })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Mafia', exact: true })).toBeVisible()
+    const supportedGames = page.getByRole('region', { name: 'Supported games' })
+    await expect(supportedGames.getByRole('heading', { level: 3 })).toHaveText(gameNames)
     await expect(page.getByRole('link', { name: 'Official game page for Secret Hitler' }))
       .toHaveAttribute('href', 'https://www.secrethitler.com/')
     expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBe(320)
@@ -30,6 +28,33 @@ test('the landing page links to Setup and Privacy without JavaScript', async ({ 
   } finally {
     await page.close()
   }
+})
+
+test('Setup lists games alphabetically and restores a saved game offline', async ({ page, context }) => {
+  await page.goto('play/')
+  const game = page.getByRole('combobox', { name: 'Game', exact: true })
+  const count = page.getByLabel('Player count')
+  const names = page.locator('summary').filter({ hasText: 'Player names' })
+  const firstName = page.getByLabel('Player 1', { exact: true })
+  const ninthName = page.getByLabel('Player 9', { exact: true })
+
+  await expect(game.getByRole('option')).toHaveText(gameNames)
+  await expect(game).toHaveValue('avalon')
+  await game.selectOption('mafia')
+  await count.selectOption('9')
+  await names.click()
+  await firstName.fill('Robin')
+  await ninthName.fill('Sam')
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+
+  await context.setOffline(true)
+  await page.reload()
+  await expect(game.getByRole('option')).toHaveText(gameNames)
+  await expect(game).toHaveValue('mafia')
+  await expect(count).toHaveValue('9')
+  await names.click()
+  await expect(firstName).toHaveValue('Robin')
+  await expect(ninthName).toHaveValue('Sam')
 })
 
 test('offline navigation keeps the landing page and Setup distinct for existing installs', async ({ page, context, baseURL }) => {

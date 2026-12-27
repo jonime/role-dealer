@@ -7,11 +7,11 @@ Role Dealer uses one phone to deal secret roles for social deduction games. Each
 ## Supported games
 
 - [Avalon](docs/avalon.md)
-- [The Resistance](docs/resistance.md)
-- [Secret Hitler](docs/secret-hitler.md)
-- [Werewolf](docs/werewolf.md)
-- [Spyfall](docs/specs/003-spyfall.md)
 - [Mafia](docs/specs/004-mafia.md)
+- [Secret Hitler](docs/secret-hitler.md)
+- [Spyfall](docs/specs/003-spyfall.md)
+- [The Resistance](docs/resistance.md)
+- [Werewolf](docs/werewolf.md)
 
 Werewolf and Mafia each require 8–10 seated players and one additional moderator.
 

@@ -9,6 +9,7 @@ const maxPlayers = 10
 export const werewolf: Game = {
   id: 'werewolf',
   name: 'Werewolf',
+  requiresModerator: true,
   setupNote: 'You need one additional person to moderate. Only seated players receive a role.',
   handoffNote: 'Put the phone aside. The moderator runs the first night, when the Werewolves recognize each other in person.',
   minPlayers,

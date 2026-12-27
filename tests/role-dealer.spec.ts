@@ -508,6 +508,34 @@ test('Mafia deals only to seated players and keeps assignments private offline',
   await expect(page.getByRole('button', { name: 'Deal roles' })).toBeVisible()
 })
 
+for (const [gameId, seats] of [['mafia', 10], ['werewolf', 8], ['werewolf', 10]] as const) {
+  test(`${gameId} has ${seats} handoffs and review entries with an additional moderator offline`, async ({ page, context }) => {
+    await page.goto('play/')
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+    await page.reload()
+    await context.setOffline(true)
+    await page.reload()
+
+    await page.getByRole('combobox', { name: 'Game', exact: true }).selectOption(gameId)
+    const count = page.getByLabel('Player count')
+    await expect(count.getByRole('option')).toHaveText(['8', '9', '10'])
+    await count.selectOption(String(seats))
+    await page.getByRole('button', { name: 'Deal roles' }).tap()
+    for (let seat = 1; seat <= seats; seat++) {
+      await expect(page.getByText(`Player ${seat} of ${seats}`, { exact: true })).toBeVisible()
+      await confirmReveal(page)
+      await page.getByRole('button', { name: 'Hide & pass' }).tap()
+    }
+
+    await expect(page.getByRole('heading', { name: 'Ready to play' })).toBeVisible()
+    await page.getByRole('button', { name: 'Hold to reveal all roles' }).press('Enter')
+    await page.getByRole('button', { name: 'Confirm reveal all roles' }).press('Enter')
+    const review = page.getByRole('list', { name: 'Dealt roles' })
+    await expect(review.getByRole('listitem')).toHaveCount(seats)
+    await expect(review.locator('strong')).toHaveText(Array.from({ length: seats }, (_, index) => `Player ${index + 1}`))
+  })
+}
+
 test('RD-12–RD-15: production manifest and a new 10-player deal work offline', async ({ page, context, baseURL }) => {
   const requested: string[] = []
   context.on('request', (request) => requested.push(request.url()))

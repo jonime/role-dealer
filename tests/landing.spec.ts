@@ -3,11 +3,11 @@ import { expect, test } from '@playwright/test'
 const gameNames = ['Avalon', 'Mafia', 'Secret Hitler', 'Spyfall', 'The Resistance', 'Werewolf']
 const gameOptions = [
   { label: 'Avalon (5–10)', id: 'avalon', min: '5', max: '10' },
-  { label: 'Mafia (8–10)', id: 'mafia', min: '8', max: '10' },
+  { label: 'Mafia (8–10 + moderator)', id: 'mafia', min: '8', max: '10' },
   { label: 'Secret Hitler (5–10)', id: 'secret-hitler', min: '5', max: '10' },
   { label: 'Spyfall (4–8)', id: 'spyfall', min: '4', max: '8' },
   { label: 'The Resistance (5–10)', id: 'resistance', min: '5', max: '10' },
-  { label: 'Werewolf (8–10)', id: 'werewolf', min: '8', max: '10' },
+  { label: 'Werewolf (8–10 + moderator)', id: 'werewolf', min: '8', max: '10' },
 ]
 
 test('the landing page links to Setup and Privacy without JavaScript', async ({ browser, baseURL }) => {
@@ -38,10 +38,11 @@ test('the landing page links to Setup and Privacy without JavaScript', async ({ 
   }
 })
 
-test('Setup lists accessible seat ranges alphabetically and supports keyboard selection at 320 px', async ({ page }) => {
+test('Setup lists accessible seat ranges and moderator labels at 320 px', async ({ page }) => {
   await page.goto('play/')
   const game = page.getByRole('combobox', { name: 'Game', exact: true })
   const countOptions = page.getByLabel('Player count').getByRole('option')
+  const moderatorNote = page.getByText('You need one additional person to moderate. Only seated players receive a role.', { exact: true })
 
   await expect(game.getByRole('option')).toHaveText(gameOptions.map(({ label }) => label))
   await expect(game).toHaveValue('avalon')
@@ -52,9 +53,15 @@ test('Setup lists accessible seat ranges alphabetically and supports keyboard se
     await expect(countOptions.last()).toHaveText(max)
   }
 
+  await expect(moderatorNote).toBeVisible()
+  expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBe(320)
   await game.press('ArrowUp')
   await expect(game).toHaveValue('resistance')
-  expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBe(320)
+  await game.selectOption('mafia')
+  await expect(moderatorNote).toBeVisible()
+  await game.selectOption('spyfall')
+  await expect(game.locator('option:checked')).toHaveText('Spyfall (4–8)')
+  await expect(moderatorNote).toHaveCount(0)
 })
 
 test('Setup clamps the count, keeps extra names and restores the picker offline', async ({ page, context }) => {

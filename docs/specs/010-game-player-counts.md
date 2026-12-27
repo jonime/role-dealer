@@ -1,6 +1,6 @@
 # 010 – Show player counts in the game picker
 
-Status: todo
+Status: done
 
 ## Goal
 
@@ -23,6 +23,8 @@ Append the inclusive seat range to each option in the native Game selector on Se
 
 ## How to verify
 
-- [ ] In a browser test, compare each option's accessible text with the expected range. Select it and verify the first and last Player count options match.
-- [ ] Switch from a ten-player Avalon setup to Spyfall. Confirm the count becomes eight and the two extra names remain available when returning to ten seats.
-- [ ] On a 320 px wide viewport, check that the longest title and range fit without horizontal scrolling. Check keyboard selection and reopen Setup offline.
+- [x] In a browser test, compare each option's accessible text with the expected range. Select it and verify the first and last Player count options match.
+- [x] Switch from a ten-player Avalon setup to Spyfall. Confirm the count becomes eight and the two extra names remain available when returning to ten seats.
+- [x] On a 320 px wide viewport, check that the longest title and range fit without horizontal scrolling. Check keyboard selection and reopen Setup offline.
+
+Verified in Chromium. The native picker check on physical phones is pending for release. See the [manual release checks](../plan.md#manual-release-checks).

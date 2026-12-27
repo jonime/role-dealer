@@ -141,7 +141,9 @@ export default function App() {
                 const playerCount = setupChanged.current ? setup.playerCount : undefined
                 changeSetup({ ...loadSetup(undefined, event.target.value, playerCount), names: setup.names })
               }}>
-                {gamesByName.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+                {gamesByName.map(({ id, name, minPlayers, maxPlayers }) => (
+                  <option key={id} value={id}>{name} ({minPlayers}–{maxPlayers})</option>
+                ))}
               </select>
             </label>
           )}

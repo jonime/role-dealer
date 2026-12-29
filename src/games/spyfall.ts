@@ -1,7 +1,13 @@
 import type { Game, Role } from './types'
 
-const spy: Role = { id: 'spy', name: 'Spy' }
-const local: Role = { id: 'local', name: 'Local' }
+const spy: Role = {
+  id: 'spy', name: 'Spy',
+  description: 'Blend in by asking and answering questions about the setting.',
+}
+const local: Role = {
+  id: 'local', name: 'Local',
+  description: 'Ask questions to spot the Spy without giving away the location.',
+}
 const minPlayers = 4
 const maxPlayers = 8
 

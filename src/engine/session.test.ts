@@ -3,8 +3,8 @@ import type { Seat } from '../games/types'
 import { currentSeat, initialSession, revealSeat, startSession, transition } from './session'
 
 const seats: Seat[] = [
-  { number: 1, name: 'Alex', role: { id: 'a', name: 'A', alignment: 'Good' } },
-  { number: 2, name: 'Sam', role: { id: 'b', name: 'B', alignment: 'Evil' } },
+  { number: 1, name: 'Alex', role: { id: 'a', name: 'A', alignment: 'Good', description: 'Help Good.' } },
+  { number: 2, name: 'Sam', role: { id: 'b', name: 'B', alignment: 'Evil', description: 'Help Evil.' } },
 ]
 
 describe('RD-06–RD-09 and RD-11 session', () => {

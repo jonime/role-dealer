@@ -1,7 +1,13 @@
 import type { Game, Role } from './types'
 
-const member: Role = { id: 'member', name: 'Resistance member', alignment: 'Resistance' }
-const spy: Role = { id: 'spy', name: 'Spy', alignment: 'Spies' }
+const member: Role = {
+  id: 'member', name: 'Resistance member', alignment: 'Resistance',
+  description: 'Work with the Resistance to put trustworthy players on missions and succeed three times.',
+}
+const spy: Role = {
+  id: 'spy', name: 'Spy', alignment: 'Spies',
+  description: 'Blend in with the Resistance and try to make three missions fail.',
+}
 const spyCounts = [2, 2, 3, 3, 3, 4]
 const minPlayers = 5
 const maxPlayers = 10

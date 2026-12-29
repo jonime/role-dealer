@@ -74,6 +74,7 @@ Select game → Configure → Deal → Pass to player
 
 **Private reveal**
 - Show the current player's role, relevant team alignment and only the information the rules permit this player to know. Show the current player's name above the role card and use names for known players in the card. Use seat numbers for unnamed players and to distinguish shared names.
+- Put a one-sentence reminder of the role's goal or ability under its name, above any clues.
 - Use concise, original wording; do not reproduce commercial cards, artwork, logos, narration or rulebook text.
 - A single activation of Hide & pass removes the private content before moving to the next player. Place it lower than the reveal control in the normal flow.
 - On interruption (app hidden or phone locked), hide private content and require an explicit reveal again.
@@ -222,9 +223,10 @@ Local-only role dealing protects against accidental exposure in normal use; it i
 - Check that Setup and the landing page list games in the same alphabetical order. Reopen Setup offline and check that the previously selected game, seat count and roster are restored.
 - On a small Android phone and iPhone, check that the full game title, seat range and any moderator suffix fit in the closed Game selector and appear in the open native picker. Check that the additional moderator note is readable for Mafia and Werewolf and disappears when switching to Spyfall.
 - Verify that the handoff page, previous screen, interruption and reload do not accidentally reveal private information.
+- On a small phone, check that the role reminder and any clues are easy to scan and disappear when you tap **Hide & pass**.
 - After a deal, verify that **All roles** shows team names for The Resistance and role names alongside teams for Avalon, Secret Hitler, Werewolf and Mafia.
 - For Werewolf, verify the moderator note and role composition at 8, 9 and 10 seats. Complete an offline handoff, check that each player sees only their own role and team, and confirm the moderator can start the first night from **Ready to play** with the phone put aside.
-- For Spyfall, use airplane mode after caching the app on a phone. Compare the 18 possible locations on Setup and **Ready to play**, interrupt and reopen a Local’s reveal, and check that the Spy’s card has only the role and prompt. Open the protected review and verify the location appears once alongside the seat assignments.
+- For Spyfall, use airplane mode after caching the app on a phone. Compare the 18 possible locations on Setup and **Ready to play**, interrupt and reopen a Local’s reveal, and check that the Spy’s card keeps the location hidden. Open the protected review and verify the location appears once alongside the seat assignments.
 - For Mafia, cache the app on a phone and run an eight-seat deal in airplane mode. Interrupt a private reveal and check that it hides without advancing. Confirm the moderator can start the first night with the phone put aside and that the protected review shows eight assignments.
 - Verify keyboard navigation and readable contrast; no horizontal overflow on the smallest supported view.
 - Install/open the app as a PWA where supported, then complete a new deal while offline after the initial cache is ready.

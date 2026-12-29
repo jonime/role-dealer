@@ -1,9 +1,21 @@
 import type { Game, Role } from './types'
 
-const mafiaMember: Role = { id: 'mafia', name: 'Mafia', alignment: 'Mafia team' }
-const detective: Role = { id: 'detective', name: 'Detective', alignment: 'Town' }
-const doctor: Role = { id: 'doctor', name: 'Doctor', alignment: 'Town' }
-const citizen: Role = { id: 'citizen', name: 'Citizen', alignment: 'Town' }
+const mafiaMember: Role = {
+  id: 'mafia', name: 'Mafia', alignment: 'Mafia team',
+  description: 'Choose a Town player to target each night and blend in during the day.',
+}
+const detective: Role = {
+  id: 'detective', name: 'Detective', alignment: 'Town',
+  description: 'Each night, ask the moderator whether one other player is Mafia.',
+}
+const doctor: Role = {
+  id: 'doctor', name: 'Doctor', alignment: 'Town',
+  description: 'Each night, choose one other player to protect from the Mafia.',
+}
+const citizen: Role = {
+  id: 'citizen', name: 'Citizen', alignment: 'Town',
+  description: 'Use daytime discussion and voting to find and eliminate the Mafia.',
+}
 const minPlayers = 8
 const maxPlayers = 10
 

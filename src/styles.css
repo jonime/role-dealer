@@ -138,6 +138,11 @@ summary small { margin-inline-start: .4rem; }
 .progress { color: var(--gold); font-weight: 650; }
 .private-card { border-color: #8d739e; gap: .7rem; }
 .private-card h1 { font-size: clamp(1.85rem, 7vw, 2.6rem); }
+.role-clues {
+  border-top: 1px solid var(--line);
+  gap: .55rem;
+  padding-top: .7rem;
+}
 .alignment { font-weight: 750; color: var(--gold); }
 .knowledge { margin: 0; padding-inline-start: 1.25rem; }
 .knowledge li + li { margin-top: .3rem; }

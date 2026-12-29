@@ -152,10 +152,13 @@ test('the private reveal uses names and numbers only where needed', async ({ pag
   await confirmReveal(page)
   const roleCard = page.locator('[data-private]')
   await expect(roleCard.getByRole('heading', { name: 'Merlin' })).toBeVisible()
+  const reminder = page.getByText('Guide Good to successful quests without letting the Assassin figure out who you are.', { exact: true })
+  await expect(reminder).toBeVisible()
   await expect(page.getByText('Ohto', { exact: true })).toBeVisible()
   await expect(page.getByText('Player 1 of 7', { exact: false })).toHaveCount(0)
   await expect(roleCard.getByRole('listitem')).toHaveText(['Pete', 'Player 6 · Pate', 'Player 7'])
   await page.getByRole('button', { name: 'Hide & pass' }).tap()
+  await expect(reminder).toHaveCount(0)
   await confirmReveal(page)
   await expect(page.getByText('Player 2 of 7 · Pate', { exact: true })).toBeVisible()
 })
@@ -464,7 +467,13 @@ test('Mafia deals only to seated players and keeps assignments private offline',
   await page.getByRole('button', { name: 'Deal roles' }).tap()
 
   const card = page.locator('[data-private]')
-  const roles = ['Mafia', 'Citizen', 'Detective', 'Doctor', 'Citizen', 'Citizen', 'Citizen', 'Mafia']
+  const roles = ['Mafia', 'Citizen', 'Detective', 'Doctor', 'Citizen', 'Citizen', 'Citizen', 'Mafia'] as const
+  const reminders = {
+    Mafia: 'Choose a Town player to target each night and blend in during the day.',
+    Citizen: 'Use daytime discussion and voting to find and eliminate the Mafia.',
+    Detective: 'Each night, ask the moderator whether one other player is Mafia.',
+    Doctor: 'Each night, choose one other player to protect from the Mafia.',
+  }
   for (const [index, role] of roles.entries()) {
     const progress = page.getByText(`Player ${index + 1} of 8`, { exact: true })
     await expect(progress).toBeVisible()
@@ -481,7 +490,7 @@ test('Mafia deals only to seated players and keeps assignments private offline',
       await confirmReveal(page)
     }
     const team = role === 'Mafia' ? 'Mafia team' : 'Town'
-    await expect(card.locator(':scope > *')).toHaveText([team, role])
+    await expect(card.locator(':scope > *')).toHaveText([team, role, reminders[role]])
     await expect(card.getByRole('heading', { name: role, exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Hide & pass' }).tap()
   }

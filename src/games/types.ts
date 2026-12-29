@@ -8,6 +8,7 @@ export type Setup = {
 export type Role = {
   id: string
   name: string
+  description: string
   alignment?: string
 }
 

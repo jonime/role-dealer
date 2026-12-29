@@ -16,7 +16,7 @@ Show the composition publicly. Deal exactly one role per seat. Only these three 
 
 ## What does each player see?
 
-At every player count, each private reveal shows only the player's own role and team. Werewolves belong to the wolf team. The Seer and Villagers belong to the village team. Even Werewolves see no other player’s identity on the phone.
+At every player count, each private reveal shows the player's own role, team and a short role reminder. Werewolves belong to the wolf team. The Seer and Villagers belong to the village team. Even Werewolves see no other player’s identity on the phone.
 
 Use the [standard private handoff](plan.md#4-functional-specification). After the last player hides their role, put the phone aside at **Ready to play**. Save the existing all-role review for the end of the game. There is no separate moderator view.
 

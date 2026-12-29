@@ -1,8 +1,17 @@
 import type { Game, Role } from './types'
 
-const liberal: Role = { id: 'liberal', name: 'Liberal', alignment: 'Liberal Party' }
-const fascist: Role = { id: 'fascist', name: 'Fascist', alignment: 'Fascist Party' }
-const hitler: Role = { id: 'hitler', name: 'Hitler', alignment: fascist.alignment }
+const liberal: Role = {
+  id: 'liberal', name: 'Liberal', alignment: 'Liberal Party',
+  description: 'Win by enacting five Liberal policies or by executing Hitler.',
+}
+const fascist: Role = {
+  id: 'fascist', name: 'Fascist', alignment: 'Fascist Party',
+  description: 'Enact six Fascist policies or get Hitler elected Chancellor after three are in place.',
+}
+const hitler: Role = {
+  id: 'hitler', name: 'Hitler', alignment: fascist.alignment,
+  description: 'Keep your identity secret and become Chancellor once three Fascist policies are in place.',
+}
 const fascistCounts = [1, 1, 2, 2, 3, 3]
 const minPlayers = 5
 const maxPlayers = 10

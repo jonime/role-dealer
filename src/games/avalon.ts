@@ -1,14 +1,38 @@
 import type { Game, PrivateInfo, Role, Seat } from './types'
 
 const roles = {
-  merlin: { id: 'merlin', name: 'Merlin', alignment: 'Good' },
-  servant: { id: 'servant', name: 'Loyal Servant of Arthur', alignment: 'Good' },
-  percival: { id: 'percival', name: 'Percival', alignment: 'Good' },
-  assassin: { id: 'assassin', name: 'Assassin', alignment: 'Evil' },
-  minion: { id: 'minion', name: 'Minion of Mordred', alignment: 'Evil' },
-  morgana: { id: 'morgana', name: 'Morgana', alignment: 'Evil' },
-  mordred: { id: 'mordred', name: 'Mordred', alignment: 'Evil' },
-  oberon: { id: 'oberon', name: 'Oberon', alignment: 'Evil' },
+  merlin: {
+    id: 'merlin', name: 'Merlin', alignment: 'Good',
+    description: 'Guide Good to successful quests without letting the Assassin figure out who you are.',
+  },
+  servant: {
+    id: 'servant', name: 'Loyal Servant of Arthur', alignment: 'Good',
+    description: 'Work with Good to choose trustworthy quest teams.',
+  },
+  percival: {
+    id: 'percival', name: 'Percival', alignment: 'Good',
+    description: 'Use your clue to identify Merlin and help keep their identity secret.',
+  },
+  assassin: {
+    id: 'assassin', name: 'Assassin', alignment: 'Evil',
+    description: 'If Good completes three quests, identify Merlin to steal the win for Evil.',
+  },
+  minion: {
+    id: 'minion', name: 'Minion of Mordred', alignment: 'Evil',
+    description: 'Blend in with Good and sabotage quests when you get the chance.',
+  },
+  morgana: {
+    id: 'morgana', name: 'Morgana', alignment: 'Evil',
+    description: 'If Percival is in play, they see you as a possible Merlin.',
+  },
+  mordred: {
+    id: 'mordred', name: 'Mordred', alignment: 'Evil',
+    description: 'Merlin cannot see you, so use that cover to get onto quests and sabotage them.',
+  },
+  oberon: {
+    id: 'oberon', name: 'Oberon', alignment: 'Evil',
+    description: 'Sabotage quests without knowing your fellow Evil players, who also do not know you.',
+  },
 } satisfies Record<string, Role>
 
 const options = [

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { Game, Role } from '../games/types'
 import { deal } from './deal'
 
-const good = { id: 'one', name: 'One', alignment: 'Good' }
-const evil = { id: 'two', name: 'Two', alignment: 'Evil' }
+const good = { id: 'one', name: 'One', alignment: 'Good', description: 'Help Good.' }
+const evil = { id: 'two', name: 'Two', alignment: 'Evil', description: 'Help Evil.' }
 const setup = { gameId: 'test', playerCount: 3, names: ['  Alex ', '', 'Alex'], options: [] }
 const game: Game = {
   id: 'test',

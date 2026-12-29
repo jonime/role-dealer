@@ -15,7 +15,8 @@ describe('Werewolf setup', () => {
     expect(seats.map(({ name }) => name)).toEqual(names)
     const wolf = { id: 'werewolf', name: 'Werewolf', alignment: 'Wolf team' }
     const villager = { id: 'villager', name: 'Villager', alignment: 'Village team' }
-    expect(seats.map(({ role }) => role).sort((a, b) => a.id.localeCompare(b.id))).toEqual([
+    expect(seats.map(({ role: { id, name, alignment } }) => ({ id, name, alignment }))
+      .sort((a, b) => a.id.localeCompare(b.id))).toEqual([
       { id: 'seer', name: 'Seer', alignment: 'Village team' },
       ...Array(villagers).fill(villager),
       wolf,

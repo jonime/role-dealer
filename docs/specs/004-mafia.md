@@ -20,7 +20,7 @@ Count seated players only. Require **one additional moderator** who receives no 
 | 9 | 2 | 1 | 1 | 5 | 10 |
 | 10 | 2 | 1 | 1 | 6 | 11 |
 
-Shuffle one role per seat. Each [private reveal](../plan.md#4-functional-specification) shows only the player's role and team. Mafia belong to the Mafia team. The Detective, Doctor and Citizens belong to Town. Neither Mafia member sees their partner on the phone.
+Shuffle one role per seat. Each [private reveal](../plan.md#4-functional-specification) shows the player's role, team and a short role reminder. Mafia belong to the Mafia team. The Detective, Doctor and Citizens belong to Town. Neither Mafia member sees their partner on the phone.
 
 ### Moderator handoff
 

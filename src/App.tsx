@@ -265,15 +265,20 @@ export default function App() {
           <div className="panel private-card stack" data-private>
             {revealed.role.alignment && <p className="alignment">{revealed.role.alignment}</p>}
             <h1 tabIndex={-1} ref={heading}>{revealed.role.name}</h1>
-            {info.message && <p>{info.message}</p>}
-            {info.players.length > 0 && (
-              <ul className="knowledge">
-                {info.players.map((player) => (
-                  <li key={player.number}>
-                    {revealPlayerLabel(player)}{player.roleName && ` · ${player.roleName}`}
-                  </li>
-                ))}
-              </ul>
+            <p>{revealed.role.description}</p>
+            {(info.message || info.players.length > 0) && (
+              <div className="role-clues stack">
+                {info.message && <p>{info.message}</p>}
+                {info.players.length > 0 && (
+                  <ul className="knowledge">
+                    {info.players.map((player) => (
+                      <li key={player.number}>
+                        {revealPlayerLabel(player)}{player.roleName && ` · ${player.roleName}`}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             )}
           </div>
           <button className="primary hide-pass" onClick={() => send('advance')}>Hide &amp; pass</button>

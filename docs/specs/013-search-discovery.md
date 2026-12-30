@@ -31,7 +31,7 @@ Keep the cards short and preserve official links. Answer the setup question for 
 | [Secret Hitler](../secret-hitler.md) | 5–10 players. Each player sees only the identities allowed at that count. |
 | [Spyfall](003-spyfall.md) | 4–8 players. Deal one Spy and a shared location for Locals. No occupations. |
 | [The Resistance](../resistance.md) | 5–10 players. Assign Resistance members and Spies and show Spies their teammates. |
-| [Werewolf](../werewolf.md) | 8–10 seated players plus a moderator. Explain when the moderator gets the phone. |
+| [Werewolf](../werewolf.md) | 8–10 seated players plus a moderator. The moderator gets no role and runs the night in person. |
 
 Give Setup a distinct title (“Deal roles – Role Dealer”), description and self-canonical at https://roledealer.app/play/. Keep the README shortcut and installed launch behavior. Use the homepage for discovery links. Leave Privacy alone. With three linked pages, defer a [sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview) unless discovery proves difficult. Avoid six near-identical game pages.
 

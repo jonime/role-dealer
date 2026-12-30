@@ -26,10 +26,10 @@
       }
     </script>
     <script type="module">
-      import { trackPageView } from '/src/analytics.ts'
+      import { localizePage } from '/src/i18n/static-page.ts'
 
       if (!window.matchMedia('(display-mode: standalone)').matches && !navigator.standalone) {
-        trackPageView('/')
+        localizePage('/')
       }
     </script>
   </head>
@@ -39,54 +39,58 @@
         <img src="%BASE_URL%icons/dealer-192.png" alt="" width="42" height="42" />
         <span>Role Dealer</span>
       </header>
+      <label class="language-picker" data-language-picker hidden>
+        <span data-text="language">Language</span>
+        <select></select>
+      </label>
       <section class="landing-hero">
         <div class="landing-intro">
-          <h1>Deal secret roles on one phone.</h1>
-          <p>Choose a social deduction game and pass the phone around. Everyone can privately see their role and what they know before the game starts.</p>
-          <a class="landing-cta" href="%BASE_URL%play/">Start playing</a>
+          <h1 data-text="homeHeading">Deal secret roles on one phone.</h1>
+          <p data-text="homeIntro">Choose a social deduction game and pass the phone around. Everyone can privately see their role and what they know before the game starts.</p>
+          <a class="landing-cta" href="%BASE_URL%play/" data-text="start">Start playing</a>
         </div>
         <img class="landing-cards" src="%BASE_URL%icons/dealer-512.png" alt="" width="260" height="260" />
       </section>
       <section class="landing-games" aria-labelledby="games-heading">
-        <h2 id="games-heading">Supported games</h2>
+        <h2 id="games-heading" data-text="supportedGames">Supported games</h2>
         <div class="landing-game-list">
           <article class="panel">
             <h3>Avalon</h3>
-            <p>King Arthur’s loyal servants go on quests while Mordred’s allies try to sabotage them and unmask Merlin.</p>
-            <a href="https://indieboardsandcards.com/our-games/the-resistance-avalon/" aria-label="Official game page for Avalon">Official game page</a>
+            <p data-text="homeAvalon">King Arthur’s loyal servants go on quests while Mordred’s allies try to sabotage them and unmask Merlin.</p>
+            <a href="https://indieboardsandcards.com/our-games/the-resistance-avalon/" aria-label="Official game page for Avalon" data-label="officialAvalon" data-text="official">Official game page</a>
           </article>
           <article class="panel">
             <h3>Mafia</h3>
-            <p>The Town tries to find the hidden Mafia. Play with 8–10 seated players and one additional moderator.</p>
+            <p data-text="homeMafia">The Town tries to find the hidden Mafia. Play with 8–10 seated players and one additional moderator.</p>
           </article>
           <article class="panel">
             <h3>Secret Hitler</h3>
-            <p>Liberals try to pass their policies while Fascists work to get Hitler elected Chancellor.</p>
-            <a href="https://www.secrethitler.com/" aria-label="Official game page for Secret Hitler">Official game page</a>
+            <p data-text="homeSecretHitler">Liberals try to pass their policies while Fascists work to get Hitler elected Chancellor.</p>
+            <a href="https://www.secrethitler.com/" aria-label="Official game page for Secret Hitler" data-label="officialSecretHitler" data-text="official">Official game page</a>
           </article>
           <article class="panel">
             <h3>Spyfall</h3>
-            <p>Locals share a secret location. The Spy tries to work it out while blending in. Play with 4–8 players.</p>
+            <p data-text="homeSpyfall">Locals share a secret location. The Spy tries to work it out while blending in. Play with 4–8 players.</p>
           </article>
           <article class="panel">
             <h3>The Resistance</h3>
-            <p>Rebels carry out missions while undercover spies try to sabotage them.</p>
-            <a href="https://indieboardsandcards.com/our-games/the-resistance/" aria-label="Official game page for The Resistance">Official game page</a>
+            <p data-text="homeResistance">Rebels carry out missions while undercover spies try to sabotage them.</p>
+            <a href="https://indieboardsandcards.com/our-games/the-resistance/" aria-label="Official game page for The Resistance" data-label="officialResistance" data-text="official">Official game page</a>
           </article>
           <article class="panel">
             <h3>Werewolf</h3>
-            <p>The village tries to find the hidden Werewolves. Play with 8–10 seated players and one additional moderator.</p>
-            <a href="https://www.eblong.com/zarf/werewolf.html">Andrew Plotkin’s Werewolf rules</a>
+            <p data-text="homeWerewolf">The village tries to find the hidden Werewolves. Play with 8–10 seated players and one additional moderator.</p>
+            <a href="https://www.eblong.com/zarf/werewolf.html" data-text="werewolfRules">Andrew Plotkin’s Werewolf rules</a>
           </article>
         </div>
       </section>
       <section class="landing-details" aria-labelledby="offline-heading">
-        <h2 id="offline-heading">Play offline</h2>
-        <p>Open Setup once online so the app can cache what it needs. You can play offline after that. Player names stay on your device.</p>
+        <h2 id="offline-heading" data-text="offline">Play offline</h2>
+        <p data-text="offlineDetails">Open Setup once online so the app can cache what it needs. You can play offline after that. Player names stay on your device.</p>
       </section>
       <footer class="landing-footer">
-        <a href="%BASE_URL%privacy/">Privacy</a>
-        <a href="https://github.com/jonime/role-dealer">Role Dealer on GitHub</a>
+        <a href="%BASE_URL%privacy/" data-text="privacy">Privacy</a>
+        <a href="https://github.com/jonime/role-dealer" data-text="github">Role Dealer on GitHub</a>
       </footer>
     </main>
   </body>

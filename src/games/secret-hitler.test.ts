@@ -12,7 +12,7 @@ describe('Secret Hitler setup', () => {
     [10, 6, 3, false],
   ])('deals the correct roles and private knowledge for %i players', (playerCount, liberals, fascists, hitlerKnows) => {
     const configuration = secretHitler.configure({ ...secretHitler.defaultSetup, playerCount })
-    if ('error' in configuration) throw new Error(configuration.error)
+    if ('error' in configuration) throw new Error('Expected a valid configuration')
 
     expect(configuration.roles).toHaveLength(playerCount)
     expect(configuration.roles.filter(({ id }) => id === 'liberal')).toHaveLength(liberals)
@@ -28,17 +28,17 @@ describe('Secret Hitler setup', () => {
     }))
     const [hitler, ...others] = seats
     const fascistSeats = others.slice(liberals)
-    const fascistInfo = fascistSeats.map(({ number, name }) => ({ number, name, roleName: 'Fascist' }))
-    const hitlerInfo = { number: hitler.number, name: hitler.name, roleName: 'Hitler' }
+    const fascistInfo = fascistSeats.map(({ number, name }) => ({ number, name, roleName: 'role.secret-hitler.fascist' }))
+    const hitlerInfo = { number: hitler.number, name: hitler.name, roleName: 'role.secret-hitler.hitler' }
 
-    expect(hitler.role.alignment).toBe('Fascist Party')
+    expect(hitler.role.alignment).toBe('team.fascists')
     expect(secretHitler.knowledge(seats, hitler).players).toEqual(hitlerKnows ? fascistInfo : [])
     for (const liberal of others.slice(0, liberals)) {
-      expect(liberal.role.alignment).toBe('Liberal Party')
+      expect(liberal.role.alignment).toBe('team.liberals')
       expect(secretHitler.knowledge(seats, liberal).players).toEqual([])
     }
     for (const fascist of fascistSeats) {
-      expect(fascist.role.alignment).toBe('Fascist Party')
+      expect(fascist.role.alignment).toBe('team.fascists')
       expect(secretHitler.knowledge(seats, fascist).players).toEqual([
         hitlerInfo,
         ...fascistInfo.filter(({ number }) => number !== fascist.number),

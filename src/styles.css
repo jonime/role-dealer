@@ -210,3 +210,14 @@ summary small { margin-inline-start: .4rem; }
 }
 
 .privacy a { color: var(--gold); }
+
+.language-picker {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: .55rem;
+  font-weight: 650;
+}
+.language-picker[data-language-picker] { margin-block-end: 1rem; }
+.field select { max-inline-size: 100%; }
+.language-picker[hidden] { display: none; }

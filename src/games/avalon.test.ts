@@ -12,26 +12,26 @@ describe('Avalon composition and dealing (RD-01–RD-05)', () => {
     (count, good, evil) => {
       const seats = deal(avalon, setup(count), () => 0).seats
       expect(seats.map(({ number }) => number)).toEqual(Array.from({ length: count }, (_, i) => i + 1))
-      expect(seats.filter(({ role }) => role.alignment === 'Good')).toHaveLength(good)
-      expect(seats.filter(({ role }) => role.alignment === 'Evil')).toHaveLength(evil)
+      expect(seats.filter(({ role }) => role.alignment === 'team.good')).toHaveLength(good)
+      expect(seats.filter(({ role }) => role.alignment === 'team.evil')).toHaveLength(evil)
       expect(seats.filter(({ role }) => role.id === 'merlin')).toHaveLength(1)
       expect(seats.filter(({ role }) => role.id === 'assassin')).toHaveLength(1)
     },
   )
 
   it.each([4, 11, 5.5, NaN])('rejects invalid counts (%s)', (count) => {
-    expect(avalon.configure(setup(count))).toEqual({ error: expect.stringMatching(/5 and 10/) })
+    expect(avalon.configure(setup(count))).toEqual({ error: 'count5to10' })
   })
 
   it('rejects unknown, repeated and over-capacity options', () => {
     expect(avalon.configure(setup(10, ['unknown']))).toHaveProperty('error')
     expect(avalon.configure(setup(10, ['mordred', 'mordred']))).toHaveProperty('error')
-    expect(avalon.configure(setup(6, ['mordred', 'oberon']))).toEqual({ error: expect.stringMatching(/Evil/) })
+    expect(avalon.configure(setup(6, ['mordred', 'oberon']))).toEqual({ error: { key: 'evilCapacity', values: { evilCount: 2, playerCount: 6 } } })
   })
 
   it('requires Mordred or Morgana with five-player Percival', () => {
     for (const options of [['percival'], ['percival', 'oberon']]) {
-      expect(avalon.configure(setup(5, options))).toEqual({ error: expect.stringMatching(/Percival/) })
+      expect(avalon.configure(setup(5, options))).toEqual({ error: 'percivalRequires' })
     }
     for (const role of ['mordred', 'morgana']) {
       expect(avalon.configure(setup(5, ['percival', role]))).toHaveProperty('roles')
@@ -65,7 +65,7 @@ describe('Avalon private knowledge (RD-05)', () => {
     const seats = base()
     const byRole = (id: string) => seats.find(({ role }) => role.id === id)!
     expect(avalon.knowledge(seats, byRole('percival'))).toEqual({
-      message: 'This player is Merlin.',
+      message: 'percivalOne',
       players: [{ name: byRole('merlin').name, number: byRole('merlin').number }],
     })
     expect(avalon.knowledge(seats, byRole('minion')).players).toEqual([
@@ -78,7 +78,7 @@ describe('Avalon private knowledge (RD-05)', () => {
     const seats = [...allOptions()].reverse()
     const player = seats.find(({ role }) => role.id === 'percival')!
     const candidates = avalon.knowledge(seats, player)
-    expect(candidates.message).toMatch(/one is merlin.*other is morgana/i)
+    expect(candidates.message).toBe('percivalTwo')
     expect(candidates.players.map(({ number }) => number)).toEqual(
       seats.filter(({ role }) => ['merlin', 'morgana'].includes(role.id))
         .map(({ number }) => number).sort((a, b) => a - b),

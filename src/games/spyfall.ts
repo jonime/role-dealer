@@ -1,12 +1,12 @@
 import type { Game, Role } from './types'
 
 const spy: Role = {
-  id: 'spy', name: 'Spy',
-  description: 'Blend in by asking and answering questions about the setting.',
+  id: 'spy', name: 'role.spyfall.spy',
+  description: 'role.spyfall.spy.description',
 }
 const local: Role = {
-  id: 'local', name: 'Local',
-  description: 'Ask questions to spot the Spy without giving away the location.',
+  id: 'local', name: 'role.spyfall.local',
+  description: 'role.spyfall.local.description',
 }
 const minPlayers = 4
 const maxPlayers = 8
@@ -14,14 +14,14 @@ const maxPlayers = 8
 export const spyfall: Game = {
   id: 'spyfall',
   name: 'Spyfall',
-  handoffNote: 'Ask each other questions about the setting. The Spy tries to guess the location while Locals try to identify the Spy.',
+  handoffNote: 'spyfallHandoff',
   locations: [
-    'Alpaca farm', 'Bicycle workshop', 'Butterfly garden',
-    'Candle studio', 'Chess café', 'Community orchard',
-    'Fossil dig', 'Glassblowing studio', 'Ice maze',
-    'Kite festival', 'Lighthouse', 'Model train exhibition',
-    'Pottery class', 'Puppet theatre', 'Rooftop greenhouse',
-    'Skate park', 'Stargazing camp', 'Whale watching boat',
+    'place.alpaca-farm', 'place.bicycle-workshop', 'place.butterfly-garden',
+    'place.candle-studio', 'place.chess-cafe', 'place.community-orchard',
+    'place.fossil-dig', 'place.glassblowing-studio', 'place.ice-maze',
+    'place.kite-festival', 'place.lighthouse', 'place.model-train-exhibition',
+    'place.pottery-class', 'place.puppet-theatre', 'place.rooftop-greenhouse',
+    'place.skate-park', 'place.stargazing-camp', 'place.whale-watching-boat',
   ],
   minPlayers,
   maxPlayers,
@@ -29,15 +29,15 @@ export const spyfall: Game = {
   options: [],
   configure({ playerCount, options }) {
     if (!Number.isInteger(playerCount) || playerCount < minPlayers || playerCount > maxPlayers) {
-      return { error: 'Choose between 4 and 8 players.' }
+      return { error: 'count4to8' }
     }
-    if (options.length > 0) return { error: 'Spyfall uses a fixed role setup.' }
+    if (options.length > 0) return { error: 'fixedSpyfall' }
 
     return { roles: [spy, ...Array<Role>(playerCount - 1).fill(local)] }
   },
   knowledge(_seats, player, location) {
     return {
-      message: player.role.id === spy.id ? 'Try to work out the location.' : `Location: ${location}`,
+      message: player.role.id === spy.id || !location ? 'spyClue' : { key: 'location', place: location },
       players: [],
     }
   },

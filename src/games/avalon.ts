@@ -1,52 +1,53 @@
+import type { StaticKey } from '../i18n/translate'
 import type { Game, PrivateInfo, Role, Seat } from './types'
 
 const roles = {
   merlin: {
-    id: 'merlin', name: 'Merlin', alignment: 'Good',
-    description: 'Guide Good to successful quests without letting the Assassin figure out who you are.',
+    id: 'merlin', name: 'role.avalon.merlin', alignment: 'team.good',
+    description: 'role.avalon.merlin.description',
   },
   servant: {
-    id: 'servant', name: 'Loyal Servant of Arthur', alignment: 'Good',
-    description: 'Work with Good to choose trustworthy quest teams.',
+    id: 'servant', name: 'role.avalon.servant', alignment: 'team.good',
+    description: 'role.avalon.servant.description',
   },
   percival: {
-    id: 'percival', name: 'Percival', alignment: 'Good',
-    description: 'Use your clue to identify Merlin and help keep their identity secret.',
+    id: 'percival', name: 'role.avalon.percival', alignment: 'team.good',
+    description: 'role.avalon.percival.description',
   },
   assassin: {
-    id: 'assassin', name: 'Assassin', alignment: 'Evil',
-    description: 'If Good completes three quests, identify Merlin to steal the win for Evil.',
+    id: 'assassin', name: 'role.avalon.assassin', alignment: 'team.evil',
+    description: 'role.avalon.assassin.description',
   },
   minion: {
-    id: 'minion', name: 'Minion of Mordred', alignment: 'Evil',
-    description: 'Blend in with Good and sabotage quests when you get the chance.',
+    id: 'minion', name: 'role.avalon.minion', alignment: 'team.evil',
+    description: 'role.avalon.minion.description',
   },
   morgana: {
-    id: 'morgana', name: 'Morgana', alignment: 'Evil',
-    description: 'If Percival is in play, they see you as a possible Merlin.',
+    id: 'morgana', name: 'role.avalon.morgana', alignment: 'team.evil',
+    description: 'role.avalon.morgana.description',
   },
   mordred: {
-    id: 'mordred', name: 'Mordred', alignment: 'Evil',
-    description: 'Merlin cannot see you, so use that cover to get onto quests and sabotage them.',
+    id: 'mordred', name: 'role.avalon.mordred', alignment: 'team.evil',
+    description: 'role.avalon.mordred.description',
   },
   oberon: {
-    id: 'oberon', name: 'Oberon', alignment: 'Evil',
-    description: 'Sabotage quests without knowing your fellow Evil players, who also do not know you.',
+    id: 'oberon', name: 'role.avalon.oberon', alignment: 'team.evil',
+    description: 'role.avalon.oberon.description',
   },
 } satisfies Record<string, Role>
 
 const options = [
-  { ...roles.percival, description: 'Sees who could be Merlin.' },
-  { ...roles.morgana, description: 'Appears as a Merlin candidate to Percival.' },
-  { ...roles.mordred, description: 'Hidden from Merlin.' },
-  { ...roles.oberon, description: 'Hidden from the other Evil players.' },
-]
+  { ...roles.percival, description: 'option.percival' },
+  { ...roles.morgana, description: 'option.morgana' },
+  { ...roles.mordred, description: 'option.mordred' },
+  { ...roles.oberon, description: 'option.oberon' },
+] satisfies readonly Role[]
 
 const goodSeats = [3, 4, 4, 5, 6, 6]
 const minPlayers = 5
 const maxPlayers = 10
 
-function privateInfo(message: string, seats: readonly Seat[] = []): PrivateInfo {
+function privateInfo(message: StaticKey, seats: readonly Seat[] = []): PrivateInfo {
   return {
     message,
     players: seats.map(({ number, name }) => ({ number, name })).sort((a, b) => a.number - b.number),
@@ -61,30 +62,30 @@ export const avalon: Game = {
   defaultSetup: { gameId: 'avalon', playerCount: minPlayers, names: [], options: [] },
   options,
   presets: [
-    { id: 'beginner', name: 'Beginner', options: [], description: 'Learn the basics with Merlin and the Assassin.' },
-    { id: 'intermediate', name: 'Intermediate', options: ['percival', 'morgana'], description: 'Percival sees two candidates for Merlin.' },
-    { id: 'advanced', name: 'Advanced', options: ['percival', 'morgana', 'mordred'], description: 'Mordred is hidden from Merlin.' },
-    { id: 'expert', name: 'Expert', options: ['percival', 'morgana', 'mordred', 'oberon'], description: 'Oberon and the other Evil players cannot identify one another.' },
+    { id: 'beginner', name: 'preset.beginner', options: [], description: 'preset.beginner.description' },
+    { id: 'intermediate', name: 'preset.intermediate', options: ['percival', 'morgana'], description: 'preset.intermediate.description' },
+    { id: 'advanced', name: 'preset.advanced', options: ['percival', 'morgana', 'mordred'], description: 'preset.advanced.description' },
+    { id: 'expert', name: 'preset.expert', options: ['percival', 'morgana', 'mordred', 'oberon'], description: 'preset.expert.description' },
   ],
   configure(setup) {
     const { playerCount } = setup
     if (!Number.isInteger(playerCount) || playerCount < minPlayers || playerCount > maxPlayers) {
-      return { error: 'Choose between 5 and 10 players.' }
+      return { error: 'count5to10' }
     }
 
     const enabled = new Set(setup.options)
     const chosen = options.filter(({ id }) => enabled.has(id))
     if (enabled.size !== setup.options.length || chosen.length !== enabled.size) {
-      return { error: 'Choose each supported optional character at most once.' }
+      return { error: 'uniqueOptions' }
     }
 
-    const good = [roles.merlin, ...chosen.filter(({ alignment }) => alignment === 'Good')]
-    const evil = [roles.assassin, ...chosen.filter(({ alignment }) => alignment === 'Evil')]
+    const good = [roles.merlin, ...chosen.filter(({ alignment }) => alignment === 'team.good')]
+    const evil = [roles.assassin, ...chosen.filter(({ alignment }) => alignment === 'team.evil')]
     const goodCount = goodSeats[playerCount - minPlayers]
     const evilCount = playerCount - goodCount
-    if (evil.length > evilCount) return { error: `Only ${evilCount} Evil roles fit with ${playerCount} players.` }
+    if (evil.length > evilCount) return { error: { key: 'evilCapacity', values: { evilCount, playerCount } } }
     if (playerCount === 5 && enabled.has('percival') && !enabled.has('mordred') && !enabled.has('morgana')) {
-      return { error: 'At 5 players, Percival requires Mordred or Morgana.' }
+      return { error: 'percivalRequires' }
     }
 
     return {
@@ -98,24 +99,24 @@ export const avalon: Game = {
   },
   knowledge(seats, player) {
     if (player.role.id === 'merlin') {
-      return privateInfo('These players are Evil.', seats.filter(({ role }) =>
-        role.alignment === 'Evil' && role.id !== 'mordred',
+      return privateInfo('merlinClue', seats.filter(({ role }) =>
+        role.alignment === 'team.evil' && role.id !== 'mordred',
       ))
     }
     if (player.role.id === 'percival') {
       const candidates = seats.filter(({ role }) => role.id === 'merlin' || role.id === 'morgana')
       return privateInfo(candidates.length === 1
-        ? 'This player is Merlin.'
-        : 'One is Merlin. The other is Morgana.', candidates)
+        ? 'percivalOne'
+        : 'percivalTwo', candidates)
     }
-    if (player.role.alignment === 'Evil' && player.role.id !== 'oberon') {
+    if (player.role.alignment === 'team.evil' && player.role.id !== 'oberon') {
       const allies = seats.filter(({ number, role }) =>
-        number !== player.number && role.alignment === 'Evil' && role.id !== 'oberon',
+        number !== player.number && role.alignment === 'team.evil' && role.id !== 'oberon',
       )
       return allies.length
-        ? privateInfo('These players are also Evil.', allies)
-        : privateInfo('You have no known teammates.')
+        ? privateInfo('evilClue', allies)
+        : privateInfo('noTeammates')
     }
-    return privateInfo('You learn no other players’ identities.')
+    return privateInfo('noIdentities')
   },
 }

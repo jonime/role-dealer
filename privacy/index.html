@@ -4,15 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#16131d" />
-    <meta name="description" content="How Role Dealer stores game settings and counts page views, app opens and deals." />
+    <meta name="description" content="How Role Dealer stores game settings and counts page views, app opens, deals and language choices." />
     <link rel="canonical" href="https://roledealer.app/privacy/" />
     <link rel="icon" href="%BASE_URL%icons/dealer-192.png" />
     <link rel="stylesheet" href="/src/styles.css" />
     <title>Privacy – Role Dealer</title>
     <script type="module">
-      import { trackPageView } from '/src/analytics.ts'
+      import { localizePage } from '/src/i18n/static-page.ts'
 
-      trackPageView('/privacy/')
+      localizePage('/privacy/')
     </script>
   </head>
   <body>
@@ -21,23 +21,29 @@
         <img src="%BASE_URL%icons/dealer-192.png" alt="" width="42" height="42" />
         <span>Role Dealer</span>
       </header>
+      <label class="language-picker" data-language-picker hidden>
+        <span data-text="language">Language</span>
+        <select></select>
+      </label>
       <article class="stack privacy">
-        <h1>Privacy</h1>
+        <h1 data-text="privacy">Privacy</h1>
         <section class="panel stack" aria-labelledby="device-heading">
-          <h2 id="device-heading">What stays on your device</h2>
-          <p>Player names and game settings are saved in your browser for next time. Role assignments stay in memory and are cleared when you reload or start a new deal. Your browser also caches the app so you can play offline.</p>
+          <h2 id="device-heading" data-text="device">What stays on your device</h2>
+          <p data-text="deviceDetails">Player names and game settings are saved in your browser for next time. Role assignments stay in memory and are cleared when you reload or start a new deal. Your browser also caches the app so you can play offline.</p>
+          <p data-text="languagePrivacy">The app saves your language only when you choose it. That choice stays in your browser, separately from your game settings. Until you choose a language, the app uses your browser’s language preferences.</p>
         </section>
         <section class="panel stack" aria-labelledby="analytics-heading">
-          <h2 id="analytics-heading">Usage analytics</h2>
-          <p>When analytics is enabled on roledealer.app, GoatCounter counts views of Home, Setup and Privacy. The play app also sends an event when you open Setup on a fresh page load or successfully deal a game, including which game you dealt.</p>
-          <p>GoatCounter receives your IP address and browser user agent. It can use them to estimate location, infer browser and device type, and count unique visits.</p>
-          <p>Analytics uses no cookies or browser storage. The app respects your browser’s Do Not Track setting and skips analytics while you’re offline.</p>
-          <p><a href="https://www.goatcounter.com/help/privacy" rel="noreferrer">How GoatCounter handles data</a></p>
+          <h2 id="analytics-heading" data-text="analytics">Usage analytics</h2>
+          <p data-text="analyticsDetails">When analytics is enabled on roledealer.app, GoatCounter counts views of Home, Setup and Privacy. The play app also sends an event when you open Setup on a fresh page load or successfully deal a game, including which game you dealt.</p>
+          <p data-text="analyticsLanguage">Each fresh Setup load counts the language Setup first shows. Switching languages on Home, Setup or Privacy counts the language you switch to. The app sends only the applicable language code for these events. It does not send your browser’s language list.</p>
+          <p data-text="collectorData">GoatCounter receives your IP address and browser user agent. It can use them to estimate location, infer browser and device type, and count unique visits.</p>
+          <p data-text="analyticsStorage">Analytics uses no cookies or browser storage. The app respects your browser’s Do Not Track setting and skips analytics while you’re offline.</p>
+          <p><a href="https://www.goatcounter.com/help/privacy" rel="noreferrer" data-text="collectorPrivacy">How GoatCounter handles data</a></p>
         </section>
       </article>
       <footer class="setup-footer">
-        <a href="%BASE_URL%">Home</a>
-        <a href="%BASE_URL%play/">Setup</a>
+        <a href="%BASE_URL%" data-text="home">Home</a>
+        <a href="%BASE_URL%play/" data-text="setup">Setup</a>
       </footer>
     </main>
   </body>

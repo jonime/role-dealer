@@ -19,6 +19,8 @@ Send these custom events from the play app. Use one event name per game so deal 
 
 Use the [registered game ID](../../src/games/registry.ts). Current events are `deal_avalon`, `deal_resistance`, `deal_secret-hitler`, `deal_werewolf`, `deal_spyfall` and `deal_mafia`. Never derive event names from user input.
 
+[Spec 012](012-language-support.md#goatcounter) adds `language_active_en` and `language_active_fi` alongside `app_open`, plus `language_selected_en` and `language_selected_fi` when someone switches languages on Home, Setup or Privacy. Build those names from the registered language codes. These events count opens and switches. Send no browser language lists or language settings as event properties.
+
 Resuming an existing app, returning to Setup, changing games, invalid submissions, failed shuffles, reveals and reviews emit nothing. Send page views explicitly from the three page entry points.
 
 For the selected date range, read event occurrences in GoatCounter. Sum only `deal_*` counts for total deals and compare individual counts for popularity. These are estimates of online activity. One phone can serve a whole group, and a deal says nothing about whether the group finished playing.

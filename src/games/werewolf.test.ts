@@ -13,18 +13,18 @@ describe('Werewolf setup', () => {
 
     expect(seats.map(({ number }) => number)).toEqual(names.map((_, index) => index + 1))
     expect(seats.map(({ name }) => name)).toEqual(names)
-    const wolf = { id: 'werewolf', name: 'Werewolf', alignment: 'Wolf team' }
-    const villager = { id: 'villager', name: 'Villager', alignment: 'Village team' }
+    const wolf = { id: 'werewolf', name: 'role.werewolf.werewolf', alignment: 'team.wolves' }
+    const villager = { id: 'villager', name: 'role.werewolf.villager', alignment: 'team.village' }
     expect(seats.map(({ role: { id, name, alignment } }) => ({ id, name, alignment }))
       .sort((a, b) => a.id.localeCompare(b.id))).toEqual([
-      { id: 'seer', name: 'Seer', alignment: 'Village team' },
+      { id: 'seer', name: 'role.werewolf.seer', alignment: 'team.village' },
       ...Array(villagers).fill(villager),
       wolf,
       wolf,
     ])
     for (const seat of seats) {
       expect(werewolf.knowledge(seats, seat)).toEqual({
-        message: 'You learn no other players’ identities.',
+        message: 'noIdentities',
         players: [],
       })
     }

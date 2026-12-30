@@ -7,7 +7,7 @@ it.each([4, 5, 6, 7, 8])('deals one Spy and %i players in total', (playerCount) 
   expect(seats).toHaveLength(playerCount)
   expect(seats.filter(({ role }) => role.id === 'spy')).toHaveLength(1)
   expect(seats.filter(({ role }) => role.id === 'local')).toHaveLength(playerCount - 1)
-  expect(location).toBe('Alpaca farm')
+  expect(location).toBe('place.alpaca-farm')
 })
 
 it.each([3, 9, 5.5])('rejects %s players', (playerCount) => {

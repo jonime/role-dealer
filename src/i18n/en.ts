@@ -71,6 +71,7 @@ export const en = {
   offline: 'Play offline',
   offlineDetails: 'Open Setup once online so the app can cache what it needs. You can play offline after that. Player names stay on your device.',
   github: 'Role Dealer on GitHub',
+  feedback: 'Give feedback',
   privacyTitle: 'Privacy – Role Dealer',
   device: 'What stays on your device',
   deviceDetails: 'Player names and game settings are saved in your browser for next time. Role assignments stay in memory and are cleared when you reload or start a new deal. Your browser also caches the app so you can play offline.',

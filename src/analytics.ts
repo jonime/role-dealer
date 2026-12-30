@@ -1,4 +1,5 @@
 import { games } from './games/registry'
+import { isLanguage, type Language } from './i18n/translate'
 
 const productionOrigin = 'https://roledealer.app'
 const site = import.meta.env.VITE_ROLE_DEALER_GOATCOUNTER_SITE
@@ -33,10 +34,15 @@ export function trackPageView(url: PagePath) {
   void track(url)
 }
 
-export function trackAppOpen() {
+export function trackAppOpen(language: Language) {
   if (opened) return
   opened = true
   void track('app_open', true)
+  if (isLanguage(language)) void track(`language_active_${language}`, true)
+}
+
+export function trackLanguageSelection(language: Language) {
+  if (isLanguage(language)) void track(`language_selected_${language}`, true)
 }
 
 export function trackDeal(gameId: string) {

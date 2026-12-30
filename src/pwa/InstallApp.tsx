@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+import type { translator } from '../i18n/translate'
+
 interface InstallPromptEvent extends Event {
   prompt(): Promise<unknown>
 }
@@ -10,7 +12,7 @@ function isStandalone(displayMode: MediaQueryList) {
   return displayMode.matches || (navigator as Navigator & { standalone?: boolean }).standalone === true
 }
 
-export default function InstallApp({ show }: { show: boolean }) {
+export default function InstallApp({ show, t }: { show: boolean; t: ReturnType<typeof translator> }) {
   const [standalone, setStandalone] = useState(() => isStandalone(window.matchMedia(standaloneQuery)))
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null)
 
@@ -50,7 +52,7 @@ export default function InstallApp({ show }: { show: boolean }) {
         // The browser allows this event to be used once, during a user gesture.
         void installPrompt.prompt().catch(() => undefined)
       }}>
-        Install app
+        {t('install')}
       </button>
     )
   }
@@ -60,8 +62,8 @@ export default function InstallApp({ show }: { show: boolean }) {
   if (!iPhoneSafari) return null
 
   return (
-    <aside className="panel install-action" aria-label="Install app">
-      <p>To install, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</p>
+    <aside className="panel install-action" aria-label={t('install')}>
+      <p>{t('installSafari')}</p>
     </aside>
   )
 }

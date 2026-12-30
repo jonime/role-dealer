@@ -23,7 +23,7 @@ async function finishHandoffs(page: Page) {
 
 test.use({ serviceWorkers: 'block' })
 
-test('only sends enabled page views, app opens and successful deals with fixed parameters', async ({ context, page, baseURL }, testInfo) => {
+test('only sends enabled page views, opens, language changes and successful deals with fixed parameters', async ({ context, page, baseURL }, testInfo) => {
   test.setTimeout(60_000)
   const outDir = testInfo.outputPath('analytics-build')
   await build({
@@ -60,7 +60,7 @@ test('only sends enabled page views, app opens and successful deals with fixed p
     const path = url.searchParams.get('p')!
     if (url.searchParams.has('e')) {
       expect([...url.searchParams]).toEqual([['p', path], ['e', 'true']])
-      expect(['app_open', ...games.map(({ id }) => `deal_${id}`)]).toContain(path)
+      expect(['app_open', 'language_active_en', 'language_active_fi', 'language_selected_en', 'language_selected_fi', ...games.map(({ id }) => `deal_${id}`)]).toContain(path)
       events.push(path)
     } else {
       expect([...url.searchParams]).toEqual([['p', path]])
@@ -83,6 +83,8 @@ test('only sends enabled page views, app opens and successful deals with fixed p
   try {
     await page.goto(landing)
     await expect(page.getByRole('link', { name: 'Start playing' })).toBeVisible()
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('fi')
+    await page.getByRole('combobox', { name: 'Kieli' }).selectOption('en')
     await page.goto(app)
     await deal.click()
     await expect(page.getByRole('button', { name: 'Hold to reveal', exact: true })).toBeVisible()
@@ -100,7 +102,7 @@ test('only sends enabled page views, app opens and successful deals with fixed p
     await expect.poll(() => pageViews).toEqual(['/'])
     expect(events).toEqual([])
     await page.goto(app)
-    await expect.poll(() => events).toEqual(['app_open'])
+    await expect.poll(() => events).toEqual(['app_open', 'language_active_en'])
     await expect.poll(() => pageViews).toEqual(['/', '/play/'])
     const privacy = await context.newPage()
     await privacy.goto(`${production}${basePath}privacy/?secret=private-query#private-fragment`)
@@ -108,7 +110,7 @@ test('only sends enabled page views, app opens and successful deals with fixed p
     await expect(privacy.getByText(/GoatCounter receives your IP address/)).toBeVisible()
     await expect.poll(() => pageViews).toEqual(['/', '/play/', '/privacy/'])
     await privacy.close()
-    expect(events).toEqual(['app_open'])
+    expect(events).toEqual(['app_open', 'language_active_en'])
     await page.locator('summary').filter({ hasText: 'Player names' }).click()
     await page.getByRole('textbox', { name: 'Player 1', exact: true }).fill('Private Test Name')
     await page.getByRole('checkbox', { name: 'Percival' }).check()
@@ -120,9 +122,9 @@ test('only sends enabled page views, app opens and successful deals with fixed p
     await deal.click()
     await expect(page.getByRole('alert')).toContainText('Couldn’t deal roles')
     await page.evaluate(() => Reflect.deleteProperty(crypto, 'getRandomValues'))
-    expect(events).toEqual(['app_open'])
+    expect(events).toEqual(['app_open', 'language_active_en'])
 
-    const expected = ['app_open']
+    const expected = ['app_open', 'language_active_en']
     for (const game of games) {
       await gamePicker.selectOption(game.id)
       await deal.click()
@@ -152,10 +154,46 @@ test('only sends enabled page views, app opens and successful deals with fixed p
     expect(pageViews).toEqual(['/', '/play/', '/privacy/'])
     expect(await context.cookies(collector)).toEqual([])
 
+    const language = page.getByRole('combobox', { name: 'Language', exact: true })
+    await language.selectOption('en')
+    expect(events).toEqual(expected)
+    await language.selectOption('fi')
+    expected.push('language_selected_fi')
+    await expect.poll(() => events).toEqual(expected)
+    await page.getByRole('button', { name: 'Jaa roolit' }).click()
+    expected.push('deal_mafia')
+    await expect.poll(() => events).toEqual(expected)
+    for (let seat = 1; seat <= 8; seat++) {
+      await hold(page, 'Pidä pohjassa nähdäksesi roolin', 'Näytä rooli')
+      await page.getByRole('button', { name: 'Piilota ja anna eteenpäin' }).click()
+    }
+    await hold(page, 'Pidä pohjassa muuttaaksesi asetuksia', 'Muuta asetuksia')
+    expect(events).toEqual(expected)
+
     await page.reload()
-    expected.push('app_open')
+    expected.push('app_open', 'language_active_fi')
     await expect.poll(() => events).toEqual(expected)
     await expect.poll(() => pageViews).toEqual(['/', '/play/', '/privacy/', '/play/'])
+
+    const otherPage = await context.newPage()
+    await otherPage.goto(landing)
+    await otherPage.getByRole('combobox', { name: 'Kieli' }).selectOption('en')
+    expected.push('language_selected_en')
+    await expect.poll(() => events).toEqual(expected)
+    await otherPage.getByRole('link', { name: 'Privacy' }).click()
+    await otherPage.getByRole('combobox', { name: 'Language' }).selectOption('fi')
+    expected.push('language_selected_fi')
+    await expect.poll(() => events).toEqual(expected)
+    await otherPage.getByRole('combobox', { name: 'Kieli' }).selectOption('en')
+    expected.push('language_selected_en')
+    await expect.poll(() => events).toEqual(expected)
+    await otherPage.close()
+
+    await context.setOffline(true)
+    await page.getByRole('combobox', { name: 'Kieli' }).selectOption('en')
+    await context.setOffline(false)
+    expect(events).toEqual(expected)
+
     await page.addInitScript(() => Object.defineProperty(navigator, 'doNotTrack', { get: () => '1' }))
     await page.reload()
     await deal.click()
@@ -163,7 +201,10 @@ test('only sends enabled page views, app opens and successful deals with fixed p
     expect(events).toEqual(expected)
     await page.goto(landing)
     await expect(page.getByRole('link', { name: 'Start playing' })).toBeVisible()
-    expect(pageViews).toEqual(['/', '/play/', '/privacy/', '/play/'])
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('fi')
+    await expect(page.getByRole('link', { name: 'Aloita pelaaminen' })).toBeVisible()
+    expect(events).toEqual(expected)
+    expect(pageViews).toEqual(['/', '/play/', '/privacy/', '/play/', '/', '/privacy/'])
   } finally {
     releaseCollector()
     await new Promise<void>((resolve, reject) => release.httpServer.close((error) => error ? reject(error) : resolve()))

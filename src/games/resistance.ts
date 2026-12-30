@@ -1,12 +1,12 @@
 import type { Game, Role } from './types'
 
 const member: Role = {
-  id: 'member', name: 'Resistance member', alignment: 'Resistance',
-  description: 'Work with the Resistance to put trustworthy players on missions and succeed three times.',
+  id: 'member', name: 'role.resistance.member', alignment: 'team.resistance',
+  description: 'role.resistance.member.description',
 }
 const spy: Role = {
-  id: 'spy', name: 'Spy', alignment: 'Spies',
-  description: 'Blend in with the Resistance and try to make three missions fail.',
+  id: 'spy', name: 'role.resistance.spy', alignment: 'team.spies',
+  description: 'role.resistance.spy.description',
 }
 const spyCounts = [2, 2, 3, 3, 3, 4]
 const minPlayers = 5
@@ -22,9 +22,9 @@ export const resistance: Game = {
   options: [],
   configure({ playerCount, options }) {
     if (!Number.isInteger(playerCount) || playerCount < minPlayers || playerCount > maxPlayers) {
-      return { error: 'Choose between 5 and 10 players.' }
+      return { error: 'count5to10' }
     }
-    if (options.length > 0) return { error: 'This game uses the base role setup.' }
+    if (options.length > 0) return { error: 'baseRoles' }
 
     const spies = spyCounts[playerCount - minPlayers]
     return {
@@ -35,10 +35,10 @@ export const resistance: Game = {
     }
   },
   knowledge(seats, player) {
-    if (player.role.id !== spy.id) return { message: 'You learn no other players’ identities.', players: [] }
+    if (player.role.id !== spy.id) return { message: 'noIdentities', players: [] }
 
     return {
-      message: 'These players are also Spies.',
+      message: 'spiesClue',
       players: seats.filter(({ number, role }) => number !== player.number && role.id === spy.id)
         .map(({ number, name }) => ({ number, name })),
     }

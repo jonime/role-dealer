@@ -11,7 +11,7 @@ test('a new landing page is available while an app update waits between games', 
       name: 'test-next-release',
       transformIndexHtml(html, { path }) {
         return path === '/play/index.html'
-          ? html.replace('<title>Role Dealer</title>', '<title>Role Dealer Updated</title>')
+          ? html.replace('<html lang="en">', '<html lang="en" data-test-release="updated">')
           : html.replace('<h3>Avalon</h3>', '<h3>Avalon Updated</h3>')
       },
       transform(code, id) {
@@ -88,11 +88,13 @@ test('a new landing page is available while an app update waits between games', 
     await expect(setupTab).toHaveURL(url)
     await expect(setupTab).toHaveTitle('Role Dealer')
     await expect(setupTab.getByText('Update available')).toBeVisible()
-    await setupTab.getByRole('button', { name: 'Update now' }).tap()
-    await expect(setupTab).toHaveTitle('Role Dealer Updated')
-    await setupTab.locator('summary').filter({ hasText: 'Player names' }).click()
-    await expect(setupTab.getByRole('textbox', { name: 'Player 1', exact: true })).toHaveValue('Robin')
-    await expect(setupTab.getByRole('button', { name: 'Update now' })).toHaveCount(0)
+    await setupTab.getByRole('combobox', { name: 'Language' }).selectOption('fi')
+    await setupTab.getByRole('button', { name: 'Päivitä nyt' }).tap()
+    await expect(setupTab.locator('html')).toHaveAttribute('data-test-release', 'updated')
+    await expect(setupTab.locator('html')).toHaveAttribute('lang', 'fi')
+    await setupTab.locator('summary').filter({ hasText: 'Pelaajien nimet' }).click()
+    await expect(setupTab.getByRole('textbox', { name: 'Pelaaja 1', exact: true })).toHaveValue('Robin')
+    await expect(setupTab.getByRole('button', { name: 'Päivitä nyt' })).toHaveCount(0)
     await setupTab.close()
 
     await expect(page).toHaveTitle('Role Dealer')
@@ -111,7 +113,8 @@ test('a new landing page is available while an app update waits between games', 
     await page.getByRole('button', { name: 'Hold to update' }).press('Enter')
     await expect(page).toHaveTitle('Role Dealer')
     await page.getByRole('button', { name: 'Confirm update' }).press('Enter')
-    await expect(page).toHaveTitle('Role Dealer Updated')
+    await expect(page.locator('html')).toHaveAttribute('data-test-release', 'updated')
+    await expect(page.getByRole('button', { name: 'Jaa roolit' })).toBeVisible()
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()))
     await new Promise<void>((resolve) => release.httpServer.close(() => resolve()))

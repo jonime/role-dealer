@@ -13,13 +13,15 @@ The current six games are ready for a [first group playtest](008-first-playtest.
 | Finding a title | Check whether players looked for The Resistance under T or R in the [alphabetical list](009-sort-games.md). |
 | Finding a game for their group size | Check whether players noticed the [seat ranges](010-game-player-counts.md) in the picker. |
 | Counting the moderator as a seated player | Check whether players understood the [moderator labels](011-moderator-labels.md) and setup note. |
-| Finding a game they wanted to play | Review [Odd Word](005-odd-word.md) or [Wink Murder](006-wink-murder.md) with the maintainer before implementing either. |
+| Finding a game they wanted to play | Use the proposed rules in [Odd Word](005-odd-word.md#decision-before-implementation) or [Wink Murder](006-wink-murder.md#decision-before-implementation) to decide whether to add either game. |
 
 **Separate rollout work.** Keep analytics disabled while the [GoatCounter checks](007-goatcounter-analytics.md#how-to-verify) are pending. Verify dashboard counts, free-plan limits and retention, test an installed app offline at both deployment paths, and record the maintainer’s consent decision before enabling collection.
 
 ## Backlog
 
 See [how to add a spec](../development.md#planning-work). Small changes can go straight to a PR. Use [GitHub Issues](https://github.com/jonime/role-dealer/issues/new/choose) for public bug reports.
+
+Specs 005 and 006 describe proposed variants. Wait for the maintainer to confirm the rules and choose the game before picking up either spec for implementation.
 
 | # | Spec | Work | Status |
 | --- | --- | --- | --- |

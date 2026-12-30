@@ -35,4 +35,4 @@ Fix any privacy failure first. If several players stumble on the same step, revi
 
 Ask the organizer where they looked for The Resistance and how many people they think Mafia requires. Record whether they had to switch games to find one that fit. Use those observations to evaluate [alphabetical sorting](009-sort-games.md), [player counts](010-game-player-counts.md) and [moderator labels](011-moderator-labels.md).
 
-Consider [Odd Word](005-odd-word.md) if the group wants another quick four-player option, or [Wink Murder](006-wink-murder.md) if they want a game without word clues. Leave both proposals pending until the maintainer confirms the rules.
+Consider [Odd Word](005-odd-word.md#decision-before-implementation) if the group wants another quick four-player option, or [Wink Murder](006-wink-murder.md#decision-before-implementation) if they want a game without word clues. Use the feedback to decide whether to add either proposed variant.

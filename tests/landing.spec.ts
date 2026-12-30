@@ -10,13 +10,31 @@ const gameOptions = [
   { label: 'Werewolf (8–10 + moderator)', id: 'werewolf', min: '8', max: '10' },
 ]
 
-test('the landing page links to feedback, Setup and Privacy without JavaScript', async ({ browser, baseURL }) => {
+test('discovery copy, metadata and landing links work at 320 px without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 700 } })
   try {
-    await page.goto('./')
+    const home = await page.goto('./')
+    expect(home?.status()).toBe(200)
+    await expect(page).toHaveTitle('Role Dealer – Random role generator for social deduction games')
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      'Deal secret roles for Avalon, Werewolf, Mafia and more on one phone. Pass it around for private reveals. Works offline after you open Setup online.',
+    )
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://roledealer.app/')
     await expect(page.getByRole('heading', { name: 'Deal secret roles on one phone.' })).toBeVisible()
+    const instructions = page.getByRole('region', { name: 'How it works' })
+    await expect(instructions.getByText('Choose a game and player count. Use names or seat numbers. Each player checks their role privately, then taps Hide & pass. Play the rest at the table.')).toBeVisible()
     const supportedGames = page.getByRole('region', { name: 'Supported games' })
     await expect(supportedGames.getByRole('heading', { level: 3 })).toHaveText(gameNames)
+    for (const [index, { min, max, label }] of gameOptions.entries()) {
+      const card = supportedGames.getByRole('article').filter({
+        has: page.getByRole('heading', { name: gameNames[index], exact: true }),
+      })
+      const range = label.includes('moderator')
+        ? `${min}–${max} seated players plus a moderator`
+        : `${min}–${max} players`
+      await expect(card.getByText(range)).toBeVisible()
+    }
     await expect(page.getByRole('link', { name: 'Official game page for Secret Hitler' }))
       .toHaveAttribute('href', 'https://www.secrethitler.com/')
     expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBe(320)
@@ -40,8 +58,18 @@ test('the landing page links to feedback, Setup and Privacy without JavaScript',
 
     const playURL = new URL('play/', baseURL)
     await expect(page.getByRole('link', { name: 'Start playing' })).toHaveAttribute('href', playURL.pathname)
-    await page.getByRole('link', { name: 'Start playing' }).click()
+    const [setup] = await Promise.all([
+      page.waitForResponse(playURL.href),
+      page.getByRole('link', { name: 'Start playing' }).click(),
+    ])
+    expect(setup.status()).toBe(200)
     await expect(page).toHaveURL(playURL.href)
+    await expect(page).toHaveTitle('Deal roles – Role Dealer')
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      'Choose a social deduction game, set the player count and deal secret roles. Pass one phone around for private reveals.',
+    )
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://roledealer.app/play/')
   } finally {
     await page.close()
   }
@@ -49,6 +77,7 @@ test('the landing page links to feedback, Setup and Privacy without JavaScript',
 
 test('Setup lists accessible seat ranges and moderator labels at 320 px', async ({ page }) => {
   await page.goto('play/')
+  await expect(page).toHaveTitle('Deal roles – Role Dealer')
   const game = page.getByRole('combobox', { name: 'Game', exact: true })
   const countOptions = page.getByLabel('Player count').getByRole('option')
   const moderatorNote = page.getByText('You need one additional person to moderate. Only seated players receive a role.', { exact: true })

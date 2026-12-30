@@ -35,7 +35,7 @@ Specs 005 and 006 describe proposed variants. Wait for the maintainer to confirm
 | 010 | [Show player counts in the game picker](010-game-player-counts.md) | Implementation | done |
 | 011 | [Identify games that need a moderator](011-moderator-labels.md) | Implementation | done |
 | 012 | [Multilingual support and language analytics](012-language-support.md) | Implementation | in-progress |
-| 013 | [Help game hosts find Role Dealer](013-search-discovery.md) | Implementation | todo |
+| 013 | [Help game hosts find Role Dealer](013-search-discovery.md) | Implementation | in-progress |
 
 ## Game rules and app requirements
 

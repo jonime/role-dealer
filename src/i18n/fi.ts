@@ -73,6 +73,7 @@ export const fi = {
   offline: 'Pelaa ilman verkkoyhteyttä',
   offlineDetails: 'Avaa asetukset kerran verkossa, jotta selain voi tallentaa tarvittavat tiedostot. Sen jälkeen voit pelata ilman verkkoyhteyttä. Pelaajien nimet pysyvät laitteellasi.',
   github: 'Role Dealer GitHubissa',
+  feedback: 'Anna palautetta',
   privacyTitle: 'Tietosuoja – Role Dealer',
   device: 'Mitä laitteellesi tallennetaan',
   deviceDetails: 'Pelaajien nimet ja peliasetukset tallennetaan selaimeesi seuraavaa kertaa varten. Jaetut roolit säilyvät vain muistissa ja poistuvat, kun lataat sivun uudelleen tai jaat roolit uudestaan. Selain tallentaa sovelluksen tiedostot, jotta voit pelata ilman verkkoyhteyttä.',

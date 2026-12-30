@@ -10,7 +10,7 @@ const gameOptions = [
   { label: 'Werewolf (8–10 + moderator)', id: 'werewolf', min: '8', max: '10' },
 ]
 
-test('the landing page links to Setup and Privacy without JavaScript', async ({ browser, baseURL }) => {
+test('the landing page links to feedback, Setup and Privacy without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 700 } })
   try {
     await page.goto('./')
@@ -20,6 +20,15 @@ test('the landing page links to Setup and Privacy without JavaScript', async ({ 
     await expect(page.getByRole('link', { name: 'Official game page for Secret Hitler' }))
       .toHaveAttribute('href', 'https://www.secrethitler.com/')
     expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBe(320)
+    const feedbackURL = 'https://tally.so/r/BEZLbK'
+    await page.context().route(feedbackURL, (route) => route.fulfill({ status: 200, body: 'Feedback form' }))
+    const feedback = page.context().waitForEvent('page')
+    await page.getByRole('link', { name: 'Give feedback' }).click()
+    const feedbackPage = await feedback
+    await expect(feedbackPage).toHaveURL(feedbackURL)
+    await expect(page).toHaveURL(baseURL!)
+    await feedbackPage.close()
+
     const privacyURL = new URL('privacy/', baseURL)
     await page.getByRole('link', { name: 'Privacy' }).click()
     await expect(page).toHaveURL(privacyURL.href)

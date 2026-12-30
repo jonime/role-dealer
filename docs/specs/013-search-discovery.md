@@ -16,7 +16,9 @@ In the Search Console indexed report supplied on December 30, 2026, Google selec
 
 The December 30 Search Console export used Web search and the Last 28 days preset. The Pages table showed 1 click and 8 impressions for the exact homepage URL, its only row. The available chart dates were December 23–28, 2026. Both visible query rows were branded, with 0 clicks and 4 impressions combined. No other queries were visible. The remaining 1 click and 4 impressions had no visible query attribution. The query breakdown is property-wide because the export had no page filter.
 
-Before deploying the copy, run [Test live URL](https://search.google.com/search-console) for the homepage and confirm HTTP 200, crawling and indexing allowed, and all six games in the tested HTML. If blocked, investigate redirects, headers and duplicate URLs. For the post-recrawl comparison, use the exact homepage URL and separate visible queries containing “Role Dealer” or “roledealer” from other visible queries. Mark unavailable history as unknown.
+The December 30, 2026 [Search Console live test](https://search.google.com/search-console) reported that the homepage was available to Google and could be indexed. The tested HTML contained the homepage canonical, the Setup link, and all six game names. The exact HTTP response status remains unverified.
+
+For the post-recrawl comparison, use the exact homepage URL and separate visible queries containing “Role Dealer” or “roledealer” from other visible queries. Mark unavailable history as unknown.
 
 ## Scope
 
@@ -54,5 +56,6 @@ Record the placement URL, date and any publisher-reported clicks. After four wee
 
 - [x] Extend [landing tests](../../tests/landing.spec.ts) to check titles, descriptions, canonicals, all six ranges and moderator wording. With JavaScript off at 320 px, verify the instructions and links fit and Setup resolves under both `/` and `/role-dealer/`.
 - [x] Run the [app and browser checks](../development.md#check-a-change) at both base paths. Verified the manifest starts at Setup and used Chromium to exercise standalone launch, offline navigation, updates, and saved Setup.
+- [ ] Before deploying, confirm the live homepage returned HTTP 200. If blocked, investigate redirects, headers and duplicate URLs.
 - [ ] After deployment, inspect both URLs again and request indexing for changed pages. Record the first confirmed recrawl date.
 - [ ] Compare 28 complete days after recrawl with the baseline before starting outreach. If game-specific impressions recur but clicks stay low, check the displayed title, position and query fit. Consider one guide only if hosts need more detail, such as valid Avalon combinations by count. If impressions remain scarce despite indexing, prioritize the listing trial. Report sparse data and avoid claiming causation.

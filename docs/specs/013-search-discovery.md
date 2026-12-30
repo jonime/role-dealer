@@ -14,9 +14,9 @@ Before this change, the [homepage](../../index.html) shipped a title, descriptio
 
 In the Search Console indexed report supplied on December 30, 2026, Google selected `https://roledealer.app/` as the canonical, matching the page’s declared canonical. Googlebot Smartphone last crawled it on December 27, 2026. The fetch succeeded, crawling and indexing were allowed, and the page was indexed.
 
-The December 30 Search Console export used Web search and the Last 3 months preset without a page filter. Its Pages table showed only the exact homepage URL. The chart covered December 23–28, 2026, and the homepage row showed 1 click and 8 impressions. Both visible query rows were branded, with 0 clicks and 4 impressions combined. No other queries were visible. The remaining 1 click and 4 impressions had no query attribution in the export. Record this as partial history. The exact 28-day homepage counts are still unknown.
+The December 30 Search Console export used Web search and the Last 28 days preset. The Pages table showed 1 click and 8 impressions for the exact homepage URL, its only row. The available chart dates were December 23–28, 2026. Both visible query rows were branded, with 0 clicks and 4 impressions combined. No other queries were visible. The remaining 1 click and 4 impressions had no visible query attribution. The query breakdown is property-wide because the export had no page filter.
 
-Before deploying the copy, run [Test live URL](https://search.google.com/search-console) for the homepage and confirm HTTP 200, crawling and indexing allowed, and all six games in the tested HTML. If blocked, investigate redirects, headers and duplicate URLs. Export the last 28 complete days filtered to the exact homepage. Separate visible queries containing “Role Dealer” or “roledealer” from other visible queries and mark unavailable history as unknown.
+Before deploying the copy, run [Test live URL](https://search.google.com/search-console) for the homepage and confirm HTTP 200, crawling and indexing allowed, and all six games in the tested HTML. If blocked, investigate redirects, headers and duplicate URLs. For the post-recrawl comparison, use the exact homepage URL and separate visible queries containing “Role Dealer” or “roledealer” from other visible queries. Mark unavailable history as unknown.
 
 ## Scope
 

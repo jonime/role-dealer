@@ -14,6 +14,8 @@ test('detects a supported regional preference and saves only explicit choices', 
   })
   await page.goto('./')
   await expect(page.getByRole('link', { name: 'Aloita pelaaminen' })).toBeVisible()
+  await expect(page).toHaveTitle('Role Dealer – Satunnainen roolijako päättelypeleihin')
+  await expect(page.getByRole('region', { name: 'Näin se toimii' }).getByText(/Piilota ja anna eteenpäin/)).toBeVisible()
   expect(await page.evaluate(() => localStorage.getItem('role-dealer.language'))).toBeNull()
 
   await page.getByRole('link', { name: 'Tietosuoja' }).click()
@@ -28,6 +30,7 @@ test('detects a supported regional preference and saves only explicit choices', 
   await page.getByRole('textbox', { name: 'Player 1', exact: true }).fill('Robin')
   await page.getByRole('combobox', { name: 'Suggested roles' }).selectOption('intermediate')
   await page.getByRole('combobox', { name: 'Language' }).selectOption('fi')
+  await expect(page).toHaveTitle('Jaa roolit – Role Dealer')
   await expect(page.locator('html')).toHaveAttribute('lang', 'fi')
   await expect(page.getByRole('combobox', { name: 'Pelaajamäärä' })).toHaveValue('6')
   await expect(page.getByRole('textbox', { name: 'Pelaaja 1', exact: true })).toHaveValue('Robin')

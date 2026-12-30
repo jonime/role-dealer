@@ -49,7 +49,7 @@ test('a new landing page is available while an app update waits between games', 
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
     await page.reload()
     await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
-    await expect(page).toHaveTitle('Role Dealer')
+    await expect(page).toHaveTitle('Deal roles – Role Dealer')
     await expect(page.getByRole('button', { name: 'Update now' })).toHaveCount(0)
 
     await page.locator('summary').filter({ hasText: 'Player names' }).click()
@@ -86,7 +86,7 @@ test('a new landing page is available while an app update waits between games', 
     await expect(startPlaying).toHaveCSS('min-height', '48px')
     await startPlaying.click()
     await expect(setupTab).toHaveURL(url)
-    await expect(setupTab).toHaveTitle('Role Dealer')
+    await expect(setupTab).toHaveTitle('Deal roles – Role Dealer')
     await expect(setupTab.getByText('Update available')).toBeVisible()
     await setupTab.getByRole('combobox', { name: 'Language' }).selectOption('fi')
     await setupTab.getByRole('button', { name: 'Päivitä nyt' }).tap()
@@ -97,7 +97,7 @@ test('a new landing page is available while an app update waits between games', 
     await expect(setupTab.getByRole('button', { name: 'Päivitä nyt' })).toHaveCount(0)
     await setupTab.close()
 
-    await expect(page).toHaveTitle('Role Dealer')
+    await expect(page).toHaveTitle('Deal roles – Role Dealer')
     for (let seat = 1; seat <= 5; seat++) {
       await expect(page.getByText(`Player ${seat} of 5`)).toBeVisible()
       await expect(page.getByRole('button', { name: 'Update now' })).toHaveCount(0)
@@ -109,9 +109,9 @@ test('a new landing page is available while an app update waits between games', 
     await expect(page.getByRole('heading', { name: 'Ready to play' })).toBeVisible()
     await expect(page.getByText('Updating clears the current deal.')).toBeVisible()
     await page.getByRole('button', { name: 'Hold to update' }).tap()
-    await expect(page).toHaveTitle('Role Dealer')
+    await expect(page).toHaveTitle('Deal roles – Role Dealer')
     await page.getByRole('button', { name: 'Hold to update' }).press('Enter')
-    await expect(page).toHaveTitle('Role Dealer')
+    await expect(page).toHaveTitle('Deal roles – Role Dealer')
     await page.getByRole('button', { name: 'Confirm update' }).press('Enter')
     await expect(page.locator('html')).toHaveAttribute('data-test-release', 'updated')
     await expect(page.getByRole('button', { name: 'Jaa roolit' })).toBeVisible()

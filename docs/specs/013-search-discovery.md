@@ -1,18 +1,24 @@
 # 013 – Help game hosts find Role Dealer
 
-Status: todo
+Status: in-progress
 
 ## Goal
 
-Help someone searching for “Avalon role randomizer” or “deal Werewolf roles on one phone” decide whether the app works for tonight’s group. These are example searches. We have no query or traffic data yet.
+Help someone searching for “Avalon role randomizer” or “deal Werewolf roles on one phone” decide whether the app works for tonight’s group. These are example searches.
 
 Check indexing first, improve the homepage, then try one listing where hosts already look for game aids. A listing can reach groups directly even if few people search for a role dealer.
 
 ## What we know
 
-The [homepage](../../index.html) already ships a title, description, canonical URL, social preview, six game names and a Setup link in static HTML. Half the cards omit player counts. Several explain how to win without saying what the app deals. [Setup](../../play/index.html) needs JavaScript and its title is just “Role Dealer”. The README sends players directly there.
+Before this change, the [homepage](../../index.html) shipped a title, description, canonical URL, social preview, six game names and a Setup link in static HTML. Half the cards omitted player counts. Several explained how to win without saying what the app deals. [Setup](../../play/index.html) needed JavaScript and used “Role Dealer” as its title. The README sends players directly there.
 
-Production responses and Google’s selected canonical remain unverified. In [Search Console](https://search.google.com/search-console), inspect https://roledealer.app/ and run a live test. Confirm HTTP 200, crawling and indexing allowed, and all six games visible. Check the indexed report for Google’s canonical. If blocked or another URL is selected, investigate redirects, headers and duplicate URLs before changing copy. Record the last 28 complete days of homepage impressions and clicks, separating visible queries containing “Role Dealer” or “roledealer” from other queries. Mark unavailable history as unknown.
+In the Search Console indexed report supplied on December 30, 2026, Google selected `https://roledealer.app/` as the canonical, matching the page’s declared canonical. Googlebot Smartphone last crawled it on December 27, 2026. The fetch succeeded, crawling and indexing were allowed, and the page was indexed.
+
+The December 30 Search Console export used Web search and the Last 28 days preset. The Pages table showed 1 click and 8 impressions for the exact homepage URL, its only row. The available chart dates were December 23–28, 2026. Both visible query rows were branded, with 0 clicks and 4 impressions combined. No other queries were visible. The remaining 1 click and 4 impressions had no visible query attribution. The query breakdown is property-wide because the export had no page filter.
+
+The December 30, 2026 [Search Console live test](https://search.google.com/search-console) returned HTTP 200 and reported that the homepage was available to Google and could be indexed. The tested HTML contained the homepage canonical, the Setup link, and all six game names. The resource warning and console message both identified the GoatCounter page-view request. Search Console showed that GoatCounter’s robots.txt blocked Googlebot from fetching it and reported a CORS error for that request.
+
+For the post-recrawl comparison, use the exact homepage URL and separate visible queries containing “Role Dealer” or “roledealer” from other visible queries. Mark unavailable history as unknown.
 
 ## Scope
 
@@ -48,7 +54,8 @@ Record the placement URL, date and any publisher-reported clicks. After four wee
 
 ## How to verify
 
-- [ ] Extend [landing tests](../../tests/landing.spec.ts) to check titles, descriptions, canonicals, all six ranges and moderator wording. With JavaScript off at 320 px, verify the instructions and links fit and Setup resolves under both `/` and `/role-dealer/`.
-- [ ] Run the [app and browser checks](../development.md#check-a-change) at both base paths. Confirm installed launch, offline navigation and saved Setup still work.
+- [x] Extend [landing tests](../../tests/landing.spec.ts) to check titles, descriptions, canonicals, all six ranges and moderator wording. With JavaScript off at 320 px, verify the instructions and links fit and Setup resolves under both `/` and `/role-dealer/`.
+- [x] Run the [app and browser checks](../development.md#check-a-change) at both base paths. Verified the manifest starts at Setup and used Chromium to exercise standalone launch, offline navigation, updates, and saved Setup.
+- [x] Before deploying, confirm the live homepage returned HTTP 200.
 - [ ] After deployment, inspect both URLs again and request indexing for changed pages. Record the first confirmed recrawl date.
 - [ ] Compare 28 complete days after recrawl with the baseline before starting outreach. If game-specific impressions recur but clicks stay low, check the displayed title, position and query fit. Consider one guide only if hosts need more detail, such as valid Avalon combinations by count. If impressions remain scarce despite indexing, prioritize the listing trial. Report sparse data and avoid claiming causation.

@@ -4,7 +4,7 @@ Status: in-progress
 
 ## Goal
 
-Help someone searching for “Avalon role randomizer” or “deal Werewolf roles on one phone” decide whether the app works for tonight’s group. These are example searches. We have no query or traffic data yet.
+Help someone searching for “Avalon role randomizer” or “deal Werewolf roles on one phone” decide whether the app works for tonight’s group. These are example searches.
 
 Check indexing first, improve the homepage, then try one listing where hosts already look for game aids. A listing can reach groups directly even if few people search for a role dealer.
 
@@ -12,9 +12,11 @@ Check indexing first, improve the homepage, then try one listing where hosts alr
 
 Before this change, the [homepage](../../index.html) shipped a title, description, canonical URL, social preview, six game names and a Setup link in static HTML. Half the cards omitted player counts. Several explained how to win without saying what the app deals. [Setup](../../play/index.html) needed JavaScript and used “Role Dealer” as its title. The README sends players directly there.
 
-Production responses and Google’s selected canonical remain unverified. In [Search Console](https://search.google.com/search-console), inspect https://roledealer.app/ and run a live test. Confirm HTTP 200, crawling and indexing allowed, and all six games visible. Check the indexed report for Google’s canonical. If blocked or another URL is selected, investigate redirects, headers and duplicate URLs before changing copy. Record the last 28 complete days of homepage impressions and clicks, separating visible queries containing “Role Dealer” or “roledealer” from other queries. Mark unavailable history as unknown.
+In the Search Console indexed report supplied on December 30, 2026, Google selected `https://roledealer.app/` as the canonical, matching the page’s declared canonical. Googlebot Smartphone last crawled it on December 27, 2026. The fetch succeeded, crawling and indexing were allowed, and the page was indexed.
 
-The implementation environment could not reach roledealer.app or Search Console. Production HTTP status, crawl and index eligibility, Google’s selected canonical, and all 28-day baseline counts are unknown. Complete this review before deploying the copy.
+The December 30 Search Console export used Web search and the Last 3 months preset without a page filter. Its Pages table showed only the exact homepage URL. The chart covered December 23–28, 2026, and the homepage row showed 1 click and 8 impressions. Both visible query rows were branded, with 0 clicks and 4 impressions combined. No other queries were visible. The remaining 1 click and 4 impressions had no query attribution in the export. Record this as partial history. The exact 28-day homepage counts are still unknown.
+
+Before deploying the copy, run [Test live URL](https://search.google.com/search-console) for the homepage and confirm HTTP 200, crawling and indexing allowed, and all six games in the tested HTML. If blocked, investigate redirects, headers and duplicate URLs. Export the last 28 complete days filtered to the exact homepage. Separate visible queries containing “Role Dealer” or “roledealer” from other visible queries and mark unavailable history as unknown.
 
 ## Scope
 

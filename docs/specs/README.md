@@ -32,6 +32,7 @@ See [how to add a spec](../development.md#planning-work). Small changes can go s
 | 009 | [Sort games alphabetically](009-sort-games.md) | Implementation | done |
 | 010 | [Show player counts in the game picker](010-game-player-counts.md) | Implementation | done |
 | 011 | [Identify games that need a moderator](011-moderator-labels.md) | Implementation | done |
+| 012 | [Multilingual support and language analytics](012-language-support.md) | Implementation | todo |
 
 ## Game rules and app requirements
 
